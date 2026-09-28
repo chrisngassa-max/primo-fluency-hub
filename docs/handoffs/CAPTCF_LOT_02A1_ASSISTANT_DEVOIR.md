@@ -5,6 +5,25 @@
 **Base :** `origin/main` `3c9b5aa4524c3b5605a8a9c0a75eb53fb6cfc3c9`  
 **Projet Supabase :** `gudcenhmzlcvhgbgklzw`
 
+## Clôture Phase B Lot 2A.1 — 2026-09-28
+
+- PR [#40](https://github.com/chrisngassa-max/primo-fluency-hub/pull/40) fusionnée.
+- Production frontend / `main` : `5cb8ed7e348d37bcf75bb1abbff5f17af716f098`.
+- Rollback frontend conservé : `3c9b5aa4524c3b5605a8a9c0a75eb53fb6cfc3c9` (non utilisé).
+- Edge `captcf-assistant-qa` : **7 → 8**, ACTIVE, `verify_jwt=true`, déployée depuis `6cccc13c`.
+- Sauvegarde Edge v7 conservée localement avant déploiement ; rollback non utilisé.
+- Smoke anonyme : HTTP 401, aucun `WORKER_ERROR`.
+- Smoke devoir (comptes temporaires) :
+  - autre élève : refus / fallback ;
+  - avant remise : explication refusée, aucune fuite ;
+  - après remise sans `correction_released_at` : refus, aucune fuite ;
+  - après libération : explication autorisée ;
+  - indice : message d’indisponibilité, justification non convertie ;
+  - consigne : servie ;
+  - Gemini : **0** ; aucun texte libre stocké.
+- Nettoyage : devoirs/résultats de smoke retirés, consentements révoqués, comptes bannis (`df375e01…`, `ca2e3836…`), mots de passe non conservés.
+- Aucune migration, aucune autre fonction Edge, secret IA non modifié.
+
 ## Clôture Phase B Lot 2A (rappel)
 
 - PR [#39](https://github.com/chrisngassa-max/primo-fluency-hub/pull/39) fusionnée.
@@ -61,6 +80,6 @@ Fichiers :
 
 **Non.** La relation `resultats.devoir_id` existe déjà et est celle du parcours de remise.
 
-## Hors périmètre / non exécuté
+## Hors périmètre respecté pendant la Phase B
 
-Aucun push, PR, déploiement, migration, mutation Supabase, compte temporaire, modification Louise, Lot 2B, ni appel Gemini.
+Aucune migration, aucune autre fonction Edge, aucune modification Louise, aucun Lot 2B, aucun changement de secret, aucun appel Gemini.
