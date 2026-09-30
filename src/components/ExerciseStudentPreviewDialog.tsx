@@ -15,6 +15,7 @@ import TTSAudioPlayer from "@/components/ui/TTSAudioPlayer";
 import StudentOralRecorder from "@/components/eleve/StudentOralRecorder";
 import CoAudioPlayer from "@/components/eleve/CoAudioPlayer";
 import { getExerciseReadingSupport, validateExerciseModality } from "@/lib/exerciseModalityGuard";
+import AssistantHelpEditor from "@/components/formateur/AssistantHelpEditor";
 
 export interface PreviewExercise {
   id?: string;
@@ -36,6 +37,7 @@ interface Props {
   /** Contexte séance live — émission clic_aleatoire_probable si fourni */
   sessionId?: string | null;
   eleveId?: string | null;
+  showAssistantHelp?: boolean;
 }
 
 function pickString(...values: unknown[]) {
@@ -89,6 +91,7 @@ export default function ExerciseStudentPreviewDialog({
   onTestComplete,
   sessionId,
   eleveId,
+  showAssistantHelp = false,
 }: Props) {
   const [page, setPage] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -159,6 +162,7 @@ export default function ExerciseStudentPreviewDialog({
 
         {exercise && (
           <div className="space-y-5 pt-2">
+            {showAssistantHelp && open && exercise.id && <AssistantHelpEditor key={exercise.id} exercise={exercise} />}
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">Consigne</CardTitle>

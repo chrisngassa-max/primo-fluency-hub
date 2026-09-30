@@ -283,13 +283,15 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
                     type="button"
                     size="sm"
                     variant={activeIntent === intent ? "default" : "outline"}
-                    className="h-7 text-xs"
+                    className="min-h-11 h-auto text-xs focus-visible:ring-2"
                     disabled={busy}
                     onClick={() => void ask(undefined, intent, intent === "fournir_indice" ? "Donne-moi un indice" : "Explique la consigne plus simplement")}
                   >
                     {label}
                   </Button>
                 ))}
+                <Button type="button" size="sm" variant="outline" className="min-h-11 h-auto text-xs" disabled={busy} onClick={() => void ask(undefined, undefined, "Quel est mon objectif ?")}>Objectif</Button>
+                <Button type="button" size="sm" variant="outline" className="min-h-11 h-auto text-xs" disabled={busy} onClick={() => void ask(undefined, undefined, "Quelles erreurs fréquentes ?")}>Erreurs fréquentes</Button>
               </div>
               <div className="flex flex-wrap gap-1">
                 <p className="w-full text-[11px] text-muted-foreground">Aide de l’exercice sans IA — question {context.pedagogical.itemIndex + 1}</p>

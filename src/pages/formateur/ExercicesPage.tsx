@@ -1735,6 +1735,7 @@ ${Array.isArray(item.options) && item.options.length > 0
         onOpenChange={(open) => { if (!open) setTestingExercise(null); }}
         exercise={testingExercise}
         interactive
+        showAssistantHelp
       />
     </div>
   );

@@ -14,6 +14,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { AIError, callAI } from "../_shared/ai-client.ts";
 import { handlePedagogical } from "../_shared/assistant-pedagogique/index.ts";
+import { handleHelpRequest } from "../_shared/assistant-help/deliver.ts";
+import { loadContext } from "../_shared/assistant-pedagogique/load.ts";
 import { supabaseStore } from "../_shared/assistant-pedagogique/store.ts";
 import {
   checkConsent,
@@ -235,10 +237,14 @@ serve(async (req) => {
         global: { headers: { Authorization: req.headers.get("Authorization")! } },
       });
       const contentClient = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-      const result = await handlePedagogical({
+      const pedagogicalDeps = {
         authUserId: userId, body,
         userStore: supabaseStore(userClient), contentStore: supabaseStore(contentClient),
-      });
+      };
+      // JWT client only: the database recomputes assignment, mode and progression.
+      // Matched help requests fail closed; never retry through the old level selector.
+      const result = await handleHelpRequest(body, userClient, () => loadContext(pedagogicalDeps, body))
+        ?? await handlePedagogical(pedagogicalDeps);
       return new Response(JSON.stringify(result), {
         headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
       });

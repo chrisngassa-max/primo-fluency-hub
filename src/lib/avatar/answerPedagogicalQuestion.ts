@@ -9,15 +9,20 @@ export async function answerPedagogicalQuestion(question: string, selectors: Ped
   };
   try {
     const { supabase } = await import('@/integrations/supabase/client');
-    const { data, error } = await supabase.functions.invoke('captcf-assistant-qa', {
+    const requestId = crypto.randomUUID();
+    const payload = {
       body: {
         kind: 'pedagogique', exerciseId: selectors.exerciseId, itemIndex: selectors.itemIndex,
         ...(selectors.devoirId ? { devoirId: selectors.devoirId } : {}),
         ...(selectors.sessionId ? { sessionId: selectors.sessionId } : {}),
         ...(selectors.attemptId ? { attemptId: selectors.attemptId } : {}),
-        question, ...(category ? { category } : {}),
+        question, requestId, ...(category ? { category } : {}),
       },
-    });
+    };
+    let result = await supabase.functions.invoke('captcf-assistant-qa', payload);
+    // A transport retry reuses the receipt key; it cannot consume a second hint.
+    if (result.error) result = await supabase.functions.invoke('captcf-assistant-qa', payload);
+    const { data, error } = result;
     if (error || typeof data?.text !== 'string') throw new Error('unavailable');
     const route = data.tool?.allowed ? data.tool.route : null;
     const safeRoute = typeof route === 'string' && /^\/eleve\/(?:ma-seance|devoirs(?:\/[0-9a-f-]{36})?)$/i.test(route) ? route : null;

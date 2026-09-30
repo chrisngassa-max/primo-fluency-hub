@@ -39,7 +39,7 @@ describe('Lot 2A : panneau branché sur les décisions serveur', () => {
   it('affiche la consigne simplifiée et envoie seulement les sélecteurs', async () => {
     await open('Lis la question puis choisis une réponse.'); await ask('Explique la consigne plus simplement');
     expect(container.textContent).toContain('Lis la question puis choisis une réponse.');
-    expect(invoke).toHaveBeenCalledWith('captcf-assistant-qa', { body: { kind: 'pedagogique', ...context.pedagogical, question: 'Explique la consigne plus simplement' } });
+    expect(invoke).toHaveBeenCalledWith('captcf-assistant-qa', { body: { kind: 'pedagogique', ...context.pedagogical, question: 'Explique la consigne plus simplement', requestId: expect.any(String) } });
   });
   it('affiche le refus et le fallback sans remplacer par une réponse locale', async () => {
     await open('Contexte non vérifiable.', true, true); await ask('Pourquoi ma réponse est-elle fausse ?');
@@ -72,5 +72,21 @@ describe('Lot 2A : panneau branché sur les décisions serveur', () => {
     await open('Les indices sont interdits pendant une évaluation.', true);
     await ask('Donne-moi un indice');
     expect(container.textContent).toContain('évaluation');
+  });
+  it('Lot 2B affiche le fallback de fiche exact', async () => {
+    const fallback='Cette aide pédagogique n’a pas encore été validée par votre professeur.';
+    await open(fallback,true,true);await ask('Donne-moi un indice');expect(container.textContent).toContain(fallback);
+  });
+  it('Lot 2B propose objectif et erreurs fréquentes sans indice choisi par le client', async () => {
+    await open('Objectif validé.');await click('Objectif');await click('Erreurs fréquentes');
+    expect(invoke.mock.calls.map(c=>c[1].body.question)).toEqual(['Quel est mon objectif ?','Quelles erreurs fréquentes ?']);
+    expect(invoke.mock.calls[0][1].body).not.toHaveProperty('level');
+    expect(invoke.mock.calls[0][1].body.requestId).not.toBe(invoke.mock.calls[1][1].body.requestId);
+  });
+  it('Lot 2B réutilise le reçu sur un retry réseau', async () => {
+    await open('Indice autorisé.');invoke.mockResolvedValueOnce({error:{message:'network'},data:null});
+    await ask('Donne-moi un indice');expect(invoke).toHaveBeenCalledTimes(2);
+    expect(invoke.mock.calls[0][1].body.requestId).toBe(invoke.mock.calls[1][1].body.requestId);
+    expect(container.textContent).toContain('Indice autorisé.');
   });
 });
