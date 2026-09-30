@@ -1,103 +1,159 @@
-# Lot 2B — proposition de stockage des fiches d'aide
+# Lot 2B — Phase A2 : fiches d’aide pédagogiques
 
-Date : 30 septembre 2026. **STOP demandé : migration indispensable.**
-Branche locale : `captcf-lot-02b-assistant-help-packs`.
-Base après fetch : `origin/main`, `67c48e3e70872f895b926048067832bd767ce273`.
-Projet consulté en lecture seule : `gudcenhmzlcvhgbgklzw`.
+30 septembre 2026. **Implémentation locale terminée et testée ; aucune activation distante.**
 
-## Décision et périmètre réalisé
+Branche : `captcf-lot-02b-assistant-help-packs`.
+Base confirmée par fetch : `origin/main = 67c48e3e70872f895b926048067832bd767ce273`.
+HEAD initial : `e832fa90cbdadce85b19a617243429a386dc04c6`, précédé de `c33d9494`, sans autre divergence. Propositions SQL, rollback et handoff Phase A relus ; cartographie conservée.
 
-La consigne « Si une migration est indispensable : STOP ; produire seulement la proposition SQL et le rollback ; ne créer aucun chemin partiellement activable » s'applique.
+L’autorisation A2 lève uniquement le STOP local de Phase A. Le projet `gudcenhmzlcvhgbgklzw` n’a reçu aucune mutation ni requête de recette pendant A2.
 
-Les JSON d'exercices sont accessibles aux élèves autorisés à lire la ligne entière. Y stocker une fiche complète exposerait simultanément les trois indices, les interdits et l'explication avant remise. Les JSON privés des sources/familles ne couvrent pas tous les exercices et n'apportent pas de progression atomique. Les tentatives et événements que l'élève peut écrire ne sont pas des compteurs de confiance. Le niveau demandé est actuellement fourni par le client.
+## Commits et livrables
 
-Stockage proposé : deux tables dédiées, `assistant_help_packs` (révisions privées) et `assistant_help_progress` (progression serveur). Aucun droit client direct. Les métadonnées d'exercice existantes restent les références source/hash, pas le stockage de la fiche.
+1. `e2365dec` : migration, RPC SQL, tests SQL et rollback.
+2. `bc0eeff0` : intégration Edge/UI, adaptateur Louise et tests applicatifs.
+3. Commit de documentation contenant ce handoff ; SHA consultable avec `git log -1`.
 
-Livrables :
+Les RPC SQL sont dans le premier commit avec la migration afin de conserver son atomicité.
 
-- [Proposition SQL](../proposals/assistant-help-v1-storage-proposal.sql).
-- [Rollback proposé](../proposals/assistant-help-v1-storage-rollback-proposal.sql).
-- Ce handoff.
+- [Migration exécutable](../../supabase/migrations/20260930190810_assistant_help_v1_private_storage.sql).
+- [Rollback](../../supabase/secours/20260930190810_assistant_help_v1_rollback.sql).
+- [Runner PostgreSQL](../../supabase/tests/test_assistant_help_local.py).
+- [Contrat et validations](../../supabase/functions/_shared/assistant-help/contract.ts).
+- [Distribution Edge](../../supabase/functions/_shared/assistant-help/deliver.ts).
+- [Éditeur professeur](../../src/components/formateur/AssistantHelpEditor.tsx).
+- [Pilote navigateur](../../supabase/tests/test-assistant-help-browser.mjs).
 
-Les SQL sont hors `supabase/migrations`, bloqués par une exception explicite et **non exécutés**, même localement. Ce sont des propositions de stockage, pas une migration prête à appliquer : les RPC, l'immuabilité, la validation détaillée du JSON, l'idempotence et les tests SQL doivent être conçus ensemble avant activation. Le rollback refuse des tables non vides et n'utilise pas CASCADE. Il devra être complété si la migration finale ajoute des fonctions.
+Les deux fichiers sous docs/proposals restent des propositions historiques bloquées à l’exécution. La migration ci-dessus les remplace. CLI officielle 2.118.0 : version et aide vérifiées, fichier créé avec `supabase migration new assistant_help_v1_private_storage`.
 
-Aucun code produit, adaptateur Louise, panneau, interface Gemini ou nouveau test fonctionnel Lot 2B ajouté. Les deux commits demandés sont adaptés au point d'arrêt : proposition SQL/rollback, puis documentation. Aucun commit « code et tests » ne prétend implémenter une fonctionnalité absente.
+## Stockage, contrat et droits
 
-## Cartographie ciblée
+Schéma dédié `assistant_private` :
 
-Handoffs consultés : Lots 02A/A2C (contexte rôles), 02A1 Assistant devoir, 02A2 Louise, 02A3 exercices publiés, 02A4 assistant global et 05B-C Facts Editor. L'état distant lu aujourd'hui prévaut sur les anciennes mentions de versions dans ces documents.
+- `assistant_help_packs` : révisions, statut, source/hash facultatifs, empreinte serveur, body et audit.
+- `assistant_help_progress` : élève, exercice, révision, activité canonique, item, niveau consommé et reçus minimaux. Aucun texte de conversation ni copie des réponses.
 
-| Sujet | Référence et constat |
+Aucun accès direct aux tables pour anon, authenticated ou service_role. RLS activée et forcée ; schéma sans USAGE client et tables sans grants client. La fiche complète est retournée uniquement par la RPC de relecture au formateur propriétaire.
+
+Le contrat assistant-help-v1 contient objectif élève, consigne simplifiée, règles audio et items avec trois indices ordonnés, erreurs fréquentes, explication après remise et éléments interdits. SQL refuse les champs inconnus, longueurs excessives, mauvaise couverture des items et niveaux absents/dupliqués. TypeScript donne les erreurs près des champs ; SQL demeure autoritaire. Identités, dates, révision, source/hash et empreinte ne sont jamais acceptés comme preuves du navigateur.
+
+L’empreinte SHA-256 porte sur un JSONB canonique PostgreSQL : titre, consigne, compétence, format, niveau, contenu complet, règles audio, verrou transcription, outils d’aide et guide d’animation. Les champs d’audit sont exclus. Source/famille et items scellés sont aussi contrôlés. Aucune version calculée par le client.
+
+Une révision validée est immuable, sauf archivage conservant son contenu et son audit. Une nouvelle édition crée un brouillon. Validation explicite uniquement ; archivage de l’ancienne révision et activation de la nouvelle atomiques, avec index unique sur la fiche validée active.
+
+## RPC exposées
+
+Cinq fonctions publiques, search_path fixe pg_catalog, objets qualifiés, auth.uid obligatoire. EXECUTE révoqué à PUBLIC, anon et service_role ; authenticated uniquement. SECURITY DEFINER est nécessaire pour accéder aux tables privées sans ouvrir leurs grants. Les helpers internes n’ont aucun droit d’exécution client.
+
+| RPC | Entrées client | Autorisation |
+| --- | --- | --- |
+| assistant_help_save_draft | exercice, body, révision précédente facultative | rôle formateur et propriété exercices.formateur_id |
+| assistant_help_validate | exercice et révision | même propriétaire ; brouillon courant ; remplacement atomique |
+| assistant_help_archive | exercice et révision | même propriétaire ; contenu conservé |
+| assistant_help_read | exercice | même propriétaire ; historique, obsolescence, items et règles audio |
+| assistant_help_deliver | exercice, devoir OU séance, index item, action et request_id | rôle élève, rattachement réel et contrôles pédagogiques |
+
+Aucun user_metadata pour les droits. Aucun user_id, rôle, niveau d’indice, mode, preuve de remise, facts_hash ou version de contenu fourni comme autorité par le client.
+
+## Distribution et concurrence
+
+Le contexte est recalculé en transaction : devoir/exercice/élève ; appartenance au groupe ; exercice envoyé ou lien de parcours visible ; niveau individuel/groupe pour un lien commun. Une épreuve active impose l’évaluation. Publication générique : statut published ; pour une famille source, famille publiée et références scellées. Le statut draft historique des exercices Louise ne remplace pas leur preuve de publication familiale.
+
+La progression est liée au devoir ou à la séance, à la révision et à l’item. Le mode n’est pas dans la clé. Créer une nouvelle tentative côté élève ne remet pas le budget de séance à zéro. Un verrou transactionnel par élève protège les request_id entre opérations ; la ligne de progression est également verrouillée.
+
+Deux connexions avec des request_id distincts reçoivent les niveaux suivants distincts. Deux retries du même identifiant restituent le même résultat sans double consommation. Le transport navigateur conserve cet identifiant pour son retry réseau. Une réutilisation pour une autre opération est refusée.
+
+Les reçus ne stockent que sélecteurs, décision, niveau et identifiant ; le texte vient de la révision immuable. Les droits courants sont revérifiés avant replay : une archive, une version obsolète ou l’évaluation peuvent donc refuser un ancien reçu. Plafond défensif de 1 000 reçus par ligne, sans purge silencieuse.
+
+Exercice, source, famille et rattachements sont verrouillés pendant les vérifications. Un verrou SHARE court sur test_sessions empêche une insertion d’épreuve active entre ce contrôle et la projection ; mesurer sa contention avant un élargissement de charge.
+
+| Mode | Indices | Explication |
+| --- | --- | --- |
+| Entraînement | 1 puis 2 puis 3 | après remise et libération |
+| Devoir | 1 seulement | après remise et libération |
+| Évaluation | aucun | aucune ; technique/navigation seulement |
+
+Le contrôle existant de libération en séance est conservé. L’assistant ne déclenche pas l’audio et n’accorde aucune écoute supplémentaire.
+
+Projection élève : uniquement texte autorisé, décision et reçu minimal ; aucun body, choix scellé, liste d’interdits ou autre item. Sans fiche validée utilisable :
+« Cette aide pédagogique n’a pas encore été validée par votre professeur. »
+
+## Interfaces et Louise
+
+Dans Exercices, ouvrir le test/relecture (« Tester »). Le dialogue existant affiche « Aide de l’assistant » uniquement quand son parent professeur l’active. La sécurité des RPC reste indépendante de cette visibilité.
+
+Fonctions : statut/historique, objectif, consigne, trois indices par item, erreurs fréquentes, explication, interdits, règles audio, sauvegarde, validation distincte, nouvelle révision et archivage avec confirmation. Une nouvelle révision est préparée localement, puis créée en base par Enregistrer. Les fiches validées restent en lecture seule ; nouveaux items à compléter avant sauvegarde.
+
+Labels visibles, erreurs liées aux champs, focus sur le premier champ invalide, états chargement/sauvegarde, boutons ≥44 px et focus visible. Prévisualisation locale des modes, remise et libération sans distribution ni création d’activité réelle.
+
+AvatarAssistantPanel ajoute Objectif/Erreurs fréquentes. Dans captcf-assistant-qa, les questions pédagogiques passent d’abord par la RPC. Une erreur RPC ou migration absente ne retombe jamais sur l’ancien distributeur acceptant un niveau client. Navigation, signalement et lecteur conservent leurs chemins existants.
+
+L’adaptateur lit directement les constantes Louise : **21 items, 63 indices**, aucun texte recopié manuellement. Attribution « propriétaire » et date historique préservées avec une portée hints_only. SQL alloue seulement l’ordinal legacy pour les quatre exercices/source/hash connus et encore scellés ; l’Edge vérifie et projette le texte existant.
+
+Aucune validation fictive des champs Louise absents : objectif, consigne simplifiée et explication restent indisponibles jusqu’à validation explicite. Une fiche rédigée sur cet exercice désactive le fallback historique implicite. Aucune donnée Louise ou Éclipse distante modifiée. Dernier état distant relevé en Phase A : captcf-assistant-qa v11 ACTIVE/JWT true ; pas de requalification distante en A2.
+
+## TDD et résultats
+
+Tranches rouges puis vertes observées : sauvegarde professeur (RPC absente), distribution (RPC absente), rollback (fichier absent), contrat/adaptateur, frontière Edge, puis panneau professeur. Cas complémentaires ajoutés au fil des tranches.
+
+**PostgreSQL local : PASS.** Conteneur temporaire PostgreSQL 17, Docker desktop-linux vérifié via endpoint local npipe, réseau runtime désactivé, aucun port publié, aucun dossier hôte monté, stockage temporaire. Conteneur supprimé après chaque campagne.
+
+| Exigences SQL de la mission | Couverture locale |
 | --- | --- |
-| Exercice | `public.exercices` : `consigne`, `competence`, `format`, `niveau_vise`, `contenu` (items, choix et correction). `formateur_id` définit le propriétaire. |
-| JSON existants | `contenu`, `animation_guide`, variantes et aides publiées ne constituent pas un coffre privé. `pedagogical_sources.metadata` et `differentiation_families.payload` ont une portée source/famille, pas universelle. |
-| Relecture professeur | `src/pages/formateur/ExercicesPage.tsx`, aperçu `src/components/ExerciseStudentPreviewDialog.tsx` ; aucun nouveau panneau ajouté. |
-| Chargement serveur | `supabase/functions/_shared/assistant-pedagogique/load.ts` vérifie rattachement devoir/séance, mode, publication famille, source/hash et items scellés. Un exercice hors famille publiée reste actuellement refusé. |
-| Louise | `banks/registry.ts` → `banks/louise-hints-v1.ts` → `banks/deliver-hint.ts` et validation anti-fuite. |
-| Distribution | `assistant-pedagogique/index.ts` reçoit encore `args.level` ; pas de progression persistante imposant 1→2→3. |
-| UI élève | `src/components/eleve/AvatarAssistantPanel.tsx`, intégré dans `src/layouts/EleveLayout.tsx`. |
-| Remise/libération | Devoir : `resultats` ; séance : `exercise_attempts`. Vérification côté serveur, pas par indicateur client. |
+| 1–4 | anon/UID absent refusés ; élève et tiers refusés sur les RPC professeur ; propriétaire autorisé |
+| 5–10 | draft, archived, stale, exercice étranger et absence de rattachement refusés ; validated servi |
+| 11–13 | entraînement 1→2→3 ; devoir 1 ; évaluation 0 ; mode changé sans nouveau budget |
+| 14–16 | explication refusée avant remise/sans libération ; projection après autorisation |
+| 17–19 | retry identique ; request_id détourné refusé ; deux connexions et retry concurrent |
+| 20 | remplacement atomique ; validation obsolète échouée laissant l’ancienne fiche active |
+| 21 | accès direct au body refusé ; projection sans body |
+| 22 | rollback refuse les tables non vides ; rollback vide sans CASCADE préservant les exercices |
 
-## Contrat proposé assistant-help-v1
+Compléments : grants/search_path, immuabilité, JSON strict, anti-fuite pré-remise, ancien QCM options/bonne_reponse, séances/niveaux, changement de tentative, publication Louise synthétique, source/hash/item modifiés refusés.
 
-Contrat documentaire uniquement, aucune exportation/importation applicative.
+**Applicatif : 145 tests réussis, 12 fichiers.** Contrat, adaptateur, frontière RPC/Edge, panneau professeur, panneau élève, suites existantes assistant/Louise/accueil/Lot 2A4.
 
-| Champ | Règle proposée |
-| --- | --- |
-| `contract_version` | Littéral `assistant-help-v1`. |
-| `id`, `exercise_id`, `revision` | Identité de révision ; exercice réel ; numéro alloué côté serveur. |
-| `source_id`, `facts_hash` | Optionnels selon l'exercice, lus depuis les références autoritaires. Si présents : correspondance exacte à chaque service. Un hash sans source est refusé. |
-| `status` | `draft`, `validated`, `archived`. Sauvegarder n'est jamais valider. |
-| `exercise_content_version` | SHA-256 d'un instantané canonique calculé côté serveur ; jamais un hash fourni comme preuve par le client. |
-| `body.student_objective` | Texte validé expliquant l'objectif à l'élève. |
-| `body.simplified_instruction` | Consigne simplifiée validée, également contrôlée contre les fuites. |
-| `body.items[]` | Identifiant stable de chaque item ; trois indices ordonnés `{level: 1|2|3, text}` ; erreurs fréquentes ; explication après remise ; éléments interdits à révéler. Un exercice mono-consigne reçoit un identifiant stable explicite. |
-| `body.audio_rules` | Politique de replay et limite d'écoutes alignées sur l'exercice ; ne peut jamais augmenter les droits du lecteur ni ceux du mode. |
-| `validated_by`, `validated_at` | UID du formateur propriétaire et date serveur, absents du brouillon. Aucune valeur autoritaire acceptée du client. |
-| `created_by`, dates, archivage | Audit serveur ; conserver la validation antérieure lors d'un archivage. |
+**Navigateur local : PASS.** Chrome headless, données fictives, vrai client remplacé par une fixture, envDir désactivé, requêtes externes bloquées. Clavier, sauvegarde distincte de validation, 390 px sans débordement, boutons ≥44 px, modes et libération. Capture relue visuellement.
 
-Les types/longueurs, champs inconnus, couverture exacte des items, niveaux uniques et textes non vides seront vérifiés par un validateur strict. Le `CHECK` JSON de la proposition n'assure que la forme objet : **il ne suffit pas à valider le contrat**.
+**Build Vite : PASS.** Avertissements Browserslist, imports mixtes et chunks volumineux. TypeScript ciblé nouveaux modules : PASS. TypeScript global non vert, diagnostics hors du lot (SessionPlaylistPanel, SourceDifferentiationFamilyActions, TTSAudioPlayer, modules MCP, etc.) ; ce contrôle global n’est pas présenté comme réussi.
 
-L'empreinte doit couvrir titre, consigne, compétence, format, niveau, contenu pédagogique complet (items, options, correction), règles audio et références source/hash ; exclure les champs d'audit et les fiches elles-mêmes. La canonisation doit être spécifiée et testée entre les composants. Toute divergence bloque le service, même si le statut reste `validated`. `updated_at` seul ne suffit pas. Revalidation explicite requise ; jamais de report automatique de validation.
+**git diff --check : PASS.**
 
-## Conditions de la future implémentation
+Preuves locales ignorées par Git :
+- .local-security-evidence/captcf-help-test-c5f4593849b1/resultat.txt
+- .local-security-evidence/assistant-help-ui/mobile.png
+- .local-security-evidence/assistant-help-tsconfig.json
 
-1. RPC professeur : `auth.uid()` obligatoire, rôle formateur serveur et propriété `exercices.formateur_id`. Créer/modifier un brouillon, valider et archiver par actions distinctes. Une révision validée est immuable ; une nouvelle édition ouvre une révision brouillon. Remplacer la fiche active et archiver l'ancienne dans une transaction.
-2. RPC de distribution : identité issue du JWT, rattachement réel vérifié, publication autoritaire, mode recalculé, fiche validée et version/source/hash exacts. Verrouiller progression et révision avant de servir le prochain indice. Revalider le contenu dans cette transaction ; traiter les courses avec l'édition, l'archivage et les retries. Le client n'impose ni niveau ni utilisateur ni preuve de remise.
-3. Portée de progression canonique par élève, révision, activité et item. Le mode ne fait pas partie de la clé : un changement de mode ne doit pas remettre le compteur à zéro. Le passage devoir→séance ne doit pas permettre de contourner les plafonds ; les règles de rattachement font autorité.
-4. Entraînement : 1→2→3 ; devoir : 1 seulement ; évaluation : navigation/technique uniquement, aucun indice, correction, explication ou replay additionnel. Explication après remise, avec libération requise en devoir ; conserver le contrôle existant de libération en séance jusqu'à décision explicite sur sa sémantique.
-5. Projeter seulement le champ autorisé ; ne jamais retourner le JSON complet à l'élève, ni corrections, interdits, choix scellés ou justification. Tous les textes pédagogiques pré-remise passent les contrôles anti-fuite, pas seulement les indices. Erreurs fréquentes et consigne simplifiée sont également concernées.
-6. Absence, obsolescence, brouillon ou archivage : « Cette aide pédagogique n’a pas encore été validée par votre professeur. » Aucun indice inventé. Ce nouveau message **n'est pas encore implémenté** ; le fallback existant reste inchangé.
-7. Réutiliser `captcf-assistant-qa`, sans nouvelle Edge. Fonctions SQL à chemin fixe et objets qualifiés, EXECUTE révoqué à PUBLIC/anon, privilèges minimaux revus. Aucun service_role côté frontend. L'interface professeur future doit avoir labels visibles, clavier, boutons ≥44 px, erreurs près des champs et aucun débordement horizontal.
-8. Gemini : éventuelle interface de proposition de brouillon, désactivée ; aucun client IA initialisé ni appel ; validation toujours humaine. Rien de cela n'est activé dans ce lot arrêté.
+Reproduction :
+- `python -X utf8 supabase/tests/test_assistant_help_local.py` (Docker Desktop).
+- `node supabase/tests/test-assistant-help-browser.mjs` (Chrome local).
+- Vitest : assistant-help, assistant-pedagogique, accueil-navigation, tests src assistant/help/panneaux/accueil ciblés.
+- `npm run build` et `git diff --check`.
 
-## Louise et état distant vérifié
+Trois pilotes : Louise (banque + ordinal SQL synthétique + projection Edge), publié sans fiche (fallback exact), non-Louise validé (trois modes et explication conditionnée).
 
-Lecture du 30 septembre : `captcf-assistant-qa` **v11 ACTIVE**, `verify_jwt=true`. Le fichier déployé de banque Louise correspond au fichier local après normalisation des fins de ligne. 21 items, 63 indices ; quatre familles `review_status=published`, source `4a0e8321-9ece-42d7-bf76-8825b1e65e79`. Les lignes `exercices` ont encore `statut=draft` : ne pas remplacer la preuve de publication familiale par ce seul champ.
+## Limites et périmètre préservé
 
-Exercices : `62b06150-7942-4c41-bab9-fdba0a4d852c`, `972e14a8-9fe1-4f3d-93d1-9a8280028c91`, `bcbcef25-7dcf-4e35-97dd-1fb641ab9815`, `cb06e39a-e914-4729-8ce4-893e7f8faeaf`.
+Le schéma PostgreSQL de test est ciblé, sans replay complet du projet Supabase. Rôles, transactions et verrous réels ; claims JWT simulés. Le navigateur utilise une API fictive. Ce n’est pas une recette HTTP/JWT Supabase bout en bout. Compatibilité complète du schéma distant, CI, preview et recette HTTP restent à vérifier avant activation.
 
-Hash commun : `sha256:4fd8d5565ba8cedeb8fa0d9bbf20451dece02b4c83157f4303433398ba03f5a5`.
+L’anti-fuite est déterministe et lexical, complété par la validation humaine. Il ne prouve pas l’absence de toute paraphrase sémantique révélatrice. Aucune IA pour lever un refus.
 
-L'adaptateur futur lira les constantes existantes sans copie manuelle. Il conservera l'attribution historique « propriétaire » et la date de validation ; il ne fabriquera pas d'UID ni une validation des nouveaux champs absents. L'approbation des 63 indices n'est pas une validation rétroactive d'une fiche complète. Les champs absents devront rester indisponibles jusqu'à validation explicite. Aucune donnée Louise distante modifiée.
+Le rollback refuse toute perte après usage. Une récupération après mise en service nécessitera sauvegarde et décision explicite, sans suppression automatique.
 
-## Vérifications locales et limites
+Archives/MP3 Éclipse, docs/fichiers oral/, audit Studio, supabase/.temp/linked-project.json et preuves préexistantes préservés et exclus des commits. La CLI avait rafraîchi le cache suivi supabase/.temp/cli-latest ; seul ce changement a été remis à sa valeur initiale. Aucun fichier privé, MP3, .env, secret ou élément .temp ajouté.
 
-- **122 tests existants réussis, 9 fichiers** : `pedagogique.test.ts`, `lot-02a3-published-exercises.test.ts`, `louise-hints-v1.test.ts`, `accueil-navigation.test.ts`, `assistant-pedagogique-panel.test.tsx`, `avatar-assistant-contextual.test.ts`, `avatar-assistant-faq.test.ts`, `avatar-assistant-preflight-3b3.test.ts`, `lot-02a4-assistant-global-eleve.test.ts`.
-- Build Vite réussi. Avertissements : données Browserslist anciennes, imports statiques/dynamiques mixtes, taille du bundle. Aucun changement de dépendance entrepris.
-- `git diff --check` et contrôle de l'index SQL réussis ; fichiers SQL relus statiquement, non exécutés.
-- Les 20 tests Lot 2B demandés et les trois pilotes du nouveau parcours ne sont **pas réalisés** : ils nécessitent l'implémentation interdite par le point d'arrêt. Les 122 tests ne prouvent pas la sécurité des futures RPC, leur concurrence ou l'accessibilité d'un panneau absent.
+**Gemini : 0. Mutations distantes : 0. Push : 0. PR : 0. Déploiement : 0. Migration distante : 0. Exercice réel modifié : 0.** Aucune nouvelle Edge ni interface IA active.
 
-La future campagne rouge/verte couvrira les 20 cas de la demande : draft/validated/archived/obsolète ; exercice étranger et absence de rattachement ; entraînement/devoir/évaluation ; remise/libération ; réponse ou élimination révélée ; autre formateur et écriture élève ; fallback ; Louise ; zéro Gemini ; clavier. Ajouter une course de deux requêtes et un retry idempotent pour vérifier réellement la progression atomique. Pilotes locaux seulement : Louise, publié sans fiche, fixture non-Louise validée.
+## Autorisation suivante
 
-## Clôture et prochaine autorisation
+Demande immédiate proposée : autoriser uniquement le push de cette branche et l’ouverture d’une PR vers main, puis vérifier diff, CI et preview Vercel. **Aucune fusion ou mutation Supabase implicite.**
 
-Fonctions professeur et comportement élève : existant conservé, aucune nouvelle capacité Lot 2B disponible. Stockage retenu au stade proposition : tables dédiées privées ; **migration nécessaire : oui**.
+Après revue, une autorisation distincte devra nommer le commit exact et :
+1. le projet unique gudcenhmzlcvhgbgklzw ;
+2. la seule migration 20260930190810, après sauvegarde, comparaison du schéma et dry-run excluant toute autre migration ;
+3. la seule Edge captcf-assistant-qa, JWT requis ;
+4. une recette sur données temporaires explicitement autorisées, puis éventuelle fusion/frontend Vercel si tous les contrôles passent.
 
-Premier commit local : `c33d9494` (proposition SQL et rollback). Le second commit contient ce handoff ; son SHA est disponible dans `git log -2`.
+Aucune correction, confirmation, génération ou publication Éclipse/Louise, aucun Gemini et aucune modification de secret ne découlent de cette proposition.
 
-Fichiers préexistants non suivis préservés et exclus des commits : archive/dossier Éclipse, MP3, `docs/fichiers oral/`, audit Studio Audio, `supabase/.temp/linked-project.json`. Aucun fichier privé ou secret ajouté.
-
-**Gemini : 0. Mutations distantes : 0. Push : 0. PR : 0. Déploiement : 0. Migration appliquée : 0.** Les seuls accès Supabase sont des lectures de métadonnées, politiques, colonnes, état Edge/banque et publication Louise. Aucun appel fonctionnel distant de l'assistant.
-
-Prochaine autorisation nécessaire : poursuivre localement la migration complète, les RPC et leurs tests en base isolée, puis l'intégration professeur/élève et les pilotes. Cela devra préciser l'autorisation d'appliquer cette migration en environnement local isolé ; aucune application distante, aucun déploiement et aucun push ne sont couverts.
+Références consultées : [fonctions Supabase](https://supabase.com/docs/guides/database/functions), [changelog PostgreSQL septembre 2026](https://supabase.com/changelog/postgres-15-19-17-11-breaking-changes). SHA-256 natif PostgreSQL utilisé, sans chiffrement pgcrypto legacy.
