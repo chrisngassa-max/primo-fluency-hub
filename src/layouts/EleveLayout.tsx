@@ -1,3 +1,4 @@
+import { withHomeworkConsent } from "@/contexts/HomeworkConsentContext";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
@@ -15,9 +16,9 @@ import {
 import { cn } from "@/lib/utils";
 import AppFooter from "@/components/AppFooter";
 import { CapPublicHeader } from "@/components/CapBrand";
-import InterventionPlayer from "@/components/eleve/InterventionPlayer";
+import RawInterventionPlayer from "@/components/eleve/InterventionPlayer";
 import OfflineStatus from "@/components/eleve/OfflineStatus";
-import AvatarAssistantPanel from "@/components/eleve/AvatarAssistantPanel";
+import RawAvatarAssistantPanel from "@/components/eleve/AvatarAssistantPanel";
 import { AidePedagogiqueProvider, useAidePedagogique } from "@/contexts/AidePedagogiqueContext";
 import { useEffect } from "react";
 import { pageFamilyFromPath } from "@/lib/avatar/eleveRouteCatalog";
@@ -167,3 +168,7 @@ const EleveLayout = () => {
 };
 
 export default EleveLayout;
+
+const InterventionPlayer = withHomeworkConsent(RawInterventionPlayer, "both");
+
+const AvatarAssistantPanel = withHomeworkConsent(RawAvatarAssistantPanel, "both");
