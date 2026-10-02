@@ -44,7 +44,7 @@ async function loadOwnDevoirTitles(userId: string) {
     const { supabase } = await import("@/integrations/supabase/client");
     const { data, error } = await supabase
       .from("devoirs")
-      .select("id, statut, exercice:exercices(titre)")
+      .select("id, statut, exercice:exercices!devoirs_exercice_id_fkey(titre)")
       .eq("eleve_id", userId)
       .limit(8);
     if (error || !data) return [];

@@ -17,9 +17,17 @@ vi.mock('@/components/AIConsentModal', () => ({ default: () => <p>Consentement r
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {
   functions: { invoke: (...args: any[]) => state.invoke(...args) },
   from: (table: string) => {
-    const q: any = { select: () => q, eq: () => q, in: () => q, order: () => q, limit: () => q,
+    // Remote P0 schema exposes both devoirs_exercice_id_fkey and
+    // p0_homework_executable_fk: PostgREST rejects an unqualified embed.
+    let ambiguous = false;
+    const q: any = { select: (fields = '') => {
+      ambiguous = table === 'devoirs' && /\bexercices\s*\(/.test(fields);
+      return q;
+    }, eq: () => q, in: () => q, order: () => q, limit: () => q,
       single: () => q, maybeSingle: () => q, insert: () => q,
-      then: (resolve: any) => Promise.resolve({ error: null, data: table === 'devoirs'
+      then: (resolve: any) => Promise.resolve(ambiguous
+        ? { data: null, error: { code: 'PGRST201', message: 'Multiple relationships between devoirs and exercices', status: 300 } }
+        : { error: null, data: table === 'devoirs'
         ? { id: 'homework', eleve_id: 'student', statut: 'en_attente', exercice: state.exercise }
         : table === 'profiles' ? { nom: 'Test', prenom: 'E2E' } : null }).then(resolve) };
     return q;

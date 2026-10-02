@@ -105,7 +105,7 @@ async function submitPending(item: PendingSubmission) {
   if (consentError) throw consentError;
   const capabilities = consentCapabilities(consent);
   const { data: devoir, error: devoirError } = await supabase.from("devoirs")
-    .select("exercice:exercices(competence,format,contenu)").eq("id", item.devoirId).eq("eleve_id", item.userId).single();
+    .select("exercice:exercices!devoirs_exercice_id_fkey(competence,format,contenu)").eq("id", item.devoirId).eq("eleve_id", item.userId).single();
   if (devoirError) throw devoirError;
   if (!(item.kind === "text" && isDeterministicWrittenHomework(devoir?.exercice))
     && !(capabilities.ai && capabilities.voice)) throw new Error("Consentement requis pour cette fonctionnalité");

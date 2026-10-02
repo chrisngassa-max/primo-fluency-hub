@@ -13,7 +13,7 @@ export default function WrittenHomeworkRoute({ children }: { children: ReactNode
     queryKey: ['homework-consent-route', user?.id, devoirId],
     queryFn: async () => {
       const { data, error } = await supabase.from('devoirs')
-        .select('exercice:exercices(competence,format,contenu)')
+        .select('exercice:exercices!devoirs_exercice_id_fkey(competence,format,contenu)')
         .eq('id', devoirId!).eq('eleve_id', user!.id).single();
       if (error) throw error;
       return data;
