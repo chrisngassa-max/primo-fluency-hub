@@ -123,7 +123,7 @@ Contrat proposé :
 2. Rattachement explicite validé côté serveur entre devoir, élève, exercice et tentative. Une proposition de schéma possible est une liaison de tentative au devoir et de résultat à la tentative, avec contraintes et unicité adaptées ; ce choix exige une nouvelle validation. La paire globale actuelle ne suffit pas pour l'historique des réattributions.
 3. Fonction privée inaccessible à PUBLIC/anon/authenticated ; seule l'Edge autorisée reçoit EXECUTE. Objets qualifiés et search_path fixe, pas d'élargissement des RLS. Revalidation de propriété et de statut dans la transaction.
 4. Ordre de verrous stable devoir puis tentative, durée courte. Clé d'idempotence persistée : même remise retourne le résultat existant, contenu différent sous même clé refusé. Index unique soutenant cette règle et tests de concurrence.
-5. Normalisation explicite du score sur 100 : 0→0, 1→0,01, 80→0,8, 100→1. Poser les réponses et la correction serveur, completed_at et statut seulement à la réussite atomique. Échec de l'une des trois écritures : aucune écriture partielle.
+5. Contrat de score corrigé le 4 octobre 2026 : aucune normalisation déduite de la valeur ou du nom `score_normalized`. La proposition initiale de convertir systématiquement 1 en 0,01 est retirée. L'unité de chaque producteur doit être attestée avant tout adaptateur ; une valeur historique sans unité reste indéterminée. Voir le contrat P0.7 ci-dessous. Poser les réponses et la correction serveur, completed_at et statut seulement à la réussite atomique. Échec de l'une des trois écritures : aucune écriture partielle.
 6. Événements secondaires seulement après succès ; aucune génération ni file implicite requise pour finaliser.
 
 Tests attendus : identité étrangère, mauvais devoir/exercice, résultat répété, concurrence de deux remises, retry après perte de réponse, échec forcé à chaque écriture, score aux bornes, remise sans tentative préalable, réattribution du même exercice, bilan sans devoir, compatibilité des gardes et de la lecture professeur. Toutes les IA mockées ; aucune recette distante sans nouvelle autorisation.
@@ -153,3 +153,36 @@ Docker local ne répond pas (pipe desktop-linux absent) : aucune reproduction Po
 La suite utilisateur reçue s'arrête après « Appel externe ». Le présent dossier couvre les diagnostics A/B/C connus ; il n'invente pas d'autorisation de publication ou de Phase B.
 
 **Prochaine étape propriétaire : valider le périmètre de conception/implémentation serveur après lecture de ce dossier. Aucune migration créée, aucun trigger modifié, aucune mutation distante pendant P0.6.**
+
+## Cadrage P0.7 — décision propriétaire du 4 octobre 2026
+
+Ce complément remplace le périmètre d'arrêt ci-dessus pour la suite locale uniquement. Il ne constate pas une implémentation et n'autorise aucune Phase B distante. Les constats historiques P0.6 restent inchangés.
+
+| Lot | Périmètre local retenu | Critère de sortie |
+|---|---|---|
+| P0.7-A | Corriger la garde exercise_attempts incompatible avec le schéma réel, sans nouvelle colonne historique, sans élargissement RLS ni finalisation navigateur | Reproduction SQL rouge puis verte avec vraie garde et rôles ; synchronisation answers/item_results, reprise, protection des scores et identité, concurrence ; rollback local vérifié |
+| P0.7-C | Neutraliser l'enqueue automatique non consenti et bloquer la consommation des anciennes lignes sans autorisation vérifiable | Aucun INSERT implicite ; aucune prise en charge, attribution, retry ou requête externe pour une ancienne ligne non autorisée ; remise écrite conservée ; aucune suppression des lignes |
+| P0.7-B | Conception uniquement | Bundle actif récupéré et vérifié, identité métier d'une tentative validée, unités producteurs/consommateurs établies avant décision d'implémentation |
+
+A et C ne dépendent pas de la normalisation des scores : ils ne doivent ni recalculer ni convertir les notes. La file ne dispose pas aujourd'hui d'une preuve suffisante de confirmation : ni consentement IA seul, ni statut pending, ni ancienneté, ni raison serie_completed ne valent autorisation. En l'absence de preuve, le consommateur doit refuser sans appeler le générateur. Toute évolution de schéma ou d'Edge reste exclusivement locale ; aucun déploiement, push, fusion ou mutation distante n'est couvert par ce cadrage.
+
+### Contrat cible de score, préalable à B
+
+L'unité canonique choisie pour le **futur contrat de finalisation** est un pourcentage numérique dans [0,100], désigné explicitement `score_percent`. Ce nom est une notation de conception, pas une colonne ajoutée ni une modification d'API existante. Le choix n'attribue rétroactivement aucune unité aux données existantes.
+
+- Un producteur doit déclarer une unité vérifiée et versionnée : pourcentage, ratio [0,1] ou points avec dénominateur connu. Un simple nombre sans provenance/unité est refusé par le futur contrat, sans annuler ou modifier aujourd'hui le parcours de remise existant.
+- Aucune heuristique `score > 1`, `score <= 1`, aucun raisonnement à partir du seul nom `score_normalized`.
+- Les adaptateurs ne pourront être implémentés qu'après preuve sur le code effectivement actif et tests du producteur. Pas de conversion de la valeur historique 1, pas de backfill automatique, pas d'écrasement d'un score ambigu.
+- Conserver le caractère provisoire/définitif séparément de l'unité. Une note provisoire n'autorise pas une finalisation définitive.
+- Inventorier aussi les consommateurs : affichage, seuils, risques, statistiques et synchronisation. Ils doivent interpréter la même unité déclarée. La compatibilité des colonnes historiques sera une décision explicite de B, pas un changement transversal inclus dans A/C.
+- Tests futurs : valeurs 0, 1, 100 avec unité explicite ; ratio 1 explicitement identifié ; points 1 sur un maximum connu ; unité absente/inconnue, NaN, infini et hors bornes refusés ; tests des consommateurs. Les mêmes valeurs numériques de producteurs différents ne doivent jamais être assimilées sans unité.
+
+### Premiers indices locaux d'unités incompatibles
+
+Lecture seule du code local, sans certification des bundles distants :
+
+- `correction-server.ts` calcule `Math.round(correctCount / countedItems * 100)` ; `submit-devoir-result` transmet ce score à resultats.
+- `submit-seance-answer` affecte directement `result.score` à `score_normalized` et `result.correctCount` à `score_raw`.
+- `LiveExercisesPanel` et `StudentAnswersDialog` multiplient `score_normalized` par 100 pour l'affichage, tandis que `PlayExercise` et `S01DemoPage` l'affichent directement avec un signe pourcentage.
+
+Cette divergence suffit à bloquer une conversion générale. Ce relevé n'est pas un inventaire exhaustif, ne prouve pas l'unité de chaque ligne historique et ne justifie aucune correction automatique de données.
