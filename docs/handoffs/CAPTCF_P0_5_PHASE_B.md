@@ -114,3 +114,19 @@ Les fichiers non suivis préexistants ont été préservés. Le seul fichier tem
 
 Reprendre dans D:\SITES\CAPTCF avec ce rapport. Migration déjà appliquée, données temporaires déjà nettoyées, PR49 toujours au HEAD autorisé. Ne pas refaire l'implémentation ni appliquer à nouveau la migration.
 Résoudre le périmètre de la recette élève et compléter les preuves UI manquantes avant toute décision de fusion ; ne pas autoriser implicitement generate-post-devoir-bilan ou Gemini.
+
+## Clôture UI2 — 4 octobre 2026
+
+Cette section actualise les limites de la recette élève décrites plus haut ; elle ne rejoue pas les contrôles serveur acquis. Build local a0b5ad5790437692956fd799c76de2ae2e27314e, incluant 5799cf02 (consentements) et a0b5ad57 (jointures qualifiées).
+
+- Brouillon conservé après un vrai rechargement navigateur : PASS. Mardi coché avant/après ; deuxième question vide, poursuite normale possible ; même devoir, même tentative.
+- Remise déterministe depuis le bouton normal : PASS. Résultat métier unique, score 100 %, rattaché au bon élève et à resultats.devoir_id ; devoir passé à fait.
+- Une seule action UI de remise ; le nombre exact de POST et son statut HTTP ne sont pas certifiables par les logs disponibles. Ne pas confondre événements Boot/Shutdown et invocations métier.
+- Suivi incomplet : exercise_attempts.answers={} et item_results.answered=0 pendant la saisie ; après remise, tentative encore in_progress, score_normalized et completed_at nuls.
+- Une ligne homework_generation_queue pending liée à la recette a été identifiée et supprimée avant exécution.
+- Aucun consentement enregistré pour le compte, aucun accord IA/voix créé par l’agent, aucun microphone/STT/TTS. Aucun appel Gemini effectué ou observé ; journal IA annexe classifyAndEmitErrors=blocked_no_consent, provider/model nuls ; aucun bilan ni notification. L’absence de logs exhaustifs ne certifie pas une absence globale sur tout le projet.
+- Nettoyage complet : trois comptes synthétiques (les deux essais ff dd supprimés sur autorisation explicite), sessions/refresh_tokens, groupe, séance, exercice, devoir, résultat, tentative, événements, logs et file pending. Contrôle global des références UUID public vide ; Auth vide pour les comptes de test.
+- Empreintes métier revenues exactement au baseline : exercices 815 / 46ede716a95c3865a55c8c7886cf447e ; devoirs 1856 / 1c4b1740ccf6ae3251d4c2be5cce7cfe ; exercise_assignments 1799 / 77840e66744280bad7027316ef7f503c ; resultats 1117 / ccba160478930b8fbc357daa0127aa6c.
+
+Les contrôles UI principaux réussissent, mais le suivi et la file automatique nécessitent le diagnostic P0.6. Aucune fusion, nouvelle migration, modification Edge, publication ni déploiement. Preuves privées conservées hors Git dans .local-security-evidence/pr49-consent-ui-20261002/.
+Préflight P0.6 : PR49 revérifiée ouverte/non fusionnée, migration 20261001074826 présente exactement une fois, fixtures ciblées absentes. Les rapports locaux non suivis préexistants restent préservés.
