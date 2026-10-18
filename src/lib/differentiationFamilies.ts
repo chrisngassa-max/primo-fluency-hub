@@ -30,6 +30,7 @@ export type DifferentiationFamily = {
   };
   payload: any;
   published_exercise_id: string | null;
+  linked_exercise?: { id: string; statut: string; validation_status?: string; reviewed_by?: string | null; reviewed_at?: string | null; formateur_id?: string } | null;
   generation_error: { message?: string; code?: string; support_compatibility?: any } | null;
 };
 
@@ -75,7 +76,21 @@ export async function fetchDifferentiationFamiliesForSource(sourceId: string): P
     .neq("review_status", "archived")
     .order("created_at", { ascending: false });
   if (error) throw error;
-  return (data ?? []) as DifferentiationFamily[];
+  const ids = (data ?? []).map((f: DifferentiationFamily) => f.published_exercise_id).filter(Boolean);
+  let exercises: any[] = [];
+  if (ids.length) {
+    const result = await supabase.from("exercices").select("id, statut, validation_status, reviewed_by, reviewed_at, formateur_id").in("id", ids);
+    if (result.error) throw result.error;
+    exercises = result.data ?? [];
+  }
+  return (data ?? []).map((f: DifferentiationFamily) => ({ ...f, linked_exercise: exercises.find(e => e.id === f.published_exercise_id) ?? null }));
+}
+
+export function isFamilyPublicationCoherent(family: DifferentiationFamily) {
+  return family.review_status === "published" && !!family.published_exercise_id
+    && family.linked_exercise?.statut === "published"
+    && family.linked_exercise?.validation_status === "approved_human"
+    && !!family.linked_exercise?.reviewed_by && !!family.linked_exercise?.reviewed_at;
 }
 
 /** @deprecated Prefer fetchDifferentiationFamiliesForSource. */
@@ -207,7 +222,7 @@ export async function addDifferentiationFamilyFeedback(
 }
 
 export async function publishDifferentiationFamily(familyId: string) {
-  const { data, error } = await supabase.functions.invoke("publish-differentiation-family", { body: { familyId } });
+  const { data, error } = await supabase.functions.invoke("publish-differentiation-family", { body: { familyId, humanReviewConfirmed: true } });
   if (error) throw error;
   if (data?.error) throw new Error(data.error);
   return data as { exercise_id: string; target_level?: SliceLevel; niveau_vise?: SliceLevel };

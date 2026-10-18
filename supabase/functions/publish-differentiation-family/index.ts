@@ -1,12 +1,13 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { familyVariantToExerciceRow } from "../_shared/family-to-exercice-adapter.ts";
 import type { DifferentiationFamilySliceV1 } from "../_shared/differentiation/types.ts";
-import { getSliceTargetLevel } from "../_shared/differentiation/types.ts";
+import { getSliceTargetLevel, getSliceVariant } from "../_shared/differentiation/types.ts";
 import {
   getPedagogicalSourceReadinessError,
   isPedagogicalSourceReadyForDifferentiation,
 } from "../_shared/pedagogical-source-guards.ts";
 import { pickDeterministicCoMasteryPoint } from "../_shared/differentiation/publish-mastery-point.ts";
+import { humanPublicationFields, linkedReviewMatches, publicationReviewError } from "../_shared/differentiation/publication-review.ts";
 
 const headers = {
   "Access-Control-Allow-Origin": "*",
@@ -31,25 +32,18 @@ Deno.serve(async (request) => {
     if (!user) return json(401, { error: "AUTH_INVALID" });
     const body = await request.json().catch(() => ({}));
     if (typeof body.familyId !== "string") return json(400, { error: "FAMILY_ID_REQUIRED" });
+    if (body.humanReviewConfirmed !== true) return json(422, { error: "HUMAN_REVIEW_REQUIRED" });
 
     const { data: isAdmin } = await admin.rpc("has_role", { uid: user.id, target_role: "admin" });
     const { data: family, error } = await admin.from("differentiation_families")
-      .select("id, source_id, source_content_hash, created_by, generation_status, validation_status, review_status, published_exercise_id, payload, target_level, referential_version")
+      .select("id, source_id, source_content_hash, created_by, generation_status, validation_status, validation_report, review_status, published_exercise_id, payload, target_level, referential_version")
       .eq("id", body.familyId)
       .maybeSingle();
     if (error) throw error;
     if (!family) return json(404, { error: "FAMILY_NOT_FOUND" });
     if (!isAdmin && family.created_by !== user.id) return json(403, { error: "FAMILY_FORBIDDEN" });
-    if (family.published_exercise_id) {
-      return json(409, { error: "FAMILY_ALREADY_PUBLISHED", exercise_id: family.published_exercise_id });
-    }
-    if (
-      family.generation_status !== "generated"
-      || !["passed", "passed_with_warnings"].includes(family.validation_status)
-      || family.review_status !== "validated"
-    ) {
-      return json(422, { error: "FAMILY_NOT_APPROVED_FOR_PUBLICATION" });
-    }
+    const reviewError = publicationReviewError(family, body.humanReviewConfirmed);
+    if (reviewError) return json(422, { error: reviewError });
 
     const payload = family.payload as DifferentiationFamilySliceV1;
     const targetLevel = family.target_level ?? getSliceTargetLevel(payload);
@@ -81,6 +75,23 @@ Deno.serve(async (request) => {
     const audioScript = transcription?.reviewed_text?.trim();
     if (!audioScript) return json(422, { error: "REVIEWED_TRANSCRIPTION_REQUIRED" });
 
+    const review = humanPublicationFields(user.id, new Date().toISOString());
+    if (family.published_exercise_id) {
+      // Reuse the linked exercise; the caller's ownership RLS is mandatory.
+      const { data: linked, error: linkedError } = await caller.from("exercices")
+        .select("id, formateur_id, statut, titre, consigne, contenu").eq("id", family.published_exercise_id).maybeSingle();
+      if (linkedError) throw linkedError;
+      if (!linked || linked.formateur_id !== user.id) return json(403, { error: "EXERCISE_REVIEW_FORBIDDEN" });
+      if (linked.statut === "published") return json(409, { error: "FAMILY_ALREADY_PUBLISHED", exercise_id: linked.id });
+      if (linked.statut !== "draft") return json(422, { error: "EXERCISE_REVIEW_STATE_INVALID" });
+      if (!linkedReviewMatches(linked, getSliceVariant(payload).exercise)) return json(422, { error: "EXERCISE_REVIEW_CONTENT_DIVERGED" });
+      const { data: updated, error: updateError } = await caller.from("exercices")
+        .update(review).eq("id", linked.id).eq("formateur_id", user.id).eq("statut", "draft").select("id").maybeSingle();
+      if (updateError) throw updateError;
+      if (!updated) return json(409, { error: "EXERCISE_REVIEW_CONFLICT" });
+      return json(200, { ok: true, exercise_id: updated.id, target_level: targetLevel, niveau_vise: targetLevel });
+    }
+
     const { data: masteryPoints, error: masteryPointsError } = await admin
       .from("points_a_maitriser")
       .select("id, ordre, niveau_min, niveau_max, sous_sections!inner(ordre, epreuves!inner(competence, ordre))")
@@ -100,26 +111,26 @@ Deno.serve(async (request) => {
       }
       : null;
 
-    const { data: exercise, error: insertError } = await admin.from("exercices")
-      .insert(familyVariantToExerciceRow(
+    const { data: exercise, error: insertError } = await caller.from("exercices")
+      .insert({ ...familyVariantToExerciceRow(
         payload,
         user.id,
         audioScript,
         defaultPoint.id,
         audioRef,
         family.referential_version ?? null,
-      ))
+      ), ...review })
       .select("id")
       .single();
     if (insertError) throw insertError;
 
-    const { data: publishedFamily, error: updateError } = await admin.from("differentiation_families").update({
+    const { data: publishedFamily, error: updateError } = await caller.from("differentiation_families").update({
       review_status: "published",
       published_exercise_id: exercise.id,
     }).eq("id", family.id).is("published_exercise_id", null).select("published_exercise_id").maybeSingle();
     if (updateError) throw updateError;
     if (!publishedFamily) {
-      await admin.from("exercices").delete().eq("id", exercise.id);
+      await caller.from("exercices").delete().eq("id", exercise.id);
       const { data: alreadyPublished } = await admin.from("differentiation_families")
         .select("published_exercise_id")
         .eq("id", family.id)
