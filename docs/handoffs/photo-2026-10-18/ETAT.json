@@ -1,0 +1,1485 @@
+{
+  "date": "2026-10-18",
+  "source": "D:\\SITES\\CAPTCF",
+  "baselineDeclared": "7cc9acc147940ce1fc5622b6ed87733499096916",
+  "baselineDeclaredState": "absent localement et refus not our ref par GitHub ; comparaison exacte impossible",
+  "lastRecoverableBaseline": "47fdfff4827487c3253927aba0a925e1c7aac1b4",
+  "comparisonCaution": "branche divergente ; range et diff documentés, ne pas présenter cette référence comme la transmission du 5 octobre",
+  "initialTrackedFiles": 2231,
+  "initialUntrackedFiles": 41,
+  "initialUsefulUntracked": 27,
+  "initialIgnoredFiles": 38418,
+  "ignoredCategories": {
+    "C": 32238,
+    "E": 6180
+  },
+  "nestedRepositories": [],
+  "submodules": [],
+  "tests": [
+    {
+      "command": "npm run test -- [9 fichiers nouveaux/bilan présence]",
+      "files": 9,
+      "passed": 51
+    },
+    {
+      "command": "npm run test -- [17 suites consentement/aides/alertes/routage/Studio]",
+      "files": 17,
+      "passed": 179
+    },
+    {
+      "command": "node --test scripts/sync/captcf-photo.test.mjs",
+      "passed": 2
+    },
+    {
+      "command": "npm run build",
+      "result": "succès ; avertissements taille des chunks, imports statiques/dynamiques et Browserslist ancien"
+    }
+  ],
+  "migrations": [
+    {
+      "file": "supabase/migrations/003_placement_tests.sql",
+      "sha256": "258065459f8c7e1ff9d51d929e6c90f3b177350339e88aa0883b626b7f8841a6",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260317202832_4faa0bcf-292f-49b4-b8a5-87b575e3912f.sql",
+      "sha256": "e33d07f592c83c1574a19911f4cdf810de534a16d5353ae746339c8657f13628",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260317202908_adbd594f-a88c-486f-b4d7-9264f4677053.sql",
+      "sha256": "910195298ffd3c5bda1ed9037be930cbaa8a5dd27198993837794a4927817bad",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260317202920_c067ff8c-bff3-4fa3-8f88-053378c7f04b.sql",
+      "sha256": "b18546553256f158aba2f9ed87a0c6261ed27a5c43eec6f92e932366e0445955",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260317204728_f8df7fca-79d1-4a84-aec5-12aa0bfe8dbe.sql",
+      "sha256": "d5a65c1d968c87a67775fca43f842684181cd5b71997e46dc70a167a2e7f9489",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318140430_36f6ecaf-3212-468b-b571-1c092d095adf.sql",
+      "sha256": "6f68df353ef5905e522f529a29ccb295a8f541a508086ead2e2abf532d074658",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318140827_557e95a7-ea8a-4ad8-9b8e-f3db3c2b6835.sql",
+      "sha256": "965d87ea25d53fa0f40f67e86dfcf23d623369849b3972ddfbdf914be3a22567",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318140844_386ef687-a03e-4426-a3f6-b1df37d4c00f.sql",
+      "sha256": "e03abc5db7b915af3b14e361a72ca2ca2573036e19886fc90c81ec82f466d020",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318153011_889fd749-90b4-4b9e-b392-3996689e5ceb.sql",
+      "sha256": "55fed5b2b4cfa086179d51bd8a4b74a302d617a6dbb3141f732a8e8bfefae0a7",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318164151_dc895204-b14a-4475-a486-bbd260fdc291.sql",
+      "sha256": "10e97e7dc19ab1acaac7a85de3ee396f44ec7bdc38f424d31629c9fb335b9715",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318164456_101febef-b306-48eb-884f-736401cd37c0.sql",
+      "sha256": "432d1e0b26284be72d5011c6927ab9cea446d932f7a69ad8e86207b013056b00",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318175957_6dda6e51-3005-4bfa-8b68-62b9594acb30.sql",
+      "sha256": "d72345cc7c6da5c1ba88b3c6e8585284781448e88fc90f389c70f735d9214e7b",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318182152_c0f7a46f-e64f-4e49-a23f-7f0530e67e0c.sql",
+      "sha256": "ceb6b987ad59b31702182a750b2b4cd49a8c91b8015c67a173474e70fc0b4a5b",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318183407_a342f7de-1103-4222-bdc2-65474b60abe8.sql",
+      "sha256": "023e2e7fb1e41094cce9c167abbba74249d46c23131212e8c8b3ea4f842b67a8",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260318185425_e96401f1-ec55-4bb9-abae-3b0cc332cff2.sql",
+      "sha256": "e14d6ab805c133fc6835e8b3ea08b67a9c47691cd84a5bc4e6dd624c99599d42",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260319205015_00b5be49-d630-490a-bcf3-dab917ffedc3.sql",
+      "sha256": "55e741e074b0542052ec1d1e87ccbf14cf84aa67ebc28dc666caf6a6bd447d51",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260319230242_d6902184-e80d-4ef2-822b-ea244dcfc91d.sql",
+      "sha256": "8de106d93a17d6834cb56b63658ea8d0b321f04bf1dd31d944d1750d47336d13",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260320084646_ffe19b21-d8b7-41f5-bfeb-aa9bcfc4176f.sql",
+      "sha256": "cfdb43576ccf0dd25b303974f434b14830e1fad5adac0ce0f232540a388c7344",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260321012250_8b2f7564-1868-4129-9540-03722a5546a8.sql",
+      "sha256": "968b55eb581e0c84658e8a5e7683ac690a6f2bae49b5537f52ea2a636b069689",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260321012612_ab4387f1-adfe-4a66-bf11-65c78d325770.sql",
+      "sha256": "264b5722de41a3bbf0e2da9f89f99241726bb28b3d5af411d046b7065cff2fd9",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260325050338_9b0a2efb-9355-4a47-9b57-367eed00bfed.sql",
+      "sha256": "5bfafb994e5ee27f3a156517db9ddea207ecca46afbb10d998b8afffef90aaac",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260325055536_email_infra.sql",
+      "sha256": "a8c4eb06452d93725c6204a20c3d3764305e64fd2b8346c9ca0546a7ecf95fc3",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260325140847_701caf53-1d7a-4e1f-ae42-e8f1abf8fe20.sql",
+      "sha256": "35a78cc117951ac28fc431f6448e250214af0998c6cf18177773f0cf477dec90",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260327061751_1c8dcd9d-4813-4c43-877e-9ea22397ef85.sql",
+      "sha256": "609c9b6de275e595b5e3875bf091ed2d356895cd1908e90430a9588aac20105d",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260327064135_6d2ae5d8-506b-4021-a4a6-50e8c5536abb.sql",
+      "sha256": "66ff1937cc6f6da836115d57e8be9aacf001f4836db1cd09aaa920cb18751a12",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260327082922_f8e3421d-20c5-4de7-a5b3-0467605bd68b.sql",
+      "sha256": "aac7ae027ec08156fd570c425d60c9b89336f359a3dea1b02c0c608ec3ef5970",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260327082934_06deead6-4670-433e-bb6b-6223c71e2327.sql",
+      "sha256": "ee4219b1d667e13c3640e3cb483cd5ddd6c474329b09de53f733213cec807bae",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260327141859_6f916ef0-2359-420e-a751-d69e747bb9c1.sql",
+      "sha256": "24e2f1de58795a630f05de6d4d57a236d2ad6d175e7de31cc21bcd3ce00d723f",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260328091502_889f3042-e934-477b-a704-40cdbad0c400.sql",
+      "sha256": "b78171d48e4d647d73265ba1e45054e2112c48617a0e2ce096093cf613377be7",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260328141319_6998d7be-c878-4b04-8e77-3284baaa194d.sql",
+      "sha256": "f09de89190f8fe4cc3f517cd5ed2e65fcbf7527ab05be2808823664a7cb9cd72",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260329094619_b48c8bb4-3c80-4780-8e93-c205352fd498.sql",
+      "sha256": "85b2fc9991a427592440cb7398dbee3310903aa1f63b005cfbd87d20c287de31",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260329111641_8e9d9634-c729-4f6f-8a5b-c45fa3facb07.sql",
+      "sha256": "fba0f103a6a4b52eddf28d0f6beeb1d12d863ebd1f5c999d03fcfd71545d6c1a",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260329130000_gabarits_pedagogiques.sql",
+      "sha256": "3fd983d9cae7d9ea30a9ecf508c947287cc1863c43e2420d17ddca3b47c4a517",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260329132145_644b51b3-4258-417b-92fb-ae67b741dc4d.sql",
+      "sha256": "85bef20216010ff295a02b50c81641f492abee4f0c41549eb3f3e2f45129263b",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260404005159_1a4e2d27-7808-4474-95dc-d9253a7f7b04.sql",
+      "sha256": "67dd1f3bdb3d1d72dcd76ef365beeaa1dab02529b54ba7f866bb7a05b2d04a07",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260404005845_26ef6da0-5c9f-423b-9d77-a585340b47aa.sql",
+      "sha256": "1328fd3ec07f109952ea6cb6385d1f8e19ae17575d1136c3c3bdc0e476ce7965",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260404015611_f33b987a-a523-4c8c-9193-ea21e03c7966.sql",
+      "sha256": "0084e4be140c546af592bb9de64294636b8250a3715f0af7b69241bcaa1608d1",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260404021402_fc4230a1-cfc1-41ea-8722-4fb7ac6b3bb3.sql",
+      "sha256": "c51d75e515ffc28f11ed62049604f4f69520cb89ad6689a1f671ab376d16bd41",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260404024511_173ee648-216e-4c39-a819-ac9870965d6e.sql",
+      "sha256": "e9492095748426c61d35e754ec20a89a80e73667cb62c9bc0a89d1e5597b5871",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260405113631_037a29ed-ff59-4231-9a28-0943398b22f5.sql",
+      "sha256": "83227573d9909ecf7410310eabffdf4ff0a5fe67706e6a355f8378086b66780f",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260405115240_fac4c27b-b52a-401f-a35e-81c56162e1e4.sql",
+      "sha256": "5ddb827356f025c767a3ab42bbcbb015f14e44d93b5f7c3abf55c77c0bd06cec",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260406121320_e5580fee-be66-4130-bb01-0c4763f6d7a7.sql",
+      "sha256": "3c29bf944e9a07a2fa57add8689e52ac4247071652503e47bab23b464a5ee837",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260406122059_54351a2b-05ff-4b00-b848-25ad514c5d6e.sql",
+      "sha256": "2a5985aff57218442a43db6d6619372932b58e234faa4a702736c543a46ea1e7",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260406122433_25a443b0-831d-4620-bd9a-b2b9b020de6e.sql",
+      "sha256": "71ab69fdcd147fae886f82345a9b7cd159fc2142550e74c398c081f16ab27e02",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260406122923_f83b8f3b-94b5-4868-919b-784cde5c69da.sql",
+      "sha256": "cfa5449a7656573b02a77b646d5cf9c271a9c7b8d9fd855ae5230829f7383425",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260406141111_bb08d2c6-46d2-4545-9af1-ad51c7eae5f9.sql",
+      "sha256": "6620f3d2d22fefa0836f74586b05841b9646a5d3a57d57a2aa1e08500b3a9ec4",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260407225919_2ef05055-51bc-43eb-a416-cf1c0085c63c.sql",
+      "sha256": "f525e81bb029444c09edff6c54c18980fc60846c0dd0537e67b00661d0eb3ce6",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260408110441_bbbbfa9b-b684-42aa-98fd-c1c4301653d9.sql",
+      "sha256": "7f01a71bd8ae3665af349d7770612be1dcf193da047be35233d13b538f61581a",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260408110933_76e5aeb1-462c-47aa-98fe-cd46d29ebd49.sql",
+      "sha256": "dadc8473d009e2f871d428e39cdbaae5f322882944eefb2ba89bb0b5968a7d3c",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260410235908_bdd4fa16-9bde-4c5a-8f93-807fdbcbd240.sql",
+      "sha256": "072e34f1d30e7bc3b042ee54488f5d8563b7ad80550dcf9e2f36b3ee554ef42b",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260411104032_dff5cc85-444e-4bd0-8be9-8eef7aac48dd.sql",
+      "sha256": "f72e35b1114fab389f7baf77862c14fc7506089c3ddc01747a8900edb97f8de9",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260411105459_928603d3-8bd0-4acf-8e98-317b71b7118f.sql",
+      "sha256": "441d3db38c97636d4d048c7b22a016f16d246cd28f4a46a648120378ae7da916",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260411110621_9323c96f-307b-4030-94dd-6965a5860632.sql",
+      "sha256": "2dd146136acdbfb1aed9874f255caa38b49d34128783032d6559a2801bdd4f99",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260412055419_526e6f3c-181e-43f5-9670-8c4851c9af12.sql",
+      "sha256": "2dffb08aa11064c17201287e72613e3197621a9cdf6a860ec3d74a97f1658fcf",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260412095228_75325d6d-d6c2-45ae-bca6-709a24e8ba25.sql",
+      "sha256": "abbee4e97b95b9a82da97e7763069ae141e71989c63bfd94e48fc5060bfd6c6b",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260413051328_3fb66bc3-ea4c-4a84-ace7-b90806dde26b.sql",
+      "sha256": "23dcb842e88acd68c710660858af7d7b33440762c75524cbc8f5bce81083a6f6",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260413051425_e232e583-bb3f-41bc-bea8-05229b8a0360.sql",
+      "sha256": "dae5c1c746d48de40671fc241beec5d7571365babb02c58ed2c117c393230277",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260414211154_cc7c0141-2f20-4b62-95e2-c6526c71ab10.sql",
+      "sha256": "89b6ee7c4c607bb43b1cf564ef906cecc7c147d40855ac9780cca642702eb7f9",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260414211313_1e32e2c3-f373-4c4e-b8b0-3b98df1e5b8e.sql",
+      "sha256": "7704f8fc1a4f86e3a1b13e87db6327dbd883a26b04921152ffde8f2f232ef044",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260414212038_b71c8073-9c20-473e-9a0b-8352e3fa22a4.sql",
+      "sha256": "054441f858331143a74f0592119c479dbe9ab27b82453e26095982a90319990e",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260415055152_eaa714e9-7acd-4e6c-8c5a-3096a16ba434.sql",
+      "sha256": "7ff988ca412e14038b79e3ce410ff7c720ba6375c75b0d0e1b61b15ae48266c9",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260415145034_f2c6b8c1-3436-4f5e-8231-587c92d26743.sql",
+      "sha256": "45afe6b9b4e378e399a7aef171c7e573e6d5e0be7ef7ee3a63a73415b0b9896d",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260415203614_512f474e-5e74-42df-bd01-dfadabaf0c4a.sql",
+      "sha256": "810105a59e00eb18ca6e04df69f76f254b0b860cd495e4773a625e29b7fd65f2",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260416120217_e2d38640-0704-41e6-b445-83f3aac6473f.sql",
+      "sha256": "f1aa1625a20012902b24351402fa2033efde363885af2ca1b66953c5411585ba",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260416200037_9ec38d95-f2e3-400c-a5f1-153f9ab10599.sql",
+      "sha256": "a056929a05195c3dbd0fd1f549e1d0609563052606177abdb447defb5ae05630",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260416200227_791ed072-7de9-4625-9c0f-42e31b0e13d8.sql",
+      "sha256": "431e02a6e2418a2a5c84dab38d6109e7fe5d01e121fa6f9d55b9681d6c08864c",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260417104139_843feac9-112c-4ead-950a-ececa8c8a819.sql",
+      "sha256": "b3fd2c94957935321e589caf55fbd0538593333f5aa09dc4bdba00611f9c6bc4",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260417212727_5ec3c926-60b2-40a4-8fcb-99c583123408.sql",
+      "sha256": "f6ebc425497707620e966344f84f1703fd25ba54c02a3d2116d66c5d033461a1",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260421072252_1461620c-532e-40a4-8019-dce45fbfc1b2.sql",
+      "sha256": "1c70f4d4487e6f85e0fc9acf37645bb292391368727838e5bc81e3f98add64cd",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260422081701_9e19e516-f91a-445e-97fa-1949fb87b07d.sql",
+      "sha256": "645fc8149a2f15c8d9c9aa1f425bc2d10efe50c1716a6edf11e7deed71dc96fb",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260422125555_dbb191c2-f69b-4017-bd50-af2264870ced.sql",
+      "sha256": "bcb392bc5350ac3995449db5e83fac025f587e424fec572b40631e11d5ef8219",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260423185042_36810ad4-022d-45d1-97f3-9d8b61bb2b1a.sql",
+      "sha256": "87f2ee17ea3fd5e20b346897589f23770ffe913dd115b28bd32a6ed069a096f5",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260423190145_386ff20d-2787-4acf-9b0d-cab7651790b1.sql",
+      "sha256": "fbd0b6064647b4233f8a7fd4356c098d06f74d6fc1c22f7a2200fcce2e2c8444",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260423192023_3bdbec9d-83a2-446b-8cf8-b90473d0f819.sql",
+      "sha256": "6ec794b09e7a0e0e2993a7e9f5ef6432a1e9a024dde78c54b2495dc668aafb5e",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260425133711_56bcc39b-c750-4c32-b63d-c1023482f899.sql",
+      "sha256": "b0a5eb066e2017846065352c52fdff3be4871a85c7b4d8737febc1428340531d",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260425133743_1eda7d31-cd02-48d8-8bb5-a0ec4c83d633.sql",
+      "sha256": "73a2c6c06b4dd9c17ae61e670fe1a7452fb5816e3edf1fba0ab553cd3e7ec4cb",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260425135849_e6282a03-1453-468b-80ab-36173a721923.sql",
+      "sha256": "49904acada000013509f2c2cea0eb9402946c79bb85b0f20e0ac7e0b350ea45a",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260425143356_be8c5700-5840-4a3e-92b1-0d00ec9e182d.sql",
+      "sha256": "24ed0016f341573e397cafabaaf1c9d069dc0feef3be5c8c332a9e5eb0d66b07",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260429080632_826110ea-5ed9-46d4-aee7-15f32316a18d.sql",
+      "sha256": "a9427bd61a8e79e2fe258ec1e878dd446df84e5d9f56ba3dd97ae08bc4ecbbc8",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260429151719_55d2615a-c841-4b9a-86e7-e57ccedf9baf.sql",
+      "sha256": "cf92d372e5dc6daf7d7c6d6cae0f2815c56fb22f0beb558f300d24c9c6d73733",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260429151755_695e49e8-34e0-4427-b4a6-9670ed022fec.sql",
+      "sha256": "fd4778994388005561758eb9b88aca7c0101dd7585fc604698f720d45cba4905",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260429152920_22cb6485-8f11-470b-944c-99b7a331b62c.sql",
+      "sha256": "619f52b3357c4bda4ce18ae7f5bd712b4dd932a49ab09f5d088d8f14ae2244c7",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260430224114_605a9292-23db-4031-b224-2af2d5c1c136.sql",
+      "sha256": "babe49d158c53258412d45813d14ef6faf84130a4725f23140507861c4aeac8f",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260430224852_1c159f85-81be-4935-b818-f948b3e89af8.sql",
+      "sha256": "fe2c8948b46e116b42bc71734d2175218f4ce9374aaee9663fe1bd46ef94effd",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260430230638_96d807db-a945-4885-99dd-cf0410bf41ca.sql",
+      "sha256": "25fd56b25e20556a844b02e9fe199e085e7653203d702abed1318be64ca86b2a",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260430233556_a02a4fed-8ce8-4cb6-bb69-fdc6bc3966a0.sql",
+      "sha256": "e3f2928f5d2178336729ac6a1816c9bae70b2b605add004b18fbce8fca7cebae",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260501000503_c85ea1c6-087c-4f0c-8033-56771141288c.sql",
+      "sha256": "a6866e2936533dd637a69544fed6eca890adbdf3cadc7c27c69bd9bf0cf97c29",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260502102556_be88c8c1-c346-4e83-93c8-5f203f31ba1e.sql",
+      "sha256": "9476804b97b6566200b8d93b25a94af1798f263569b5b37c62b952bbd478d844",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260504054506_67a1148a-6557-45b7-b7eb-cdd5907216c2.sql",
+      "sha256": "3be8136aa3721d249489beec627f5b1f9bbc5278b64891ad3a29367f603fa313",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260504090000_add_vitesse_lecture_to_profils_eleves.sql",
+      "sha256": "ab0463f93945518b929898e660268838689851207828afeae7dc7a899fee2357",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260504091000_create_student_vocabulary.sql",
+      "sha256": "56927248f69620468a5ef86472544b5bca089eaa224f36ad64b9f99e7977c28c",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260513162737_create_placement_tests.sql",
+      "sha256": "51fbabb1d9c0b2caf4a4a377292222fd55542059f38a31b1db68411d526382c0",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260514224700_add_flags_to_placement_test_results.sql",
+      "sha256": "bba73dfa2e69a07b5b0ea06c318716fc25b5af49b469925b3e955fac8266efd5",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525024531_682891e2-a447-474e-bbff-ba4c8ebcc988.sql",
+      "sha256": "d3d10b722f6a2ff867e9c248ee1bff5710c3dcb710de9546ee7e57f98d710a74",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525090000_create_pedagogical_activities.sql",
+      "sha256": "f5fb00a0f8bdacb40a5af4e74f52f3f6174224cdc28a461c6772b5753c43a6ea",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525091000_create_pedagogical_documents.sql",
+      "sha256": "7baabe372a02e12f2b929b1c99707c7178dc059b0e9a9c44b7dd0448efd9a8fa",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525100000_sprint1_niveaux_competence.sql",
+      "sha256": "84b31af88faa7f158cb02019f136332cc8aa815ebacd297b5d2e52832c8c0fd1",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525110000_sprint2_session_live_events.sql",
+      "sha256": "c50c09bd6e2f5bb8e8e78013f4f4da320d871e81e0ffb6bfc4f24d1d0e3831ba",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525120000_sprint3_erreur_repetee_trigger.sql",
+      "sha256": "030b9e7599829bada5e140ab1804a68b88faa0fc90f43e4c7feb3427b033426d",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525130000_sprint5_interventions.sql",
+      "sha256": "2174f54e6b9d2eb20bb0badfb00dbf80cba3bb3c2dd8e2327a06840e11d1b985",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525140000_sprint6_sle_formateur_insert.sql",
+      "sha256": "7ca71efef9c69339d550fc6cbb828487d6599a5a09d0e2919b2d08e61108e86e",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525144443_0daed2e0-f6a1-4f09-823b-cd21404c19bb.sql",
+      "sha256": "d83c96faabec17dab2b2e4edd6c46f6eea0c548c8c46add4215b7c82b578e63f",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525144610_9a45c465-60eb-41b9-a23a-3d23465551f3.sql",
+      "sha256": "e8fada1d9bf4fee1f95ed3a605cd563e5c348a6356d1f16fb71cf2daefaf35d6",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525150000_sprint8_atelier_bilans.sql",
+      "sha256": "2584758e466631d449d102558d7452b3a52f266e5812d8ff0eb211d4cdbf1065",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260525154611_242ec769-4ea9-43b8-b801-ca21cfa717e4.sql",
+      "sha256": "786252af79e552dfbb39b844235f23bdf6d2f3f3352f67fa3adbf7273c2bc613",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260526182017_c55dc193-4be2-4fc9-b55d-01d29466c49f.sql",
+      "sha256": "ee9c9b3aea2ffd5e0c770e9d9a2b6e2ceb8f0181983b9ce19c0d73407247aa08",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260526183916_93e93245-dea1-42f9-a316-db6c22e2eaf7.sql",
+      "sha256": "c907c41fe7ee45957c420776180215f14e0955d0842ac12dea9c1e138c254caf",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260526190829_39d1d856-b113-4bf9-8829-65cf88a62d39.sql",
+      "sha256": "3236f5c7e83298660d19d57ff6f27c7acfdf16a1b58816a5f448fad4ecc17514",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260526191210_66a98b93-a3e4-4674-a0b1-bfd150c4652a.sql",
+      "sha256": "39f5f9bab2e3657bab9ac9a887d96d6de7458c82fc50373e340821b9091bdf90",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260526215651_0b58fd47-ef84-4e1e-acdc-9f0b0af2501f.sql",
+      "sha256": "d6964ec8ad954c0a7cf115fb0a15e7979242389cb762287e46993f6fc4cd35f2",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260526223611_cd9f7083-2bc5-4f73-8b03-b3cca24c2cd9.sql",
+      "sha256": "7c198fb4c88a7a31f1eee8b8f85b69584e685e633f37c48aea94bd72d48150bd",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260527020000_session_exercise_variants.sql",
+      "sha256": "8fe64f97ae92a17b921fd984bc8d7bc0fedb67546e17c9da9c65fc9f99621ea5",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260528184617_428c2a65-4222-40b3-8a16-860ae4326cd0.sql",
+      "sha256": "a6ce482310a11f6cb7ff2949badc692be7fb40efe642553b3573c87e432df38c",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260529120000_publish_variants_rpc.sql",
+      "sha256": "e789e826fcb17949740ee9df36b060a5988320d06282e7d2f639a5b3a2fc46f6",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260604090000_extend_profils_eleves_v4.sql",
+      "sha256": "006d92246fef8b4c6f5d8d926d2ef859725680da9f79943df603d8bb0950ee43",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260604100000_create_routing_decisions.sql",
+      "sha256": "3cbdc594367dbdcdcefefe57a6ec76a5e5699a35ff33666b16647a84f1c3ca6f",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260604110000_exercise_metadata_v4.sql",
+      "sha256": "0100caaa1c792601bb323c3d63017572c0d802122f8f2ec52be739464ef16df4",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260604120000_session_templates_v4.sql",
+      "sha256": "3964a14fb91676db107e7a44212c78c7cfdadae86ab4a8d09b9b4e928ec3754c",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260604130000_create_session_recommendations.sql",
+      "sha256": "70b67e02b3c24e14385c5f52bd7d03724a012758cc4b2a94b54aa57b291a9da9",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260606010000_create_pedagogical_images.sql",
+      "sha256": "dcb6e3373fdad25572697a84fd668e8760de7927f8cebbdefe7e0234c9838edd",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260606020000_session_automation.sql",
+      "sha256": "e0a29244603b72b8f9d58257e3f5c4ec10b984d7eabf53633d36107ec1c5affd",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260607010000_extend_profiles.sql",
+      "sha256": "32fbf52c408da816f006da7c90178a3b96168320338eac1ee4b27bfcd6bd1796",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260607120000_homework_delivery_modes.sql",
+      "sha256": "49f718d5d6d3bcf961df0656477de039d8493130f53fb2ab64c6a5c3635e30d0",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260607130000_exercise_metadata.sql",
+      "sha256": "a6abf8e8ea5550060d2b8bed2e1fc4b2d2f95d890c5bda048bede53ad193ccab",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260608100000_manual_tcf_level_baseline.sql",
+      "sha256": "30d5b233f6ec5dc085d896f2a819c58a47680ac59614813adfdba569f64df753",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260608210000_sandbox_v4.sql",
+      "sha256": "ff04f291f846f50fd1526392aa0c317924e0877cb10e072820f112122db7d182",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260613120000_tcf_routing_referential.sql",
+      "sha256": "ec1f6858b5bf0e0538a14f530ac8fd76cc806d400f791a4920ccd73a598e1711",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260614120000_restore_test_sessions_placement_columns.sql",
+      "sha256": "28c30d162a9270fc539f1acffe9ac4bfd2550dfd6d837ad78f49d3fe0234548f",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260614120100_fix_notifications_and_devoirs_rls.sql",
+      "sha256": "9f3ed6ef48af76ca6390ffea2c5101a4b03ec25f302b014e99f24fd06f389dc9",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260618210000_parcours_variante_plan.sql",
+      "sha256": "9e5112fb7546cf77b4b8454fb9094f8218bcba755c76125d513b038e83c50903",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260621093700_enable_rls_session_blocks_test.sql",
+      "sha256": "cfacb40a64a1b42d64dfb6cefc6401e78b6f0ff08f1f041dfe43ff4d269fe220",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260622120000_add_is_saved_to_student_vocabulary.sql",
+      "sha256": "ad0238de142ad0daa2ef72a7eeb688d7548cee50038734d448b288965977d4f6",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260629120000_formateurs_view_session_exercices_content.sql",
+      "sha256": "856f13dfebc47601f738ecb7b3c661acefd2992b6b9effd2d28107e108eb0f5b",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260703100000_extend_types_erreur_taxonomy_v1.sql",
+      "sha256": "be94e5b5e05d05fba52e3ec0af566d180f69162e0150dbe7c25a492823a555bc",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260703200000_readiness_ipe_sprint_a.sql",
+      "sha256": "fcb972870338c457d42fe3daec87718305bba2955486b916aa8fe834d0839b7f",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260703210000_restore_profiles_formateur_rls.sql",
+      "sha256": "fd9ae89f5d30f814c5f0dc261631dbd59ed606f705021dc1a21e20fb55a323a7",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260705220000_curriculum_v2_foundations.sql",
+      "sha256": "592d0a1e926ebcc1f1666eba3d5d2c2c22d3ff93300ac1807449e56b9cef51a0",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260706160000_seed_curriculum_v2_plan.sql",
+      "sha256": "97ab57626253d6d34e4a542fc7e82e9337d7fa72786942eb8847ebbb35b78c7d",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260707100000_curriculum_v2_pilot_link.sql",
+      "sha256": "7b720ab2c21ad62f1f3ec40e067dc130b63e88881da819b15fddce1c9c397d93",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260707120000_curriculum_exercice_bridge.sql",
+      "sha256": "cd5add3132dfa329163deb4bfe0621e6d8611e1545125ba1e7741bc02acd6fe4",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260707130000_normalize_exercices_contenu_string_to_object.sql",
+      "sha256": "21bd2877ae7ea23e09aab1becde4ef927f0c94cd8378a42614cbc8fda066309c",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260708120000_exercices_validation_fields.sql",
+      "sha256": "a99b792629c1d26e6a0a43c28baa06bfef7608ce671f48e851e6d46f6fbbadc7",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260708150000_bank_recovery_co_prefecture.sql",
+      "sha256": "beffc5fe7f4cda15e75941a42c26f86d3784d62edcff6f0778f0f4463e9a8aed",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260708200000_lot8_b2_ce_validation_source.sql",
+      "sha256": "b51b5662ff2061f7dce2bcddaa7328c626e9c83ea06c2443eb78f99f4ec1bf78",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260708210000_session_documents.sql",
+      "sha256": "50b3f29504718c5c38af55f130a94969412f45323b110249295d2974bf99370f",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260708210100_seed_session_documents_s01.sql",
+      "sha256": "4441bf04722823b8cda503a4cc3ae235ccb7010bd5e9081b6f6d2cb9a22e3099",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709100000_session_documents_lot2.sql",
+      "sha256": "38c67aa7bb3015ef17b98bec091bc78560ac954288881267b470a3ab4061e5af",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709120000_session_document_links.sql",
+      "sha256": "62d952f884ca4f7e78d53874e0581786b5b6e344be96398bb8bf667d55537e83",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709140000_session_files_import.sql",
+      "sha256": "f348e9b5731e41608b48c5451716f5b75a7d55e83e281b2e9ba1b517ad4892a8",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709160000_seed_session_documents_s02_s05.sql",
+      "sha256": "eafc84b0be95a51fd4d079259512aab30e58721f8e0d9949ee638ae79c5c5dc2",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709180000_recalibrate_s02_s05_dense.sql",
+      "sha256": "1de2d4acbba48d06e1304ccd58b799a6f26ae414a048e914797888b56408dab2",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709200000_pedagogical_sources_lot_a.sql",
+      "sha256": "4c25875288e224cd04f4adce6df6b309069c0cf3613e7d880c499f42961e20bb",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709210000_pedagogical_source_chunks_lot_b.sql",
+      "sha256": "ce6755abba00afa21e87bd1c13ac026ac32fcaf99554d01b4b93bb876ec143c4",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260709220000_session_rich_insert_lot_c.sql",
+      "sha256": "2cf3a515ad6bbc91d8bbdbf571b1ba222bbaf817b0d089cd7deede4b2a35ad71",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260713090000_s01_integrated_session_model.sql",
+      "sha256": "5d6263642cca68d1a9981553c603fadcd191f94d4e7b5d6b79b6b805221eebb5",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260727001500_exercise_modality_guard.sql",
+      "sha256": "de04d6778edb202ad46b8fb1ed50a1edca0940743f5a07d0c9d380ac22438f5b",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260727123000_repair_legacy_exercise_modalities.sql",
+      "sha256": "bdae1ada6727b2c9074930c628e5602b31f34e6d2690c3768aa2736cc0b97575",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260727143000_sync_curriculum_session_exercises.sql",
+      "sha256": "b3a2ef2771afe6abfe589cb94493ff87d02ed2e85e0429ef89adc8c1547b43bf",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260727160000_audio_transcription_foundations.sql",
+      "sha256": "7eff24579cef830fb82ab92a06b526f6c13bc3b6730b817267e4c41097652d34",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260727160100_differentiation_family_slice_foundations.sql",
+      "sha256": "dcfeb1a730d663aac6605255b391a9347b37e6a37dc3f626ed3e89b90bc02a50",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260728104942_a2_audio_review_fixes.sql",
+      "sha256": "0e6e801674b82f5fa105fcae6d09b003f8fc19d403705ca996156a9211a74458",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260728114445_a2_audio_review_rpc_security_definer.sql",
+      "sha256": "65e5c757f9bcf86a48df1775675214d63a27ac63708aec881253eb98f04925a5",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260728120210_a2_audio_review_rpc_security.sql",
+      "sha256": "c691ecb4bd0ad78f16313ce85dfe7a402c8a1f2ab86b1073911a223305e2e18e",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260728120257_a2_audio_review_rpc_security.sql",
+      "sha256": "c691ecb4bd0ad78f16313ce85dfe7a402c8a1f2ab86b1073911a223305e2e18e",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260814165402_differentiation_family_target_level.sql",
+      "sha256": "27b886492eafc17fd73d74c5470fddb3cae30382a6980e31b12632e02e5a230d",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    },
+    {
+      "file": "supabase/migrations/20260817094404_studio_audio_b2_mastery_point.sql",
+      "sha256": "488e1aa1f8e50ca113c28d25a9c7408272bc76fc6be63e069925216a941fcfed",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260917190900_lot05_confine_placement_test_rls.sql",
+      "sha256": "1fbed6a1d5e1f4b800b37d81e7ee32b8f1a34f71d8cd9207eb408faf8673c545",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260917195043_lot06_confine_global_anon_privileges.sql",
+      "sha256": "b174004d54f9aea1c1c9efb336dae7df1520f3bf72ca2aa51b732472490e1720",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260924201358_readiness_config_naturalisation_b2.sql",
+      "sha256": "cb2d0318fda842a7e0654a7cbbd8cddad6935223cff89d04bb08a13a013052ed",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260929133719_secure_source_usability_review.sql",
+      "sha256": "d5542fc6589b655737408371ffc10bebc1dfd24b8fdc4b410d7254f4ae66d455",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260930072021_revise_differentiation_facts_atomically.sql",
+      "sha256": "b56175caa992f7a12922475d094b03cbbaec818cbb8af50fe5733f39eb79a035",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20260930182414_fix_facts_revision_conflict_status.sql",
+      "sha256": "ac3fb14f6d4dcef7afe9f1c6f40b92981750516530112ea67fa144ace74b8f71",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20261001074826_safe_automatic_homework.sql",
+      "sha256": "5afd5b8bdac3e98029bc501ee8dfcf1278070f8c7a3932a68a09ee9b67826593",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20261007073216_pedagogical_alerts_lot5b.sql",
+      "sha256": "83ebebbf16a3e5e875ca103f917a29c71763f57fc1c9d3f411f7ae2fa0cbef70",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20261008212950_presented_help_events_devoir.sql",
+      "sha256": "6a145e3537cfeb98069a8b154967b4c5718b68596f0c0cae19e03166689c8b0f",
+      "status": "enregistrée distante"
+    },
+    {
+      "file": "supabase/migrations/20261009210000_parcours_priorites_individuelles_lot2.sql",
+      "sha256": "c3d78e35f9e4c6408de15cecd1297d6fca95b15bef34928f9461215b8081d3e8",
+      "status": "non appliquée : registre absent et tables/commentaire absents (lecture distante 18/10/2026)"
+    },
+    {
+      "file": "supabase/migrations/20261009220000_parcours_tcf_irn_30h_notes_convention.sql",
+      "sha256": "b59b23e1f34b535aa2d8fc63d5345d837ab85d4d157aaf857e68d5454420bd00",
+      "status": "non appliquée : registre absent et tables/commentaire absents (lecture distante 18/10/2026)"
+    },
+    {
+      "file": "supabase/migrations/20261009230000_session_homework_proposals_lot4.sql",
+      "sha256": "9026e028aa705699106dfb2ded8cd4c1294370ed97d467a6da3c2704844c6c54",
+      "status": "non appliquée : registre absent et tables/commentaire absents (lecture distante 18/10/2026)"
+    },
+    {
+      "file": "supabase/migrations/DRAFT_20260708100000_exercices_validation_fields.sql",
+      "sha256": "662059dd2a29b75ce7130d8b1bd12eddbe0a95fe5ef6da96d9666f5ca950c943",
+      "status": "non enregistrée sous cette version ; application physique non attestée"
+    }
+  ],
+  "remoteFunctions": [
+    {
+      "name": "daily-report",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "regenerate-exercise-item",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "send-bilan-email",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-student-progress",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "evaluate-test-response",
+      "version": 18,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "export-placement-test",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "process-email-queue",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "send-transactional-email",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "create-student",
+      "version": 16,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-report",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-interventions-audio",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "handle-email-unsubscribe",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "transcribe-audio",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "bootstrap-test-accounts",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-post-devoir-bilan",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "handle-email-suppression",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "reformulate-exercise-item",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "check-embeddable",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "create-formateur-account",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "cron-detect-absence",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-resource",
+      "version": 18,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-tts",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "smart-exercise-generator",
+      "version": 23,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "adapt-next-session",
+      "version": 18,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-next-homework-series",
+      "version": 21,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "approve-student",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-diagnostic-test",
+      "version": 16,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "import-pedagogical-data",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "process-homework-generation-queue",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "tcf-generate-exercise",
+      "version": 18,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "adapt-parcours",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "claude-review-exercise",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "get-placement-test",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "submit-devoir-result",
+      "version": 19,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "tcf-evaluate-answer",
+      "version": 15,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-test-entree",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-exercises",
+      "version": 28,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-placement-test",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "finalize-test-session",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-bilan-test",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-parcours",
+      "version": 19,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-session-content",
+      "version": 21,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "parse-training-plan",
+      "version": 18,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "play-exercise",
+      "version": 15,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-snapshot-and-alert",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-trajectory",
+      "version": 18,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-bilan-devoirs",
+      "version": 19,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "get-word-definition",
+      "version": 26,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "reset-student-password",
+      "version": 16,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "claude-generate-exercise",
+      "version": 15,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "cron-expire-devoirs",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "import-external-csv",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "tcf-process-audio",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "auto-correct-exercise",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "preview-transactional-email",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-daily-homework",
+      "version": 19,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "review-exercise",
+      "version": 16,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "auth-email-hook",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "update-student-credentials",
+      "version": 11,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "prepare-session-start",
+      "version": 10,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "translate-instruction",
+      "version": 13,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "evaluate-written-production",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "notify-partner-lead",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-setup",
+      "version": 16,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-reset",
+      "version": 8,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-invite",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-status",
+      "version": 9,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-preview-data",
+      "version": 11,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-preview-action",
+      "version": 10,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "sandbox-mosaic-summary",
+      "version": 9,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "formateur-group-members",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "group-invitation",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-pdf-support",
+      "version": 17,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resolve-eleve-login",
+      "version": 8,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "compute-readiness",
+      "version": 8,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "curriculum-batch",
+      "version": 12,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "mcp",
+      "version": 5,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "curriculum-adapt",
+      "version": 6,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "analyze-pedagogical-source",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "hash-pedagogical-source",
+      "version": 6,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "transcribe-pedagogical-source",
+      "version": 14,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "generate-differentiation-family",
+      "version": 29,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "publish-differentiation-family",
+      "version": 16,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resolve-exercise-audio",
+      "version": 7,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "get-seance-content",
+      "version": 6,
+      "status": "ACTIVE"
+    },
+    {
+      "name": "captcf-assistant-qa",
+      "version": 12,
+      "status": "ACTIVE"
+    }
+  ],
+  "changedEdge": {
+    "publish-differentiation-family": "version 16 active distante, code différent du code local : nouvelle logique non déployée",
+    "assistant-pedagogique shared": "captcf-assistant-qa version 12 active ; code partagé de branche préexistant, identité exacte du bundle non attestée",
+    "submit-seance-answer": "code changé depuis référence récupérable ; déploiement exact non attesté"
+  },
+  "privateExcluded": [
+    {
+      "path": "20260812-b1-eclipse.zip",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 10841975,
+      "sha256": "7a16061e9a5ca6b42b95f92f2aa8400227547a387bbc276a61f621429b8818e1"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_audio.mp3",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 1334156,
+      "sha256": "855d46c4125c3ac5c4978dcd67659d1ed81b253492bb92f77aad197361b105ce"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_extrait1.mp3",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 248492,
+      "sha256": "ac5a37f2cde073402f8e67086924025cc94dc184611d436c5b4f0ecc32dd1441"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_extrait2.mp3",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 245564,
+      "sha256": "01b675c40c8d7a13e4071af891e01537c6995a8914202c5eff199788d67fb51f"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_apprenant.docx",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 278986,
+      "sha256": "d4852e4f590aeac86ae0ab11a220e909e878583db4c9c28b53afcfd25821397c"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_apprenant.pdf",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 4096486,
+      "sha256": "61e2c8ee7247e833c2007143e4872fd2272b56fbcfae00699c4cf909fd47c6cf"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_corrige.doc",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 301568,
+      "sha256": "b542a04ee9dd7e18397859eebef287b53e9b32216591202efeccb772eeaf8d58"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_corrige.pdf",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 4074596,
+      "sha256": "61e2db78ff803f0470b6b9a843199f162391bda8498205e2545d0bccd08be93b"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_transcription.docx",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 202000,
+      "sha256": "b3395f19c54591a67465ce7f23e9d5b0920eb5604d8241276b1e3397a26619aa"
+    },
+    {
+      "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_transcription.pdf",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 57987,
+      "sha256": "20868b65fb93de4c15945ff0274174df689042d81aeec2940e4a50b29becf5b4"
+    },
+    {
+      "path": "4752bfda-97b9-11f1-83dc-a70f625f8e35.mp3",
+      "category": "B",
+      "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+      "size": 1334156,
+      "sha256": "855d46c4125c3ac5c4978dcd67659d1ed81b253492bb92f77aad197361b105ce"
+    },
+    {
+      "path": "docs/fichiers oral/A2/louise_musique_et_ville.mp3",
+      "category": "B",
+      "reason": "Asset autorisé uniquement dans captcf-private-assets, empreinte épinglée",
+      "size": 1476404,
+      "sha256": "b880b3c77f980676858ba05e71e7f3d435e1d8074a633b248d9ce90503d102db"
+    },
+    {
+      "path": "output/pdf/Bilan_presence_groupes_1_2_3.pdf",
+      "category": "B",
+      "reason": "Bilan de présence pouvant identifier les apprenants ; exclu du code, transfert non autorisé",
+      "size": 35774,
+      "sha256": "506dc3695bb6bf23466b9d5273cc5fd1b6bb84f32af120e3c092b5f7201e2146"
+    },
+    {
+      "path": "supabase/.temp/linked-project.json",
+      "category": "C",
+      "reason": "Etat temporaire CLI, non reproductible",
+      "size": 135,
+      "sha256": "54110da47a96cb04e4a3a862ffef06f29a69cb637faea5783aaa3cdfa29adbab"
+    }
+  ],
+  "privateAssetRepo": "chrisngassa-max/captcf-private-assets",
+  "privateAssetRepoVisibility": "PRIVATE vérifié via gh le 18 octobre",
+  "privateAssetRepoHead": "02222f10ccece07d85183d2ca11ffcab5749ee78",
+  "nonGit": [
+    "secrets/env à restaurer par canal sécurisé",
+    "node_modules à réinstaller avec npm ci",
+    "dist à reconstruire",
+    "preuves et caches locaux",
+    "supports hors whitelist absents au PC maison tant que non transférés séparément",
+    "FLE_NUIT moteur distinct non inclus",
+    "llama.cpp et autres services locaux",
+    "état et données Supabase distants : non sauvegardés par cette photo Git"
+  ]
+}

@@ -1,0 +1,22 @@
+47fdfff4827487c3253927aba0a925e1c7aac1b4 backup/portable-avant-reprise-2026-10-05 docs(homework): preserve P0.7 scope and explicit score contract
+53e1161561c8d44470cb747f80426d8a4a1d6f68  test(homework): record P0.6 attempt sync failure and server proposals
+a98cf153547a3bf2e5937483ace6aca79b1c26f7 codex/p0-5-pr49-publication docs(homework): close UI2 recipe and record P0.6 anomalies
+a0b5ad5790437692956fd799c76de2ae2e27314e  fix(homework): disambiguate exercise joins after P0 constraint
+5799cf021bd869f8fb94c9bcc4674b7d1e9e87dd  fix(consent): allow written homework without AI or voice consent
+2a21aac131b573150b72825d46b8fb6d4957a77d  docs(homework): record P0.5 phase B checks and stop before merge
+7e24216eec94c2b9997ed25e3c28e92779428e9c captcf-lot-02b-assistant-help-packs fix(homework): preserve automatic send id across reload
+ce6fd49d228df736a4f1bb21919bd10324e0de4f  docs: record local P0 homework safeguards and validation
+736d870380daed94548132272407800a79d4c24b  fix: secure automatic homework with explicit atomic sending
+58a9094250898ba5dc750d1532be99a2d16f769b  docs: propose P0 atomic homework guard before migration
+5b15e74deae9816bdff166a853bba1ef0d713365  test: reproduce unsafe automatic homework before P0 migration decision
+ea3d9a463c631ac9488335ed3fd80ce81dff2861  docs: audit fonctionnel professeur exercices devoirs carnet
+a162574ca588d28b7be68c55319e7954b78dce96  docs(assistant): document lot 2b phase a2 checks and release boundaries
+bc0eeff03e0f02e32f9df866a92a81dea19e650c  feat(assistant): integrate validated help packs into teacher and learner flows
+e2365dec6ecb6415f7dce0874c6a0b901846905c  feat(assistant): add private help RPCs with local SQL tests and rollback
+e832fa90cbdadce85b19a617243429a386dc04c6  docs(assistant): record lot 2b migration stop and validation evidence
+c33d94946f827410091d99ef7c338b9a5a92dfa7  docs(assistant): propose private help pack storage and rollback
+5f7d1bbb9f875312eba05a98a47d7befdb0e2249 captcf-lot-02a4-assistant-global-eleve docs(assistant): record Lot 2A.4 Phase B publication
+aa7e25146963167f94d8cf9ff8e02484f213fd7c captcf-lot-02a3-assistant-exercices-publies docs(assistant): record Lot 2A.3 Phase B publication
+53114ba2c066844c1762c6e73014e801aa7c3c18 captcf-lot-02a2-indices-louise docs(assistant): close Lot 2A.2 Phase B Louise hint publication
+1cde7830c14dde04683ee55f9a2d8f5f06a8ef2c captcf-lot-02a1-assistant-devoir docs: close Lot 2A.1 Phase B homework smoke and Edge v8
+44e4fe29ab87661965b50eee03fcfafc20213953 captcf-lot-00-01-phase-b-docs ﻿docs: record the welcome assistant Phase B without student AI
