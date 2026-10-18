@@ -90,11 +90,14 @@ export function receive(root, { expectedOrigin = ORIGIN } = {}) {
   assertOrigin(root, expectedOrigin);
   if (git(root, ['status', '--porcelain=v2', '--untracked-files=no'])) throw Error('Travail suivi local présent ; réception refusée');
   git(root, ['fetch', 'origin', '--prune']);
+  // A single-branch clone does not fetch sync through its default refspec.
+  git(root, ['fetch', 'origin', `refs/heads/${SYNC}:refs/remotes/origin/${SYNC}`]);
   const reprise = JSON.parse(git(root, ['show', `origin/${SYNC}:CAPTCF_REPRISE.json`]));
   const expected = JSON.parse(git(root, ['show', `origin/${SYNC}:CAPTCF_PHOTO.json`]));
   assertBranch(reprise.metierBranch);
   if (expected.project !== 'CapTCF' || reprise.project !== 'CapTCF' || expected.branch !== reprise.metierBranch || expected.head !== reprise.metierHead || expected.tree !== reprise.metierTree || expected.trackedFiles !== reprise.trackedFiles) throw Error('Manifestes incohérents');
   if (remoteSha(root, expected.branch) !== expected.head) throw Error('La branche distante a changé depuis la photo ; demander une nouvelle transmission');
+  git(root, ['fetch', 'origin', `refs/heads/${expected.branch}:refs/remotes/origin/${expected.branch}`]);
   let exists = false; try { git(root, ['show-ref', '--verify', `refs/heads/${expected.branch}`]); exists = true; } catch {}
   if (exists) { git(root, ['switch', expected.branch]); git(root, ['merge', '--ff-only', expected.head]); }
   else git(root, ['switch', '-c', expected.branch, '--track', `origin/${expected.branch}`]);
