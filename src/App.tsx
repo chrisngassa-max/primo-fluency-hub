@@ -50,6 +50,7 @@ import S01InteractiveExercises from "@/pages/eleve/S01InteractiveExercises";
 import SeanceApprenant from "@/pages/eleve/SeanceApprenant";
 
 import BilanSeance from "@/pages/eleve/BilanSeance";
+import BilanFinSeance from "@/pages/eleve/BilanFinSeance";
 import BilanTestPassation from "@/pages/eleve/BilanTestPassation";
 import BilanDevoirs from "@/pages/eleve/BilanDevoirs";
 import EleveDetail from "@/pages/formateur/EleveDetail";
@@ -62,6 +63,7 @@ import SessionDocumentsPage from "@/pages/formateur/SessionDocumentsPage";
 import RapportsPage from "@/pages/formateur/RapportsPage";
 import SessionSupermarket from "@/pages/formateur/SessionSupermarket";
 import SuiviDevoirsPage from "@/pages/formateur/SuiviDevoirsPage";
+import SuiviAidesPage from "@/pages/formateur/SuiviAidesPage";
 import SignalementsPage from "@/pages/formateur/SignalementsPage";
 import DevoirsFormateur from "@/pages/formateur/DevoirsFormateur";
 import AccessRequests from "@/pages/formateur/AccessRequests";
@@ -131,6 +133,7 @@ const App = () => (
                   <Route path="devoirs" element={<EleveDevoirs />} />
                   <Route path="carnet" element={<AIConsentRequiredRoute><CarnetMots /></AIConsentRequiredRoute>} />
                   <Route path="bilan/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
+                  <Route path="bilan-fin/:sessionId" element={<AIConsentRequiredRoute><BilanFinSeance /></AIConsentRequiredRoute>} />
                   <Route path="exercices-seance/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
                   <Route path="bilan-test/:testId" element={<AIConsentRequiredRoute><BilanTestPassation /></AIConsentRequiredRoute>} />
                   <Route path="bilan-devoirs/:bilanId" element={<AIConsentRequiredRoute><BilanDevoirs /></AIConsentRequiredRoute>} />
@@ -185,6 +188,7 @@ const App = () => (
               <Route path="production-parcours" element={<ProductionParcours />} />
               <Route path="rapports" element={<RapportsPage />} />
               <Route path="suivi-devoirs" element={<SuiviDevoirsPage />} />
+              <Route path="suivi-aides" element={<SuiviAidesPage />} />
               <Route path="signalements" element={<SignalementsPage />} />
               <Route path="devoirs" element={<DevoirsFormateur />} />
               <Route path="session-builder" element={<SessionSupermarket />} />
@@ -239,6 +243,7 @@ const App = () => (
               <Route path="devoirs" element={<EleveDevoirs />} />
               <Route path="carnet" element={<AIConsentRequiredRoute><CarnetMots /></AIConsentRequiredRoute>} />
               <Route path="bilan/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
+              <Route path="bilan-fin/:sessionId" element={<AIConsentRequiredRoute><BilanFinSeance /></AIConsentRequiredRoute>} />
               <Route path="exercices-seance/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
               <Route path="bilan-test/:testId" element={<AIConsentRequiredRoute><BilanTestPassation /></AIConsentRequiredRoute>} />
               <Route path="bilan-devoirs/:bilanId" element={<AIConsentRequiredRoute><BilanDevoirs /></AIConsentRequiredRoute>} />

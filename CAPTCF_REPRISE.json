@@ -1,18 +1,20 @@
 {
-    "schemaVersion":  1,
-    "project":  "CapTCF",
-    "syncBranch":  "sync/captcf-travail",
-    "metierBranch":  "captcf-p0-6-attempt-sync-queue-diagnostic",
-    "metierHead":  "7cc9acc147940ce1fc5622b6ed87733499096916",
-    "transmittedAt":  "2026-10-05T07:42:53.5208671+02:00",
-    "transmittedFrom":  "DESKTOP-4OC0EG3",
-    "nextWork":  "Reprendre CapTCF depuis la branche metier ; assets via captcf-private-assets.",
-    "neverMergeToMain":  true,
-    "privateAssets":  {
-                          "whitelist":  [
-                                            "docs/fichiers oral/A2/louise_musique_et_ville.mp3"
-                                        ],
-                          "repo":  "chrisngassa-max/captcf-private-assets",
-                          "enabled":  true
-                      }
+  "schemaVersion": 2,
+  "project": "CapTCF",
+  "syncBranch": "sync/captcf-travail",
+  "metierBranch": "captcf-p0-6-attempt-sync-queue-diagnostic",
+  "metierHead": "baa2b0e8711cbd571ee8bc4e8191d917b00f863d",
+  "metierTree": "a51fabc988381b4d06d5be797778bf3a04fed567",
+  "trackedFiles": 2269,
+  "transmittedAt": "2026-10-18T08:54:59.448Z",
+  "transmittedFrom": "Christian",
+  "neverMergeToMain": true,
+  "photoManifest": "CAPTCF_PHOTO.json",
+  "privateAssets": {
+    "enabled": true,
+    "repo": "chrisngassa-max/captcf-private-assets",
+    "whitelist": [
+      "docs/fichiers oral/A2/louise_musique_et_ville.mp3"
+    ]
+  }
 }

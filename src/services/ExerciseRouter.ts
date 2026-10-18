@@ -1,4 +1,8 @@
 import { resultsSinceBaseline } from "@/lib/studentLevelBaseline";
+import {
+  ROUTER_FALLBACK_SANS_PRIORITE,
+  type ParcoursPrioriteCompetence,
+} from "@/lib/parcoursPriorites";
 
 export const ROUTER_COMPETENCES = ["CO", "CE", "EE", "EO", "Structures"] as const;
 
@@ -30,11 +34,19 @@ export interface RouterProfile {
   besoins_accessibilite?: string[] | null;
 }
 
+/** Priorité validée élève×parcours — oriente le choix de compétence si présente. */
+export interface RouterValidatedPriority {
+  competencePrincipale: ParcoursPrioriteCompetence;
+  competenceSecondaire?: ParcoursPrioriteCompetence | null;
+}
+
 export interface RouterStudent {
   id: string;
   name: string;
   profile?: RouterProfile | null;
   results?: RouterResult[];
+  /** Absente = parcours ancien / non renseigné → repli explicite. */
+  validatedPriority?: RouterValidatedPriority | null;
 }
 
 export interface ExerciseRecommendation {
@@ -50,6 +62,8 @@ export interface ExerciseRecommendation {
   motif: string;
   theme: string;
   scoreMoyen: number | null;
+  /** Source du choix de compétence pour audit formateur. */
+  competenceSource: "priorite_validee" | typeof ROUTER_FALLBACK_SANS_PRIORITE;
 }
 
 export interface ExerciseRouterContext {
@@ -176,7 +190,23 @@ export function routeExercises(
 
   return students.map((student) => {
     const scores = competenceScores(student);
-    const { competence, score } = chooseCompetence(scores, targets);
+    const validatedPrimary = student.validatedPriority?.competencePrincipale ?? null;
+    let competence: RouterCompetence;
+    let competenceSource: ExerciseRecommendation["competenceSource"];
+    let score: number | null;
+
+    if (validatedPrimary) {
+      // Priorité validée = axe stable du parcours (sauf modification formateur explicite).
+      competence = validatedPrimary;
+      competenceSource = "priorite_validee";
+      score = scores.get(competence) ?? null;
+    } else {
+      const chosen = chooseCompetence(scores, targets);
+      competence = chosen.competence;
+      score = chosen.score;
+      competenceSource = ROUTER_FALLBACK_SANS_PRIORITE;
+    }
+
     const stagnates = detectStagnation(student, competence);
     let progression: RouterProgression = "demarrage";
     let difficulte = 4;
@@ -194,9 +224,12 @@ export function routeExercises(
     if (stagnates) difficulte = clamp(difficulte - 1, 1, 10);
 
     const reason =
-      score === null
-        ? `aucun resultat recent exploitable ; demarrage prudent sur ${competence}`
-        : `moyenne recente de ${score}% en ${competence}`;
+      competenceSource === "priorite_validee"
+        ? `priorite parcours validee : competence principale ${competence}`
+          + (score === null ? " (pas encore de score recent)" : ` ; moyenne recente ${score}%`)
+        : score === null
+          ? `aucun resultat recent exploitable ; demarrage prudent sur ${competence} (${ROUTER_FALLBACK_SANS_PRIORITE})`
+          : `moyenne recente de ${score}% en ${competence} (${ROUTER_FALLBACK_SANS_PRIORITE})`;
     const stagnationReason = stagnates ? ", avec trois resultats proches sans progression nette" : "";
 
     return {
@@ -218,6 +251,7 @@ export function routeExercises(
       motif: `Propose parce que ${reason}${stagnationReason}.`,
       theme,
       scoreMoyen: score,
+      competenceSource,
     };
   });
 }

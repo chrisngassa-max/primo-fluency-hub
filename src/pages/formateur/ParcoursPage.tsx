@@ -52,6 +52,17 @@ import {
   isEvaluationSession,
 } from "@/lib/curriculum/pilot";
 import { CurriculumPilotButton } from "@/components/curriculum/CurriculumPilotButton";
+import {
+  buildDuplicatedParcoursPayload,
+  buildTcfIrn30hParcoursInsert,
+  buildTcfIrn30hParcoursSeanceInserts,
+  buildTcfIrn30hSeanceSpecs,
+  groupSeancesByWeek,
+  TCF_IRN_30H_MODEL_CODE,
+  TCF_IRN_30H_TITLE,
+  TCF_IRN_30H_TOTAL_HOURS,
+  TCF_IRN_30H_TOTAL_MINUTES,
+} from "@/lib/parcoursTcfIrn30h";
 
 // Atelier "Documents de séance" (Lots 1-6) : S01-S05 ont des documents
 // seedés (S01 = pack v3 riche, S02-S05 = socles légers "a_completer" en
@@ -174,6 +185,7 @@ const ParcoursPage = () => {
   const [generating, setGenerating] = useState(false);
   const [generatedSeances, setGeneratedSeances] = useState<GeneratedSeance[] | null>(null);
   const [saving, setSaving] = useState(false);
+  const [creatingTcfIrn30h, setCreatingTcfIrn30h] = useState(false);
 
   const { data: groups, isLoading: groupsLoading } = useQuery({
     queryKey: ["formateur-groups-parcours"],
@@ -293,9 +305,38 @@ const ParcoursPage = () => {
     }
   };
 
+  /** Lot 3 — matérialise le modèle TCF IRN 30 h (template formateur, sans groupe). */
+  const handleCreateTcfIrn30hModel = async () => {
+    if (!user) return;
+    setCreatingTcfIrn30h(true);
+    try {
+      const parcoursPayload = buildTcfIrn30hParcoursInsert(user.id, { asTemplate: true });
+      const { data: parcours, error: pErr } = await supabase
+        .from("parcours")
+        .insert(parcoursPayload)
+        .select()
+        .single();
+      if (pErr) throw pErr;
+
+      const seances = buildTcfIrn30hParcoursSeanceInserts(parcours.id);
+      const { error: sErr } = await supabase.from("parcours_seances").insert(seances);
+      if (sErr) throw sErr;
+
+      qc.invalidateQueries({ queryKey: ["formateur-parcours"] });
+      toast.success("Modèle TCF IRN 30 h créé", {
+        description: `${TCF_IRN_30H_TOTAL_HOURS} h · ${seances.length} séances · ${TCF_IRN_30H_TOTAL_MINUTES} min`,
+      });
+      navigate(`/formateur/parcours/${parcours.id}`);
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      toast.error("Création du modèle impossible", { description: message });
+    } finally {
+      setCreatingTcfIrn30h(false);
+    }
+  };
+
   const handleDuplicate = async (parcoursId: string) => {
     try {
-      // Fetch the parcours and its seances
       const { data: original } = await supabase
         .from("parcours")
         .select("*")
@@ -309,44 +350,40 @@ const ParcoursPage = () => {
         .eq("parcours_id", parcoursId)
         .order("ordre");
 
-      // Create copy
+      const payload = buildDuplicatedParcoursPayload({
+        source: original,
+        seances: seances ?? [],
+        formateurId: user!.id,
+      });
+
       const { data: copy, error: cErr } = await supabase
         .from("parcours")
         .insert({
-          formateur_id: user!.id,
-          titre: `${(original as any).titre} (copie)`,
-          description: (original as any).description,
-          niveau_depart: (original as any).niveau_depart,
-          niveau_cible: (original as any).niveau_cible,
-          heures_totales_prevues: (original as any).heures_totales_prevues,
-          nb_seances_prevues: (original as any).nb_seances_prevues,
-          variante_plan: (original as any).variante_plan ?? "enrichi",
-          is_template: false,
-          statut: "brouillon",
-        } as any)
+          ...payload.parcours,
+          type_demarche: payload.parcours.type_demarche ?? undefined,
+        })
         .select()
         .single();
       if (cErr) throw cErr;
 
-      if (seances && seances.length > 0) {
-        const copies = seances.map((s: any) => ({
-          parcours_id: copy.id,
-          ordre: s.ordre,
-          titre: s.titre,
-          objectif_principal: s.objectif_principal,
-          competences_cibles: s.competences_cibles,
-          duree_minutes: s.duree_minutes,
-          nb_exercices_suggeres: s.nb_exercices_suggeres,
-          exercices_total: s.exercices_total,
-          statut: "prevu",
-        }));
-        await supabase.from("parcours_seances").insert(copies as any);
+      if (payload.seances.length > 0) {
+        const { error: sErr } = await supabase.from("parcours_seances").insert(
+          payload.seances.map((s) => ({
+            ...s,
+            parcours_id: copy.id,
+          })),
+        );
+        if (sErr) throw sErr;
       }
 
+      // Priorités Lot 2 non copiées (payload.prioritesCopiees === []).
       qc.invalidateQueries({ queryKey: ["formateur-parcours"] });
-      toast.success("Plan dupliqué !");
-    } catch (e: any) {
-      toast.error("Erreur", { description: e.message });
+      toast.success("Plan dupliqué !", {
+        description: "Parcours indépendant — priorités individuelles non reprises.",
+      });
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      toast.error("Erreur", { description: message });
     }
   };
 
@@ -497,6 +534,51 @@ const ParcoursPage = () => {
             </button>
           );
         })()}
+
+        {/* Lot 3 — modèle TCF IRN 30 h (10 × 3 h), indépendant des défauts 50h/90h */}
+        <Card className="border-teal-200 dark:border-teal-900/50">
+          <CardContent className="py-4 px-5 space-y-3">
+            <div className="flex items-start justify-between gap-3 flex-wrap">
+              <div className="space-y-1 min-w-0">
+                <p className="font-semibold flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-teal-600 shrink-0" />
+                  {TCF_IRN_30H_TITLE}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Modèle duplicable · 10 séances de 180 min · 5 semaines (2 séances/semaine) ·{" "}
+                  {TCF_IRN_30H_TOTAL_MINUTES} min encadrées. Thèmes fixés ; activités à choisir ensuite.
+                  Code modèle : <code className="text-xs">{TCF_IRN_30H_MODEL_CODE}</code>
+                </p>
+              </div>
+              <Button
+                onClick={handleCreateTcfIrn30hModel}
+                disabled={creatingTcfIrn30h}
+                className="shrink-0 gap-2"
+              >
+                {creatingTcfIrn30h ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Plus className="h-4 w-4" />
+                )}
+                Créer le modèle
+              </Button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+              {Array.from(groupSeancesByWeek(buildTcfIrn30hSeanceSpecs()).entries()).map(([week, seances]) => (
+                <div key={week} className="rounded-md border bg-muted/30 px-2.5 py-2 space-y-1">
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">
+                    Semaine {week}
+                  </p>
+                  {seances.map((s) => (
+                    <p key={s.ordre} className="text-xs leading-snug">
+                      <span className="text-muted-foreground">{s.ordre}.</span> {s.theme}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Anciens parcours : accès secondaire, conservés sans modification */}
         <div className="space-y-1.5 pt-1">

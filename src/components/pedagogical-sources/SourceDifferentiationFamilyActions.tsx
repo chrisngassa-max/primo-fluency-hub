@@ -16,6 +16,7 @@ import {
   generateDifferentiationFamiliesForLevels,
   getFamilyTargetLevel,
   getFamilyVariant,
+  isFamilyPublicationCoherent,
   pickLatestFamilyPerLevel,
   publishDifferentiationFamily,
   SLICE_LEVELS,
@@ -34,7 +35,7 @@ function Statuses({ family }: { family: DifferentiationFamily }) {
         validation : {family.validation_status}
       </Badge>
       <Badge variant={family.review_status === "rejected" ? "destructive" : "secondary"}>
-        revue : {family.review_status}
+        revue : {family.review_status === "published" && !isFamilyPublicationCoherent(family) ? "publication incohérente — relecture requise" : family.review_status}
       </Badge>
     </div>
   );
@@ -54,7 +55,7 @@ function FamilyDetails({ family }: { family: DifferentiationFamily }) {
       <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
         <span>Niveau : <strong>{level}</strong></span>
         <span>Questions : <strong>{items.length}</strong></span>
-        <span>Publié : <strong>{family.published_exercise_id ? "oui" : "non"}</strong></span>
+        <span>Publié : <strong>{isFamilyPublicationCoherent(family) ? "oui" : "non"}</strong></span>
       </div>
       {compatibility && (
         <div className="rounded border p-3">
@@ -96,6 +97,8 @@ function FamilyDetails({ family }: { family: DifferentiationFamily }) {
         ))}
       </section>
       <section>
+        <p className="font-medium">{variant?.exercise?.title}</p>
+        <p>{variant?.exercise?.instruction}</p>
         <p className="font-medium">Questions {level}</p>
         {items.map((item: any) => (
           <div key={item.id} className="mt-2 rounded border p-2">
@@ -104,6 +107,8 @@ function FamilyDetails({ family }: { family: DifferentiationFamily }) {
             {(item.choices ?? []).map((choice: any) => (
               <p key={choice.id} className="text-xs">{choice.is_correct ? "✓ " : "○ "}{choice.text}</p>
             ))}
+            <p className="text-xs">Justification : {item.justification || "absente"}</p>
+            {(item.review_flags ?? []).length > 0 && <p className="text-xs">À relire : {item.review_flags.join(", ")}</p>}
           </div>
         ))}
       </section>
@@ -111,7 +116,7 @@ function FamilyDetails({ family }: { family: DifferentiationFamily }) {
   );
 }
 
-function LevelFamilyPanel({
+export function LevelFamilyPanel({
   family,
   busy,
   onReview,
@@ -130,6 +135,11 @@ function LevelFamilyPanel({
   setFeedback: (value: string) => void;
   feedbackEntries: Array<{ id: string; issue_type: string; comment: string }>;
 }) {
+  const { user } = useAuth();
+  const [reviewConfirmed, setReviewConfirmed] = useState(false);
+  useEffect(() => setReviewConfirmed(false), [family.id]);
+  const inconsistent = !!family.published_exercise_id && !isFamilyPublicationCoherent(family);
+  const canRepair = inconsistent && family.linked_exercise?.formateur_id === user?.id;
   const canValidate = ["passed", "passed_with_warnings"].includes(family.validation_status);
   return (
     <div className="space-y-4">
@@ -139,8 +149,11 @@ function LevelFamilyPanel({
       )}
       <FamilyDetails family={family} />
       {family.published_exercise_id && (
-        <p className="text-sm text-muted-foreground">Exercice publié : {family.published_exercise_id}</p>
+        <p className="text-sm text-muted-foreground">Exercice lié : {family.published_exercise_id}</p>
       )}
+      {inconsistent && <p role="alert">L’exercice lié n’est pas publié après relecture. Il reste indisponible en devoir. Seul son propriétaire peut confirmer sa relecture.</p>}
+      <label className="flex items-start gap-2 text-sm"><Checkbox checked={reviewConfirmed} onCheckedChange={value => setReviewConfirmed(value === true)} />
+        J’ai relu toutes les questions, réponses et avertissements, vérifié le support audio et le niveau, et confirme que l’exercice peut être publié.</label>
       {feedbackEntries.length > 0 && (
         <section className="space-y-2 rounded border p-3">
           <p className="font-medium text-sm">Feedback de revue</p>
@@ -180,7 +193,7 @@ function LevelFamilyPanel({
         >
           Rejeter
         </Button>
-        <Button disabled={busy || family.review_status !== "validated" || Boolean(family.published_exercise_id)} onClick={onPublish}>
+        <Button disabled={busy || !reviewConfirmed || !canValidate || (family.validation_report.blocking?.length ?? 0) > 0 || (inconsistent ? !canRepair : family.review_status !== "validated" || Boolean(family.published_exercise_id))} onClick={onPublish}>
           <Upload className="mr-2 h-4 w-4" />Publier l’exercice
         </Button>
       </div>
@@ -332,7 +345,7 @@ export function SourceDifferentiationFamilyActions({
 
   const publish = async () => {
     if (!activeFamily) return;
-    if (activeFamily.published_exercise_id) {
+    if (isFamilyPublicationCoherent(activeFamily)) {
       toast.error("Cette famille est déjà publiée.");
       return;
     }
@@ -445,7 +458,7 @@ export function SourceDifferentiationFamilyActions({
                   <TabsTrigger key={level} value={level} className="gap-2">
                     {level}
                     <Badge variant="outline">{itemCount} Q</Badge>
-                    {family.published_exercise_id && <Badge>publié</Badge>}
+                    {isFamilyPublicationCoherent(family) && <Badge>publié</Badge>}
                   </TabsTrigger>
                 );
               })}

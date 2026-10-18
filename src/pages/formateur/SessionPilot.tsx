@@ -338,13 +338,35 @@ const SessionPilot = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("parcours_seances")
-        .select("*, parcours:parcours(niveau_depart, niveau_cible)")
+        .select("*, parcours:parcours(id, niveau_depart, niveau_cible)")
         .eq("session_id", id!)
         .maybeSingle();
       if (error) throw error;
       return data;
     },
     enabled: !!id,
+  });
+
+  const parcoursIdForPriorites =
+    (parcoursSeance as { parcours_id?: string; parcours?: { id?: string } } | null)?.parcours_id
+    || (parcoursSeance as { parcours?: { id?: string } } | null)?.parcours?.id
+    || null;
+
+  const { data: parcoursPrioritesValidees = [] } = useQuery({
+    queryKey: ["session-parcours-priorites", parcoursIdForPriorites],
+    queryFn: async () => {
+      const { data, error } = await (supabase as any)
+        .from("parcours_priorites_individuelles")
+        .select("eleve_id, competence_principale, competence_secondaire")
+        .eq("parcours_id", parcoursIdForPriorites!);
+      if (error) throw error;
+      return (data ?? []) as Array<{
+        eleve_id: string;
+        competence_principale: string;
+        competence_secondaire: string | null;
+      }>;
+    },
+    enabled: !!parcoursIdForPriorites,
   });
 
   // Fetch next session for preview
@@ -462,14 +484,34 @@ const SessionPilot = () => {
     const objectives = Array.isArray((session as any)?.objectifs)
       ? (session as any).objectifs.join(", ")
       : (session as any)?.objectifs;
+    const prioriteByEleve = new Map(
+      parcoursPrioritesValidees.map((p) => [p.eleve_id, p] as const),
+    );
 
     return routeExercises(
-      (groupMembers ?? []).map((member: any) => ({
-        id: member.eleve_id,
-        name: [member.eleve?.prenom, member.eleve?.nom].filter(Boolean).join(" ") || "Eleve",
-        profile: profileByStudent.get(member.eleve_id),
-        results: resultsByStudent.get(member.eleve_id) ?? [],
-      })),
+      (groupMembers ?? []).map((member: any) => {
+        const prio = prioriteByEleve.get(member.eleve_id);
+        const primary = prio?.competence_principale;
+        return {
+          id: member.eleve_id,
+          name: [member.eleve?.prenom, member.eleve?.nom].filter(Boolean).join(" ") || "Eleve",
+          profile: profileByStudent.get(member.eleve_id),
+          results: resultsByStudent.get(member.eleve_id) ?? [],
+          validatedPriority:
+            primary === "CO" || primary === "CE" || primary === "EO" || primary === "EE"
+              ? {
+                competencePrincipale: primary,
+                competenceSecondaire:
+                  prio?.competence_secondaire === "CO"
+                  || prio?.competence_secondaire === "CE"
+                  || prio?.competence_secondaire === "EO"
+                  || prio?.competence_secondaire === "EE"
+                    ? prio.competence_secondaire
+                    : null,
+              }
+              : null,
+        };
+      }),
       {
         theme: objectives || session?.titre,
         niveauCible: (session as any)?.niveau_cible,
@@ -477,7 +519,7 @@ const SessionPilot = () => {
         defaultCount: 2,
       },
     );
-  }, [groupMembers, routerStudentData, session]);
+  }, [groupMembers, routerStudentData, session, parcoursPrioritesValidees]);
 
   const curriculumAggregatedErrors = useMemo((): AggregatedLearnerError[] => {
     const byKey = new Map<string, number>();

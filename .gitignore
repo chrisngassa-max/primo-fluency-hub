@@ -42,3 +42,14 @@ tmp/
 # Lot 0.5 local security evidence (never commit)
 .local-security-evidence/
 
+# Etat local inventorié lors de la photo complète du 18 octobre 2026.
+# Les médias autorisés sont restaurés séparément depuis captcf-private-assets.
+/docs/fichiers oral/A2/louise_musique_et_ville.mp3
+/20260812-b1-eclipse.zip
+/20260812-b1-eclipse/
+/4752bfda-97b9-11f1-83dc-a70f625f8e35.mp3
+/output/pdf/Bilan_presence_groupes_1_2_3.pdf
+/supabase/.temp/
+# Moteur documentaire autonome distinct : conservé localement, hors photo CapTCF.
+/FLE_NUIT/
+

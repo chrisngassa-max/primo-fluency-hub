@@ -1,0 +1,24 @@
+  backup/portable-avant-reprise-2026-10-05    47fdfff4 docs(homework): preserve P0.7 scope and explicit score contract
+  captcf-lot-00-01-accueil-mainline           b44f06d3 [origin/captcf-lot-00-01-accueil-mainline] docs: record the welcome assistant contract and handoff
+  captcf-lot-00-01-assistant-accueil          94f177f0 docs: record the welcome assistant contract and handoff
++ captcf-lot-00-01-phase-b-docs               44e4fe29 (C:/Users/monsi/AppData/Local/Temp/captcf-docs-phase-b) ﻿docs: record the welcome assistant Phase B without student AI
+  captcf-lot-02-assistant-aide-pedagogique    6c1b128f [origin/captcf-lot-02-assistant-aide-pedagogique] docs: record the Lot 2A review and the unexecuted recipe
+  captcf-lot-02a1-assistant-devoir            1cde7830 [origin/captcf-lot-02a1-assistant-devoir: ahead 1] docs: close Lot 2A.1 Phase B homework smoke and Edge v8
+  captcf-lot-02a2-indices-louise              53114ba2 [origin/captcf-lot-02a2-indices-louise: ahead 1] docs(assistant): close Lot 2A.2 Phase B Louise hint publication
+  captcf-lot-02a3-assistant-exercices-publies aa7e2514 [origin/captcf-lot-02a3-assistant-exercices-publies: ahead 1] docs(assistant): record Lot 2A.3 Phase B publication
+  captcf-lot-02a4-assistant-global-eleve      5f7d1bbb [origin/captcf-lot-02a4-assistant-global-eleve: ahead 1] docs(assistant): record Lot 2A.4 Phase B publication
+  captcf-lot-02b-assistant-help-packs         7e24216e [origin/main: ahead 11, behind 6] fix(homework): preserve automatic send id across reload
+  captcf-lot-05a-audio-louise-pilote          38024f84 [origin/captcf-lot-05a-audio-louise-pilote] docs: record CapTCF Lot 5A Louise audio pilot results
+  captcf-lot-05a-c-correctif-borne            e7af8fff [origin/main: ahead 5, behind 59] docs: link Lot 5A-C Phase B handoff to code SHA and generate v25
+  captcf-lot-05b-b-phase-b-docs               f80250dc [origin/captcf-lot-05b-b-phase-b-docs] docs(studio): close Lot 5B-B Phase B handoff
+  captcf-lot-05b-b-studio-audio-guide         1f7acf79 [origin/captcf-lot-05b-b-studio-audio-guide] docs(studio): trim trailing whitespace in handoff
+  captcf-lot-05b-c-facts-editor               7cf27f7d [origin/captcf-lot-05b-c-facts-editor] docs(studio): record PT409 phase B smoke and corrective rollback
+  captcf-lot-05b-c-second-audio-pilot         5d63f871 [origin/captcf-lot-05b-c-second-audio-pilot: ahead 2] docs(studio): record facts editing blocker
+  captcf-p0-4-shared-exercise-locking         b564c5df docs(homework): document shared exercise locking and local validation
+  captcf-p0-5-homework-user-messages          fbc9ab5c docs(homework): record P0.5 safe error messages and validation
+* captcf-p0-6-attempt-sync-queue-diagnostic   5a43c775 [origin/captcf-p0-6-attempt-sync-queue-diagnostic] feat(assistant): trace validated hints on homework without sessions
+  captcf-p0-safe-automatic-homework           e501cf8a [origin/captcf-p0-safe-automatic-homework: ahead 1, behind 6] docs(homework): stop P0.3 phase B on shared exercise RLS regression
+  codex/p0-4-pr49-publication                 1add6f96 [origin/captcf-p0-safe-automatic-homework: ahead 1, behind 3] docs(homework): stop P0.4 phase B on untranslated RPC errors
+  codex/p0-5-pr49-publication                 a98cf153 [origin/captcf-p0-safe-automatic-homework: ahead 4] docs(homework): close UI2 recipe and record P0.6 anomalies
+  main                                        abe59f14 [origin/main: behind 61] Merge pull request #36 from chrisngassa-max/captcf-lot-03b3-phase-b-handoff
+  sync/captcf-travail                         d4b12d3e captcf-transmit: CHRISTIAN 2026-10-04 08:32 (metier=captcf-p0-6-attempt-sync-queue-diagnostic)

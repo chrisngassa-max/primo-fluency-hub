@@ -1,0 +1,11 @@
+5a43c7752e5ae39c0371399a7312e06e2079b735 feat(assistant): trace validated hints on homework without sessions
+677941157072ca956954bba768c30e35b5209fb1 feat(assistant): add guided homework support
+2c015dd945830ce41fa5bd0fb10bd54a8808c418 feat(pedagogy): persist trainer alerts
+fe5895a2679c469e373d12e0df152a037ff1ef20 feat(attendance): add group attendance summary export
+0e97874e23b3789052edf018890acc04f05f4579 captcf-transmit: DESKTOP-4OC0EG3 2026-10-05 07:42 (metier=captcf-p0-6-attempt-sync-queue-diagnostic)
+487ceb80e0914a08a12f5874cbeeb69394ab9f4a captcf-transmit:  2026-10-05 07:41 (metier=captcf-p0-6-attempt-sync-queue-diagnostic)
+d4b12d3e27db1622ea0c780a9c69a6415d669229 captcf-transmit: CHRISTIAN 2026-10-04 08:32 (metier=captcf-p0-6-attempt-sync-queue-diagnostic)
+d8a5d8750264a9d2cf9c608b57cc3440ff73c062 captcf-transmit: DESKTOP-4OC0EG3 2026-09-28 Lot2A (metier=captcf-lot-02-assistant-aide-pedagogique)
+25b3631db6fcdd14693819300dee6628fe9b1de2 captcf-transmit: CHRISTIAN 2026-09-27 12:58 (metier=captcf-lot-00-01-assistant-accueil)
+e16009a2c7ae678e54a4a3a6069a28ca6a8d0440 captcf-transmit: CHRISTIAN 2026-09-27 11:54 (metier=captcf-lot-05a-c-correctif-borne)
+abf5a534af778329a3e62b2176cf4262ee7f6aa5 captcf-transmit: DESKTOP-4OC0EG3 2026-09-26 18:19 (metier=captcf-lot-05a-audio-louise-pilote)

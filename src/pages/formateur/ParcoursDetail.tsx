@@ -35,6 +35,7 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ParcoursPrioritesPanel } from "@/components/formateur/ParcoursPrioritesPanel";
 
 const competenceColors: Record<string, string> = {
   CO: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
@@ -360,6 +361,16 @@ const ParcoursDetail = () => {
           </div>
         </CardContent>
       </Card>
+
+      {parcoursId && parcours && user && (
+        <ParcoursPrioritesPanel
+          parcoursId={parcoursId}
+          formateurId={parcours.formateur_id}
+          groupId={parcours.group_id ?? null}
+          niveauDepart={parcours.niveau_depart ?? null}
+          niveauCible={parcours.niveau_cible ?? null}
+        />
+      )}
 
       {/* Dynamic adjustment banner */}
       {competenceGaps.length > 0 && remainingSeances.length > 0 && (

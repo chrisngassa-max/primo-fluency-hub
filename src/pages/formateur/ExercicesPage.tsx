@@ -28,6 +28,8 @@ import {
 import { cn } from "@/lib/utils";
 import ExerciseStudentPreviewDialog, { formatExerciseDate } from "@/components/ExerciseStudentPreviewDialog";
 import SendExercisesToStudentsDialog from "@/components/SendExercisesToStudentsDialog";
+import SendIndividualHomeworkDialog from "@/components/SendIndividualHomeworkDialog";
+import { fetchHomeworkLibrary } from "@/lib/individualHomework";
 import { structuredExerciseMetadata } from "@/lib/exerciseMetadata";
 import { DifficultyBadge, mapDifficultyToScale10 } from "@/components/DifficultyBadge";
 import ImportFromUrlDialog from "@/components/ImportFromUrlDialog";
@@ -67,6 +69,7 @@ const ExercicesPage = () => {
   const [previewPage, setPreviewPage] = useState(0);
   const [testingExercise, setTestingExercise] = useState<any>(null);
   const [sendDialogOpen, setSendDialogOpen] = useState(false);
+  const [homeworkExercise, setHomeworkExercise] = useState<any>(null);
   const [animationGuide, setAnimationGuide] = useState<any>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [savingItemId, setSavingItemId] = useState<string | null>(null);
@@ -275,13 +278,7 @@ const ExercicesPage = () => {
   const { data: exercices, isLoading } = useQuery({
     queryKey: ["formateur-all-exercices", user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("exercices")
-        .select("id, titre, consigne, competence, format, contenu, difficulte, niveau_vise, created_at, is_ai_generated, animation_guide, is_live_ready, play_token, source")
-        .eq("formateur_id", user!.id)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data ?? [];
+      return fetchHomeworkLibrary(user!.id);
     },
     enabled: !!user,
   });
@@ -898,6 +895,9 @@ ${Array.isArray(item.options) && item.options.length > 0
                         </div>
                       </AccordionTrigger>
                       <div className="flex gap-1 shrink-0">
+                        <Button variant="outline" disabled={ex.statut !== "published"}
+                          title={ex.statut !== "published" ? "Publication après relecture requise" : "Devoir individuel sans séance"}
+                          onClick={() => setHomeworkExercise(ex)}>Envoyer en devoir</Button>
                         {ex.animation_guide && (
                           <Button variant="outline" size="icon" className="h-8 w-8 text-amber-600 border-amber-200 hover:bg-amber-50 dark:border-amber-800 dark:hover:bg-amber-950"
                             onClick={(e) => { e.stopPropagation(); setAnimationGuide({ ...ex.animation_guide, titre: ex.titre }); }}>
@@ -912,6 +912,7 @@ ${Array.isArray(item.options) && item.options.length > 0
                             ex.is_live_ready && "bg-primary text-primary-foreground"
                           )}
                           title={ex.is_live_ready ? "Live activé — cliquer pour désactiver" : "Activer en live (lien public)"}
+                          disabled={ex.formateur_id !== user?.id}
                           onClick={(e) => { e.stopPropagation(); handleToggleLive(ex.id, !!ex.is_live_ready); }}>
                           <Radio className="h-4 w-4" />
                         </Button>
@@ -925,7 +926,7 @@ ${Array.isArray(item.options) && item.options.length > 0
                           onClick={(e) => { e.stopPropagation(); setTestingExercise(ex); }}>
                           <FlaskConical className="h-4 w-4" />
                         </Button>
-                        <Button variant={isEditing ? "default" : "outline"} size="icon" className="h-8 w-8"
+                        <Button variant={isEditing ? "default" : "outline"} size="icon" className="h-8 w-8" disabled={ex.formateur_id !== user?.id}
                           onClick={(e) => { e.stopPropagation(); setEditingId(isEditing ? null : ex.id); }}>
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -1719,6 +1720,7 @@ ${Array.isArray(item.options) && item.options.length > 0
         onSuccess={() => qc.invalidateQueries({ queryKey: ["formateur-all-exercices", user?.id] })}
       />
 
+      <SendIndividualHomeworkDialog exercise={homeworkExercise} onClose={() => setHomeworkExercise(null)} />
       <SendExercisesToStudentsDialog
         open={sendDialogOpen}
         onOpenChange={setSendDialogOpen}

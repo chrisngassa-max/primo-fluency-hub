@@ -1,0 +1,289 @@
+[
+  {
+    "path": "20260812-b1-eclipse.zip",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 10841975,
+    "sha256": "7a16061e9a5ca6b42b95f92f2aa8400227547a387bbc276a61f621429b8818e1"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_audio.mp3",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 1334156,
+    "sha256": "855d46c4125c3ac5c4978dcd67659d1ed81b253492bb92f77aad197361b105ce"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_extrait1.mp3",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 248492,
+    "sha256": "ac5a37f2cde073402f8e67086924025cc94dc184611d436c5b4f0ecc32dd1441"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_extrait2.mp3",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 245564,
+    "sha256": "01b675c40c8d7a13e4071af891e01537c6995a8914202c5eff199788d67fb51f"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_apprenant.docx",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 278986,
+    "sha256": "d4852e4f590aeac86ae0ab11a220e909e878583db4c9c28b53afcfd25821397c"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_apprenant.pdf",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 4096486,
+    "sha256": "61e2c8ee7247e833c2007143e4872fd2272b56fbcfae00699c4cf909fd47c6cf"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_corrige.doc",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 301568,
+    "sha256": "b542a04ee9dd7e18397859eebef287b53e9b32216591202efeccb772eeaf8d58"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_corrige.pdf",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 4074596,
+    "sha256": "61e2db78ff803f0470b6b9a843199f162391bda8498205e2545d0bccd08be93b"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_transcription.docx",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 202000,
+    "sha256": "b3395f19c54591a67465ce7f23e9d5b0920eb5604d8241276b1e3397a26619aa"
+  },
+  {
+    "path": "20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_transcription.pdf",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 57987,
+    "sha256": "20868b65fb93de4c15945ff0274174df689042d81aeec2940e4a50b29becf5b4"
+  },
+  {
+    "path": "4752bfda-97b9-11f1-83dc-a70f625f8e35.mp3",
+    "category": "B",
+    "reason": "Support pédagogique local hors whitelist privée : conservé, non transmis",
+    "size": 1334156,
+    "sha256": "855d46c4125c3ac5c4978dcd67659d1ed81b253492bb92f77aad197361b105ce"
+  },
+  {
+    "path": "docs/bilan-presence.md",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 3532,
+    "sha256": "25accfa6b4d735bb080fb656a27e2bb5491ca479f408414e1df78e9f6102b256"
+  },
+  {
+    "path": "docs/fichiers oral/A2/louise_musique_et_ville.mp3",
+    "category": "B",
+    "reason": "Asset autorisé uniquement dans captcf-private-assets, empreinte épinglée",
+    "size": 1476404,
+    "sha256": "b880b3c77f980676858ba05e71e7f3d435e1d8074a633b248d9ce90503d102db"
+  },
+  {
+    "path": "docs/handoffs/CAPTCF_AUDIT_STUDIO_AUDIO_EXISTANT.md",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 9477,
+    "sha256": "be67c5114af6145c0ddb5a8b9ddd4ea572c6001f6ebbaf59aec065d14b56bd78"
+  },
+  {
+    "path": "docs/handoffs/CAPTCF_PR49_CONSENT_DIAGNOSTIC.md",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 4735,
+    "sha256": "5f5d0d2446eafd397a1fc39cb0dd93315f3bfe7df08b76b9cf9e4c73d3db1e94"
+  },
+  {
+    "path": "docs/handoffs/CAPTCF_PR49_CONSENT_UI_STOP_20261002.md",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 7531,
+    "sha256": "8fe5270bd2673e6bb7d1224d496fc1ce4032359b6ad7df2058a6182567191634"
+  },
+  {
+    "path": "docs/handoffs/CAPTCF_PR49_UI2_RESULTAT_20261004.md",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 5492,
+    "sha256": "a98eae1ed59578a7d8bd7d7e5e05e649869374c951fa9e655bf4f22eb6dc4bf3"
+  },
+  {
+    "path": "output/pdf/Bilan_presence_groupes_1_2_3.pdf",
+    "category": "B",
+    "reason": "Bilan de présence pouvant identifier les apprenants ; exclu du code, transfert non autorisé",
+    "size": 35774,
+    "sha256": "506dc3695bb6bf23466b9d5273cc5fd1b6bb84f32af120e3c092b5f7201e2146"
+  },
+  {
+    "path": "src/components/SendIndividualHomeworkDialog.tsx",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 2656,
+    "sha256": "c22b2d2d5a9c0cfb50238cdb5d1e6357e57350defeeaac982f4d019973cffd0e"
+  },
+  {
+    "path": "src/components/formateur/ParcoursPrioritesPanel.tsx",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 20863,
+    "sha256": "65388f6431e5e2eda6751262985335bfc16aeeefdbf687b75d63a397c9e14baa"
+  },
+  {
+    "path": "src/components/formateur/SessionHomeworkChoicesPanel.tsx",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 11719,
+    "sha256": "cfc1b300ce112e44eda0a0a06af4691122abd2618d97cbce64cadd1cd630013f"
+  },
+  {
+    "path": "src/lib/individualHomework.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 2359,
+    "sha256": "2a717c9fdc8124213f9ff50ccfd9ef75eb4aec1776521a59e757f5fcb430a8da"
+  },
+  {
+    "path": "src/lib/lot4DataAccess.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 4723,
+    "sha256": "ee15e03be3d93d7dee5b28c088d1bfe5d55ffe5c3e32514d7ae01507f4dc4153"
+  },
+  {
+    "path": "src/lib/parcoursPriorites.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 14779,
+    "sha256": "78933e94749fb9a83e4d5559e1b799b1981313b8ad31c1c66fd568634a3f6988"
+  },
+  {
+    "path": "src/lib/parcoursTcfIrn30h.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 12430,
+    "sha256": "22efab985b8b4d5e3d129c0a5ec5877e1e270b547b23a16ed994b901beb749ea"
+  },
+  {
+    "path": "src/lib/sessionHomeworkProposals.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 12927,
+    "sha256": "bedd0a72e98d9003672f6e427a5d09f9b5d868f6f629c718988c2d6eb5378170"
+  },
+  {
+    "path": "src/lib/sessionIndividualBilan.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 6983,
+    "sha256": "bdd71dd9ff307ff433f20ed3edfa2221cb8f4eb0e7d601b631c59a787a4e5b47"
+  },
+  {
+    "path": "src/lib/sessionLearnerBilan.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 7620,
+    "sha256": "0541b32ea04cce6900f8264868e9d230d7e4fa175d371d30e717ccd6371699be"
+  },
+  {
+    "path": "src/pages/eleve/BilanFinSeance.tsx",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 16304,
+    "sha256": "3018c341a3a388df0fdf1f6fadd1b0e191e0bf39b9de6ff8c0d9db21157d7539"
+  },
+  {
+    "path": "src/test/individual-homework.test.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 3768,
+    "sha256": "c48bf7079b96d0f6114fef967e2c53f59f777105dc8ad9632616ad323c58c782"
+  },
+  {
+    "path": "src/test/parcours-priorites.test.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 9908,
+    "sha256": "1f4fde8de40f130772c50d88dcf502d577ab24488778e4d5a322caa1d5460941"
+  },
+  {
+    "path": "src/test/parcours-tcf-irn-30h.test.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 7081,
+    "sha256": "0da83654ab2efa8f33a69f11415f4376c54d11c2a88a5a913960c36d72ce8a27"
+  },
+  {
+    "path": "src/test/publication-review-panel.test.tsx",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 3176,
+    "sha256": "6a987971f444da4b2f4a822dec3bd43cd8ddff7ac0cee79b2542325837fbcb95"
+  },
+  {
+    "path": "src/test/publication-review.test.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 2250,
+    "sha256": "c8c246ea8243df11938ab8ba8a1c0e605378a43bc48591d04ad612591f581f7e"
+  },
+  {
+    "path": "src/test/session-individual-bilan.test.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 8668,
+    "sha256": "6d3d4a9e70d28bcd56b4aaa87de360da392664c9171697d745aa2a16ef46d4cc"
+  },
+  {
+    "path": "src/test/session-learner-bilan-homework.test.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 11679,
+    "sha256": "a4bcb04a263a3a3681fcf7b375c6b8e25ed4e170fba06774b308d971d670b63b"
+  },
+  {
+    "path": "supabase/.temp/linked-project.json",
+    "category": "C",
+    "reason": "Etat temporaire CLI, non reproductible",
+    "size": 135,
+    "sha256": "54110da47a96cb04e4a3a862ffef06f29a69cb637faea5783aaa3cdfa29adbab"
+  },
+  {
+    "path": "supabase/functions/_shared/differentiation/publication-review.ts",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 1610,
+    "sha256": "e8d6eb02893a7eff2f74907b3e1e9338ce65084ac442b2bcc7adbce3e8d0d74f"
+  },
+  {
+    "path": "supabase/migrations/20261009210000_parcours_priorites_individuelles_lot2.sql",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 8635,
+    "sha256": "c3d78e35f9e4c6408de15cecd1297d6fca95b15bef34928f9461215b8081d3e8"
+  },
+  {
+    "path": "supabase/migrations/20261009220000_parcours_tcf_irn_30h_notes_convention.sql",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 927,
+    "sha256": "b59b23e1f34b535aa2d8fc63d5345d837ab85d4d157aaf857e68d5454420bd00"
+  },
+  {
+    "path": "supabase/migrations/20261009230000_session_homework_proposals_lot4.sql",
+    "category": "A",
+    "reason": "Code, test, migration ou documentation CapTCF utile : examiner et committer",
+    "size": 5209,
+    "sha256": "9026e028aa705699106dfb2ded8cd4c1294370ed97d467a6da3c2704844c6c54"
+  }
+]

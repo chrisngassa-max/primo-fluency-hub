@@ -17,6 +17,10 @@ import {
 } from "@/lib/avatar/assistantConsent";
 import { cn } from "@/lib/utils";
 import { isAccueilQuestion } from "../../../supabase/functions/_shared/assistant-accueil/orchestrate";
+import {
+  hasUsableValidatedHint,
+  pedagogicalItemId,
+} from "../../../supabase/functions/_shared/assistant-pedagogique/banks/usable-validated-hints";
 import { matchEleveRoute, sensitiveContextKey } from "@/lib/avatar/eleveRouteCatalog";
 import { quickPromptsForPath } from "@/lib/avatar/answerPageOrientation";
 
@@ -99,6 +103,17 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
   const quickPrompts = useMemo(
     () => quickPromptsForPath(pageHint, Boolean(context.pedagogical)),
     [pageHint, context.pedagogical],
+  );
+
+  const hintItemId = context.pedagogical
+    ? pedagogicalItemId(context.pedagogical.itemIndex)
+    : "";
+  /** Lot 4 : bouton Indice seulement si une aide banque validée existe pour cet item. */
+  const showValidatedHintButton = Boolean(
+    context.pedagogical
+    && !isEvaluation
+    && hintItemId
+    && hasUsableValidatedHint(context.pedagogical.exerciseId, hintItemId),
   );
 
   const decideConsent = (status: "accepted" | "refused") => {
@@ -277,7 +292,13 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
           {context.pedagogical && !isEvaluation ? (
             <>
               <div className="flex flex-wrap gap-1">
-                {INTENT_BUTTONS.filter(({ intent }) => ["expliquer", "reformuler", "fournir_indice"].includes(intent)).map(({ intent, label }) => (
+                {INTENT_BUTTONS
+                  .filter(({ intent }) =>
+                    intent === "fournir_indice"
+                      ? showValidatedHintButton
+                      : ["expliquer", "reformuler"].includes(intent),
+                  )
+                  .map(({ intent, label }) => (
                   <Button
                     key={intent}
                     type="button"
@@ -291,6 +312,11 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
                   </Button>
                 ))}
               </div>
+              {!showValidatedHintButton ? (
+                <p className="text-[11px] text-muted-foreground">
+                  Aucun indice validé pour cette question. Demande à ton formateur.
+                </p>
+              ) : null}
               <div className="flex flex-wrap gap-1">
                 <p className="w-full text-[11px] text-muted-foreground">Aide de l’exercice sans IA — question {context.pedagogical.itemIndex + 1}</p>
                 {(context.pedagogicalItemCount ?? 0) > 1 ? (
