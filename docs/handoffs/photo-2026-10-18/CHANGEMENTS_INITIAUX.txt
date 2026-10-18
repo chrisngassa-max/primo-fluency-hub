@@ -1,0 +1,53 @@
+1 .M N... 100644 100644 100644 d833cc9f81f16a6da1a6661c11bed1812e32950c d833cc9f81f16a6da1a6661c11bed1812e32950c src/App.tsx
+1 .M N... 100644 100644 100644 26675c1fa98c18ff92c34eed79330ed3c5bdeff1 26675c1fa98c18ff92c34eed79330ed3c5bdeff1 src/components/pedagogical-sources/SourceDifferentiationFamilyActions.tsx
+1 .M N... 100644 100644 100644 ea1c11148d040036c22438fde9f10b02bcbe068e ea1c11148d040036c22438fde9f10b02bcbe068e src/lib/differentiationFamilies.ts
+1 .M N... 100644 100644 100644 42d099322fbb60b6a5a61a24c1ed0931b9890233 42d099322fbb60b6a5a61a24c1ed0931b9890233 src/pages/eleve/MesSeances.tsx
+1 .M N... 100644 100644 100644 6db45e6e0f17c2bf5bd5ae2df3af9a585c302166 6db45e6e0f17c2bf5bd5ae2df3af9a585c302166 src/pages/formateur/ExercicesPage.tsx
+1 .M N... 100644 100644 100644 97516e7f3aa95ad9b8b1afef2bd9a19e4b7a7b6c 97516e7f3aa95ad9b8b1afef2bd9a19e4b7a7b6c src/pages/formateur/ParcoursDetail.tsx
+1 .M N... 100644 100644 100644 7318fa31ae1eee551b1d2a9cb6a1bb450cbb8276 7318fa31ae1eee551b1d2a9cb6a1bb450cbb8276 src/pages/formateur/ParcoursPage.tsx
+1 .M N... 100644 100644 100644 f62c113bd6218fc64c176b6de26db0e1aec499cd f62c113bd6218fc64c176b6de26db0e1aec499cd src/pages/formateur/SessionBilan.tsx
+1 .M N... 100644 100644 100644 e2021f6ea3df2307e130eb38855eeaeac75ce2c3 e2021f6ea3df2307e130eb38855eeaeac75ce2c3 src/pages/formateur/SessionPilot.tsx
+1 .M N... 100644 100644 100644 3acfa1cec7c542f94bb03d6cb280e8b16d374a47 3acfa1cec7c542f94bb03d6cb280e8b16d374a47 src/services/ExerciseRouter.ts
+1 .M N... 100644 100644 100644 a333a1dc7780f6775075b46388b00a91b13bb4cc a333a1dc7780f6775075b46388b00a91b13bb4cc supabase/.temp/cli-latest
+1 .M N... 100644 100644 100644 577bc0ad1eecff5dfcc8afb02fc9382533bb701f 577bc0ad1eecff5dfcc8afb02fc9382533bb701f supabase/functions/publish-differentiation-family/index.ts
+? 20260812-b1-eclipse.zip
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_audio.mp3
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_extrait1.mp3
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_eclipse_extrait2.mp3
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_apprenant.docx
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_apprenant.pdf
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_corrige.doc
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_corrige.pdf
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_transcription.docx
+? 20260812-b1-eclipse/20260812_b1_eclipse/rfi_b1_20260812_une_eclipse_visible_en_europe_transcription.pdf
+? 4752bfda-97b9-11f1-83dc-a70f625f8e35.mp3
+? docs/bilan-presence.md
+? docs/fichiers oral/A2/louise_musique_et_ville.mp3
+? docs/handoffs/CAPTCF_AUDIT_STUDIO_AUDIO_EXISTANT.md
+? docs/handoffs/CAPTCF_PR49_CONSENT_DIAGNOSTIC.md
+? docs/handoffs/CAPTCF_PR49_CONSENT_UI_STOP_20261002.md
+? docs/handoffs/CAPTCF_PR49_UI2_RESULTAT_20261004.md
+? output/pdf/Bilan_presence_groupes_1_2_3.pdf
+? src/components/SendIndividualHomeworkDialog.tsx
+? src/components/formateur/ParcoursPrioritesPanel.tsx
+? src/components/formateur/SessionHomeworkChoicesPanel.tsx
+? src/lib/individualHomework.ts
+? src/lib/lot4DataAccess.ts
+? src/lib/parcoursPriorites.ts
+? src/lib/parcoursTcfIrn30h.ts
+? src/lib/sessionHomeworkProposals.ts
+? src/lib/sessionIndividualBilan.ts
+? src/lib/sessionLearnerBilan.ts
+? src/pages/eleve/BilanFinSeance.tsx
+? src/test/individual-homework.test.ts
+? src/test/parcours-priorites.test.ts
+? src/test/parcours-tcf-irn-30h.test.ts
+? src/test/publication-review-panel.test.tsx
+? src/test/publication-review.test.ts
+? src/test/session-individual-bilan.test.ts
+? src/test/session-learner-bilan-homework.test.ts
+? supabase/.temp/linked-project.json
+? supabase/functions/_shared/differentiation/publication-review.ts
+? supabase/migrations/20261009210000_parcours_priorites_individuelles_lot2.sql
+? supabase/migrations/20261009220000_parcours_tcf_irn_30h_notes_convention.sql
+? supabase/migrations/20261009230000_session_homework_proposals_lot4.sql

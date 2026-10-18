@@ -59,6 +59,7 @@ Les trois nouvelles migrations `20261009210000_parcours_priorites_individuelles_
 - `npm run build` : succès. Avertissements de gros chunks, imports statiques/dynamiques et Browserslist ancien. Ne pas présenter le build comme une vérification TypeScript globale.
 - Le premier essai Vitest dans le sandbox a échoué avant tout test sur EPERM du cache temporaire ; la réexécution autorisée hors sandbox est celle comptée ci-dessus.
 - Aucun ancien test nocturne, téléchargement, appel IA, déploiement ni test de production en écriture.
+- Contrôle `git diff --check` : seules les doubles espaces de fin de ligne Markdown préexistantes dans l'audit Studio sont signalées (sauts de ligne volontaires conservés). Contrôle sans signaler ces fins de ligne : réussi. Les 41 fichiers initialement non suivis sont encore identiques octet par octet à leur empreinte initiale. Le scan des 130 blobs modifiés des 29 commits alors sortants ne détecte pas de signature de secret.
 
 ## Empreinte finale sans référence circulaire
 
