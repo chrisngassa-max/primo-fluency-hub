@@ -31,6 +31,7 @@ test('transmission complète puis réception exacte, sans toucher main ou index'
     const b = transmit(src, { expectedOrigin: bare, privateCheck: false });
     assert.equal(b.transmittedCommits, 1); assert.notEqual(a.tree, b.tree);
     fs.mkdirSync(dst); git(dst, ['init']); git(dst, ['remote', 'add', 'origin', bare]);
+    git(dst, ['config', 'remote.origin.fetch', '+refs/heads/codex/photo-fixture:refs/remotes/origin/codex/photo-fixture']);
     const received = receive(dst, { expectedOrigin: bare });
     assertSnapshot(snapshot(dst), received); assert.equal(received.head, b.head);
     assert.equal(git(src, ['ls-remote', 'origin', 'refs/heads/main']), main);
