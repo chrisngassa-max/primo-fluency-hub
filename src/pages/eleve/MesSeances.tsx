@@ -208,6 +208,7 @@ const MesSeances = () => {
 };
 
 function SeanceCard({ seance, studentId, open, onToggle }: { seance: SeancePassee; studentId: string; open: boolean; onToggle: () => void }) {
+  const navigate = useNavigate();
   const acquis = seance.avgScore !== null ? qualitativeProgress(seance.avgScore) : null;
 
   return (
@@ -290,6 +291,15 @@ function SeanceCard({ seance, studentId, open, onToggle }: { seance: SeancePasse
               </h3>
               <SeanceLeconsList sessionIds={[seance.id]} studentId={studentId} emptyHint="Aucune leçon pour cette séance." />
             </div>
+
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={() => navigate(`/eleve/bilan-fin/${seance.id}`)}
+            >
+              Bilan individuel et devoirs proposés
+            </Button>
           </div>
         )}
       </CardContent>

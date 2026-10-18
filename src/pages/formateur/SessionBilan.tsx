@@ -35,10 +35,26 @@ import {
 import { cn } from "@/lib/utils";
 import { format, addDays } from "date-fns";
 import { fr } from "date-fns/locale";
+import {
+  autonomyLabel,
+  BILAN_COMPETENCES,
+  computeGroupExerciseProgress,
+  computeSessionIndividualBilans,
+  parseSessionExerciseCompetence,
+  type LearnerCompetenceObservation,
+  type SessionAttemptInput,
+  type SessionExerciseRef,
+} from "@/lib/sessionIndividualBilan";
+import {
+  PRESENTED_HINT_KIND,
+  type HelpLiveEvent,
+} from "../../../supabase/functions/_shared/assistant-pedagogique/help-trace";
+import { SessionHomeworkChoicesPanel } from "@/components/formateur/SessionHomeworkChoicesPanel";
 
-const COMPETENCES = ["CO", "CE", "EE", "EO", "Structures"] as const;
+const COMPETENCES = BILAN_COMPETENCES;
 
-interface BilanScores {
+/** Pourcentage d’exercices traités (groupe) — alimente aussi l’adaptation N+1, pas le profil élève. */
+interface GroupExerciseProgressScores {
   CO: number; CE: number; EE: number; EO: number; Structures: number;
 }
 
@@ -53,10 +69,10 @@ const SessionBilan = () => {
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [manualScoreOverride, setManualScoreOverride] = useState(false);
+  const [manualProgressOverride, setManualProgressOverride] = useState(false);
 
-  const [bilanScores, setBilanScores] = useState<BilanScores>({
-    CO: 50, CE: 50, EE: 50, EO: 50, Structures: 50,
+  const [groupProgressScores, setGroupProgressScores] = useState<GroupExerciseProgressScores>({
+    CO: 0, CE: 0, EE: 0, EO: 0, Structures: 0,
   });
 
   // Tronc commun modal state
@@ -195,18 +211,111 @@ const SessionBilan = () => {
   const exercises = sessionExercices ?? [];
   const uncheckedExercises = exercises.filter((e) => !checkedIds.has(e.id));
 
-  // Auto-calculate bilan scores from checked exercises
+  // Avancement groupe = part d’exercices cochés par compétence (pas un score d’acquisition).
   useEffect(() => {
-    if (manualScoreOverride || exercises.length === 0) return;
-    const newScores: BilanScores = { CO: 50, CE: 50, EE: 50, EO: 50, Structures: 50 };
-    for (const comp of COMPETENCES) {
-      const total = exercises.filter((e) => (e as any).exercice?.competence === comp).length;
-      if (total === 0) continue;
-      const checked = exercises.filter((e) => (e as any).exercice?.competence === comp && checkedIds.has(e.id)).length;
-      newScores[comp] = Math.round((checked / total) * 100);
-    }
-    setBilanScores(newScores);
-  }, [checkedIds, exercises, manualScoreOverride]);
+    if (manualProgressOverride || exercises.length === 0) return;
+    const progress = computeGroupExerciseProgress({
+      competences: COMPETENCES,
+      exercises: exercises.map((e) => ({
+        competence: (e as { exercice?: { competence?: string } }).exercice?.competence,
+        checked: checkedIds.has(e.id),
+      })),
+    });
+    setGroupProgressScores({
+      CO: progress.CO.percent,
+      CE: progress.CE.percent,
+      EE: progress.EE.percent,
+      EO: progress.EO.percent,
+      Structures: progress.Structures.percent,
+    });
+  }, [checkedIds, exercises, manualProgressOverride]);
+
+  const exerciseRefsForBilan: SessionExerciseRef[] = exercises.flatMap((se) => {
+    const ex = (se as { exercice?: { id?: string; competence?: string; contenu?: unknown }; exercice_id?: string }).exercice;
+    const exerciseId = ex?.id || (se as { exercice_id?: string }).exercice_id;
+    const competence = parseSessionExerciseCompetence(ex?.competence);
+    if (!exerciseId || !competence) return [];
+    return [{ exerciseId, competence, contenu: ex?.contenu }];
+  });
+
+  const exerciseIdsKey = exerciseRefsForBilan.map((e) => e.exerciseId).sort().join(",");
+  const { data: individualObservations = [] } = useQuery({
+    queryKey: ["session-bilan-individual-observations", id, session?.group_id, exerciseIdsKey],
+    queryFn: async (): Promise<Array<LearnerCompetenceObservation & { prenom: string; nom: string }>> => {
+      if (!session?.group_id || !id) return [];
+      const { data: members, error: membersErr } = await supabase
+        .from("group_members")
+        .select("eleve_id, profile:profiles(nom, prenom)")
+        .eq("group_id", session.group_id);
+      if (membersErr) throw membersErr;
+      const learnerIds = (members ?? []).map((m) => m.eleve_id);
+      const nameById = new Map(
+        (members ?? []).map((m: { eleve_id: string; profile?: { nom?: string; prenom?: string } | null }) => [
+          m.eleve_id,
+          { prenom: m.profile?.prenom || "", nom: m.profile?.nom || "" },
+        ]),
+      );
+      const exerciseIds = exerciseRefsForBilan.map((e) => e.exerciseId);
+      let attempts: SessionAttemptInput[] = [];
+      let helpEvents: HelpLiveEvent[] = [];
+      if (learnerIds.length > 0 && exerciseIds.length > 0) {
+        const { data: attemptRows, error: attemptErr } = await (supabase as any)
+          .from("exercise_attempts")
+          .select("id, learner_id, exercise_id, status, score_normalized, item_results, completed_at, session_id")
+          .eq("session_id", id)
+          .in("exercise_id", exerciseIds)
+          .in("learner_id", learnerIds)
+          .eq("status", "completed");
+        if (attemptErr) throw attemptErr;
+        attempts = ((attemptRows ?? []) as Array<{
+          id: string;
+          learner_id: string | null;
+          exercise_id: string | null;
+          status: string | null;
+          score_normalized: number | null;
+          item_results: unknown;
+          completed_at: string | null;
+        }>).map((row) => ({
+          id: row.id,
+          learnerId: row.learner_id as string,
+          exerciseId: row.exercise_id as string,
+          status: row.status,
+          scoreNormalized: typeof row.score_normalized === "number" ? row.score_normalized : null,
+          itemResults: row.item_results as SessionAttemptInput["itemResults"],
+          completedAt: row.completed_at,
+        }));
+
+        const { data: liveRows, error: liveErr } = await supabase
+          .from("session_live_events")
+          .select("session_id, eleve_id, event_type, payload")
+          .eq("session_id", id)
+          .eq("event_type", "aide_demandee")
+          .in("eleve_id", learnerIds);
+        if (liveErr) throw liveErr;
+        helpEvents = (liveRows ?? [])
+          .filter((row) => (row.payload as { kind?: string } | null)?.kind === PRESENTED_HINT_KIND)
+          .map((row) => ({
+            event_type: "aide_demandee" as const,
+            session_id: row.session_id,
+            eleve_id: row.eleve_id as string,
+            payload: row.payload as HelpLiveEvent["payload"],
+          }));
+      }
+
+      const bilans = computeSessionIndividualBilans({
+        learnerIds,
+        exercises: exerciseRefsForBilan,
+        attempts,
+        helpEvents,
+      });
+      return bilans.map((b) => ({
+        ...b,
+        prenom: nameById.get(b.eleveId)?.prenom ?? "",
+        nom: nameById.get(b.eleveId)?.nom ?? "",
+      }));
+    },
+    enabled: !!id && !!session?.group_id && exerciseRefsForBilan.length > 0,
+  });
 
   const toggleCheck = (seId: string) => {
     setCheckedIds((prev) => {
@@ -337,23 +446,9 @@ const SessionBilan = () => {
         .update({ statut: "terminee" as any, updated_at: new Date().toISOString() })
         .eq("id", id!);
 
-      // Upsert bilan scores into student_competency_status for all group members
-      if (session?.group_id) {
-        const { data: members } = await supabase
-          .from("group_members").select("eleve_id").eq("group_id", session.group_id);
-        if (members && members.length > 0) {
-          for (const comp of COMPETENCES) {
-            const score = bilanScores[comp];
-            const statut = score >= 80 ? "acquis_provisoire" : score >= 60 ? "consolide" : "non_acquis";
-            for (const m of members) {
-              await supabase.from("student_competency_status").upsert(
-                { eleve_id: m.eleve_id, competence: comp as any, statut: statut as any, updated_at: new Date().toISOString() },
-                { onConflict: "eleve_id,competence" }
-              );
-            }
-          }
-        }
-      }
+      // Profil compétence : volontairement non modifié ici.
+      // Les observations individuelles (tentatives + aides) restent affichées ;
+      // aucun seuil % → statut n’est appliqué sans validation pédagogique.
 
       toast.success("Bilan de séance validé !", {
         description: `${checkedIds.size} traité(s), ${uncheckedExercises.length} ${action === "devoir" ? "en devoirs" : action === "reporter" ? "reporté(s)" : ""}`.trim(),
@@ -510,7 +605,7 @@ const SessionBilan = () => {
 
       const { data, error } = await supabase.functions.invoke("adapt-next-session", {
         body: {
-          sessionTitle: session?.titre, bilanScores, blockedStudents, exercicesTraites, exercicesNonTraites,
+          sessionTitle: session?.titre, bilanScores: groupProgressScores, blockedStudents, exercicesTraites, exercicesNonTraites,
           nextSessionTitle: nextSession?.titre, nextSessionObjectifs: nextSession?.objectifs,
           nextSessionNiveauCible: nextSession?.niveau_cible,
           sessionId: id,
@@ -769,31 +864,91 @@ const SessionBilan = () => {
         </>
       )}
 
-      {/* Bilan de fin de cours */}
+      {/* Avancement groupe (exercices traités) — distinct des résultats individuels */}
       <Card className="border-primary/20 print:hidden">
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />Bilan de fin de cours
           </CardTitle>
-          <CardDescription>Évaluez le groupe par compétence et signalez les blocages</CardDescription>
+          <CardDescription>
+            Distinguez l’avancement des exercices traités (groupe) et les résultats individuels (tentatives et aides).
+            Le profil de compétence des élèves n’est pas modifié automatiquement.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-4">
-            <Label className="text-sm font-semibold">Score moyen du groupe par compétence</Label>
-            {COMPETENCES.map((comp) => (
-              <div key={comp} className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium">{comp}</span>
-                  <Badge variant="outline" className={cn("text-xs",
-                    bilanScores[comp] >= 80 && "border-green-500/50 text-green-600",
-                    bilanScores[comp] >= 60 && bilanScores[comp] < 80 && "border-orange-500/50 text-orange-600",
-                    bilanScores[comp] < 60 && "border-red-500/50 text-red-600"
-                  )}>{bilanScores[comp]}%</Badge>
+            <Label className="text-sm font-semibold">Avancement des exercices traités (groupe)</Label>
+            <p className="text-xs text-muted-foreground">
+              Part d’exercices cochés « traités » par compétence — ce n’est ni un score d’acquisition ni un statut de compétence.
+            </p>
+            {COMPETENCES.map((comp) => {
+              const total = exercises.filter((e) => (e as { exercice?: { competence?: string } }).exercice?.competence === comp).length;
+              const checked = exercises.filter((e) => (e as { exercice?: { competence?: string } }).exercice?.competence === comp && checkedIds.has(e.id)).length;
+              if (total === 0) return null;
+              return (
+                <div key={comp} className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">{comp}</span>
+                    <Badge variant="outline" className="text-xs text-muted-foreground">
+                      {checked}/{total} traités ({groupProgressScores[comp]}%)
+                    </Badge>
+                  </div>
+                  <Slider
+                    value={[groupProgressScores[comp]]}
+                    onValueChange={([v]) => {
+                      setManualProgressOverride(true);
+                      setGroupProgressScores((prev) => ({ ...prev, [comp]: v }));
+                    }}
+                    min={0}
+                    max={100}
+                    step={5}
+                    className="w-full"
+                  />
+                  <p className="text-[10px] text-muted-foreground/70">
+                    Ajustable pour l’adaptation de la séance suivante uniquement.
+                  </p>
                 </div>
-                <Slider value={[bilanScores[comp]]} onValueChange={([v]) => { setManualScoreOverride(true); setBilanScores((prev) => ({ ...prev, [comp]: v })); }} min={0} max={100} step={5} className="w-full" />
-                <p className="text-[10px] text-muted-foreground/70">Calculé depuis les exercices cochés — ajustable</p>
+              );
+            })}
+          </div>
+
+          <div className="space-y-3 rounded-md border border-border/60 p-3">
+            <Label className="text-sm font-semibold flex items-center gap-2">
+              <Users className="h-4 w-4 text-primary" />Résultats individuels (tentatives et aides)
+            </Label>
+            <p className="text-xs text-muted-foreground">
+              Par élève, à partir de ses propres tentatives de séance et de ses aides. Absence de tentative = non observé.
+              Aucun statut de profil n’est écrit automatiquement.
+            </p>
+            {individualObservations.length === 0 ? (
+              <p className="text-xs text-muted-foreground italic">Aucune observation individuelle pour cette séance.</p>
+            ) : (
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {Array.from(new Set(individualObservations.map((o) => o.eleveId))).map((eleveId) => {
+                  const rows = individualObservations.filter((o) => o.eleveId === eleveId);
+                  const first = rows[0];
+                  const label = `${first.prenom} ${first.nom}`.trim() || "Élève";
+                  return (
+                    <div key={eleveId} className="rounded-md bg-muted/40 px-3 py-2 space-y-1">
+                      <p className="text-sm font-medium">{label}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {rows.map((o) => (
+                          <Badge key={`${o.eleveId}-${o.competence}`} variant="secondary" className="text-[10px] font-normal">
+                            {o.competence}
+                            {!o.observed
+                              ? " · non observé"
+                              : !o.measurable
+                                ? ` · ${autonomyLabel(o.autonomy, o.observed)} (score non mesurable)`
+                                : ` · ${o.scorePercent}% · ${autonomyLabel(o.autonomy, o.observed)}`}
+                            {o.attemptCount > 1 ? ` · ${o.attemptCount} tent.` : ""}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            ))}
+            )}
           </div>
 
           <div className="space-y-3">
@@ -825,6 +980,13 @@ const SessionBilan = () => {
           </div>
         </CardContent>
       </Card>
+
+      {id && (
+        <SessionHomeworkChoicesPanel
+          sessionId={id}
+          groupId={session?.group_id ?? (session as { group?: { id?: string } } | null)?.group?.id ?? null}
+        />
+      )}
 
       {/* Action bar */}
       <div className="flex gap-2 print:hidden">

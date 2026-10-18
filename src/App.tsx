@@ -50,6 +50,7 @@ import S01InteractiveExercises from "@/pages/eleve/S01InteractiveExercises";
 import SeanceApprenant from "@/pages/eleve/SeanceApprenant";
 
 import BilanSeance from "@/pages/eleve/BilanSeance";
+import BilanFinSeance from "@/pages/eleve/BilanFinSeance";
 import BilanTestPassation from "@/pages/eleve/BilanTestPassation";
 import BilanDevoirs from "@/pages/eleve/BilanDevoirs";
 import EleveDetail from "@/pages/formateur/EleveDetail";
@@ -132,6 +133,7 @@ const App = () => (
                   <Route path="devoirs" element={<EleveDevoirs />} />
                   <Route path="carnet" element={<AIConsentRequiredRoute><CarnetMots /></AIConsentRequiredRoute>} />
                   <Route path="bilan/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
+                  <Route path="bilan-fin/:sessionId" element={<AIConsentRequiredRoute><BilanFinSeance /></AIConsentRequiredRoute>} />
                   <Route path="exercices-seance/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
                   <Route path="bilan-test/:testId" element={<AIConsentRequiredRoute><BilanTestPassation /></AIConsentRequiredRoute>} />
                   <Route path="bilan-devoirs/:bilanId" element={<AIConsentRequiredRoute><BilanDevoirs /></AIConsentRequiredRoute>} />
@@ -241,6 +243,7 @@ const App = () => (
               <Route path="devoirs" element={<EleveDevoirs />} />
               <Route path="carnet" element={<AIConsentRequiredRoute><CarnetMots /></AIConsentRequiredRoute>} />
               <Route path="bilan/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
+              <Route path="bilan-fin/:sessionId" element={<AIConsentRequiredRoute><BilanFinSeance /></AIConsentRequiredRoute>} />
               <Route path="exercices-seance/:sessionId" element={<AIConsentRequiredRoute><BilanSeance /></AIConsentRequiredRoute>} />
               <Route path="bilan-test/:testId" element={<AIConsentRequiredRoute><BilanTestPassation /></AIConsentRequiredRoute>} />
               <Route path="bilan-devoirs/:bilanId" element={<AIConsentRequiredRoute><BilanDevoirs /></AIConsentRequiredRoute>} />
