@@ -139,7 +139,10 @@ export function useLiveSession(
         (!prev?.exercice_en_cours_id || payload.exercice_id === prev.exercice_en_cours_id);
       map.set(ev.eleve_id, {
         eleve_id: ev.eleve_id,
-        statut: eventToStatut(ev.event_type),
+        statut: prev?.statut === "finished" &&
+          (isErreur || ev.event_type === "reponse_correcte") &&
+          (!payload.exercice_id || prev.exercice_id === payload.exercice_id)
+          ? "finished" : eventToStatut(ev.event_type),
         dernier_event_type: ev.event_type,
         derniere_activite: ev.created_at,
         score_dernier_exercice:

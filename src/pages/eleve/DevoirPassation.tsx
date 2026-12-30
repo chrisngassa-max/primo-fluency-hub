@@ -29,6 +29,7 @@ import {
   requestMicrophoneStream,
   startWavRecording,
 } from "@/lib/audioRecorder";
+import {LiveSaveStatus} from "@/components/LiveSaveStatus";
 import { useLiveAttemptSync } from "@/hooks/useLiveAttemptSync";
 import { usePedagogicalHelpContext } from "@/hooks/usePedagogicalHelpContext";
 import { emitLiveEvent } from "@/lib/liveEventEmitter";
@@ -292,6 +293,7 @@ const DevoirPassation = () => {
   }, [isCompetenceEE, eeMinWords, eeProductionText]);
   const randomClickRef = useRef(new RandomClickDetector());
   const scriptAudio = contenu?.script_audio;
+  const transcript = scriptAudio?.replace(/\[\s*pause\s+\d{1,2}\s*s\s*\]/gi, " ");
   const maxAudioPlays = ex?.nombre_ecoutes_max ?? metadata?.nombre_ecoutes_max ?? null;
   const transcriptLocked = ex?.transcription_verrouillee
     ?? metadata?.transcription_verrouillee
@@ -455,15 +457,15 @@ const DevoirPassation = () => {
     return () => { supabase.removeChannel(ch); };
   }, [(devoir as any)?.session_id, user?.id]);
 
-  // La finalisation "completed" est gérée par le trigger mirror_resultat_to_attempt
+  // La finalisation "completed" est gérée par le trigger finish_live_homework_v1
   // lors de l'insert dans `resultats`.
-  useLiveAttemptSync({
+  const liveSync=useLiveAttemptSync({
     exerciseId: ex?.id ?? null,
     learnerId: user?.id ?? null,
     answers,
     items,
     disabled: !!result || !!isDone,
-    sourceApp: "primo-live",
+    sourceApp: "primo-live:" + devoirId,
   });
 
   // Audio recording helpers (WAV for cross-browser compatibility)
@@ -708,6 +710,7 @@ const DevoirPassation = () => {
     }
     setSubmitting(true);
     try {
+      await liveSync.syncNow();
       // VAGUE 2 : tout passe par submit-devoir-result. Le client n'écrit plus
       // ni dans `resultats`, ni dans `devoirs.statut/score`.
       const { data: serverResult, error: submitErr } = await supabase.functions.invoke(
@@ -783,7 +786,7 @@ const DevoirPassation = () => {
     } finally {
       setSubmitting(false);
     }
-  }, [devoir, ex, user, items, answers, devoirId, draftKey, navigate, eeWordStatus]);
+  }, [devoir, ex, user, items, answers, devoirId, draftKey, navigate, eeWordStatus, liveSync.syncNow]);
 
   // Format timer display
   const formatTime = (seconds: number) => {
@@ -959,6 +962,7 @@ const DevoirPassation = () => {
       learnerTextSizeClass(textSize),
       highContrast && "learner-high-contrast"
     )}>
+      <LiveSaveStatus sync={liveSync}/>
       <InterventionPlayer sessionId={(devoir as any)?.session_id ?? null} />
       <LearnerAccessibilityToolbar
         textSize={textSize}
@@ -1125,9 +1129,9 @@ const DevoirPassation = () => {
             {showTranscript && !transcriptLocked && scriptAudio && (
               <div className="mt-3 border-l-4 border-primary bg-background p-3 leading-relaxed">
                 {user?.id ? (
-                  <SmartText text={scriptAudio} studentId={user.id} contextSentence={scriptAudio} />
+                  <SmartText text={transcript} studentId={user.id} contextSentence={transcript} />
                 ) : (
-                  scriptAudio
+                  transcript
                 )}
               </div>
             )}

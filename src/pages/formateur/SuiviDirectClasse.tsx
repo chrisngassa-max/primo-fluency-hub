@@ -365,6 +365,55 @@ const SuiviDirectClasse = () => {
     [members, presenceMap],
   );
 
+  const roster = presentMembers.map(m => m.eleve_id).sort();
+  const homework = useQuery({
+    queryKey: ["live-homework", user?.id, selectedSessionId, roster],
+    enabled: !!user?.id && !!selectedSession && !!presences && !!members,
+    queryFn: async () => {
+      if (!roster.length || !user) return [];
+      const { data, error } = await supabase.from("devoirs")
+        .select("id, exercice_id, eleve_id, statut, date_echeance")
+        .eq("formateur_id", user.id)
+        .eq("session_id", selectedSessionId)
+        .in("eleve_id", roster);
+      if (error) throw error;
+      return data ?? [];
+    },
+    refetchInterval: 15000,
+  });
+
+  const sources = (homework.data ?? []).map(d => "primo-live:" + d.id);
+  const responses = useQuery({
+    queryKey: ["live-choices", user?.id, selectedSessionId, sources],
+    enabled: !!user && sources.length > 0 && !homework.isError,
+    refetchInterval: 3000,
+    queryFn: async () => {
+      const {data,error} = await supabase.from("exercise_attempts")
+        .select("source_app,learner_id,exercise_id,item_results,status")
+        .in("source_app", sources).in("learner_id", roster);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  const progress = (learner: string) => {
+    const current = eleveStateMap.get(learner)?.exercice_en_cours_id;
+    return responses.data?.filter(a => a.learner_id === learner &&
+      (!current || a.exercise_id === current) &&
+      homework.data?.some(d => d.eleve_id === learner && d.exercice_id === a.exercise_id &&
+        a.source_app === "primo-live:" + d.id)).map(a => {
+      const items = (a.item_results as {items?:unknown[]}|null)?.items;
+      if (!Array.isArray(items)) return null;
+      const choices = items.flatMap((item,i) => {
+        const value = (item as {reponse?:unknown}|null)?.reponse;
+        return typeof value === "string" && value.trim() ? ["Q"+(i+1)+" · "+value.slice(0,100)] : [];
+      });
+      return <details key={a.source_app} className="text-xs p-2 break-words">
+        <summary>{a.status === "completed" ? "Rendu" : "Réponses"} · {choices.length}/{items.length}</summary>
+        {choices.map(c => <p key={c}>{c}</p>)}
+      </details>;
+    });
+  };
+
   // Header
   return (
     <div className="space-y-6">
@@ -747,6 +796,7 @@ const SuiviDirectClasse = () => {
                                   {rec.isMontant ? 'Progression' : 'Recalibré'} {rec.competence} {rec.avant}→{rec.apres}
                                 </span>
                               )}
+                              {responses.isError ? <small>Réponses indisponibles</small> : progress(m.eleve_id)}
                               <TuileEleveLive
                                 prenom={m.eleve?.prenom ?? ""}
                                 nom={m.eleve?.nom ?? ""}

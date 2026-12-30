@@ -133,27 +133,41 @@ const TTSAudioPlayer = ({
   const speakWithBrowserFallback = useCallback((message?: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return false;
 
-    const utterance = new SpeechSynthesisUtterance(message || text);
-    if (!utterance.text.trim()) return false;
-
-    utterance.lang = language;
-    utterance.rate = playbackRate;
-    utterance.pitch = 1;
-    utterance.onstart = () => {
-      setPlaying(true);
-      onPlayStart?.();
-    };
-    utterance.onend = () => {
-      setPlaying(false);
-      onPlayComplete?.();
-    };
-    utterance.onerror = () => {
-      setPlaying(false);
-      toast.error("Lecture audio impossible");
-    };
-
+    const parts = (message || text).split(/\[\s*pause\s+(\d{1,2})\s*s\s*\]/gi);
+    if (!parts.some((part,i) => i%2===0 && part.trim())) return false;
+    const token = ++playbackTokenRef.current;
     window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
+    let started = false;
+    const next = (i: number): void => {
+      if (token !== playbackTokenRef.current) return;
+      if (i >= parts.length) {
+        setPlaying(false);
+        onPlayComplete?.();
+        return;
+      }
+      if (i%2) {
+        window.setTimeout(() => next(i+1), Number(parts[i])*1000);
+        return;
+      }
+      if (!parts[i].trim()) return next(i+1);
+      const utterance = new SpeechSynthesisUtterance(parts[i]);
+      utterance.lang = language;
+      utterance.rate = playbackRate;
+      utterance.onstart = () => {
+        if (token !== playbackTokenRef.current || started) return;
+        started = true;
+        setPlaying(true);
+        onPlayStart?.();
+      };
+      utterance.onend = () => next(i+1);
+      utterance.onerror = () => {
+        if (token !== playbackTokenRef.current) return;
+        setPlaying(false);
+        toast.error("Lecture audio impossible");
+      };
+      window.speechSynthesis.speak(utterance);
+    };
+    next(0);
     return true;
   }, [language, onPlayComplete, onPlayStart, playbackRate, text]);
 
@@ -245,6 +259,7 @@ const TTSAudioPlayer = ({
       return;
     }
 
+    const requestToken = playbackTokenRef.current;
     setLoading(true);
     try {
       let urls: string[];
@@ -253,15 +268,18 @@ const TTSAudioPlayer = ({
         for (const segment of dialogueSegments) {
           urls.push(await synthesizeSegment(segment));
         }
+        if(requestToken !== playbackTokenRef.current) return;
         setDialogueUrls(urls);
       } else {
         const url = await synthesizeSegment({ text, voiceName });
+        if(requestToken !== playbackTokenRef.current) return;
         setAudioUrl(url);
         urls = [url];
       }
 
       await playUrls(urls);
     } catch (err: any) {
+      if(requestToken !== playbackTokenRef.current) return;
       console.error("TTS error:", err);
       const fallbackText = dialogueSegments?.map((segment) => segment.text).join(" ");
       const didFallback = speakWithBrowserFallback(fallbackText);
