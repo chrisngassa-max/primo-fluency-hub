@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { LiveEventType } from "@/lib/liveEventEmitter";
 
@@ -68,61 +68,49 @@ function eventToStatut(type: LiveEventType): EleveStatutLive {
 const MAX_EVENTS = 200;
 const PRIORITY_WINDOW_MS = 15 * 60 * 1000;
 
+function mergeEvents(session:string,prev:LiveEvent[],incoming:LiveEvent[]){
+ const unique=new Map<string,LiveEvent>();
+ for(const e of [...prev,...incoming])if(e.session_id===session)unique.set(e.id,e);
+ return Array.from(unique.values()).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,200);
+}
 export function useLiveSession(
   sessionId: string | null,
   niveauxMap?: Map<string, NiveauxEleve>,
 ) {
-  const [events, setEvents] = useState<LiveEvent[]>([]);
-  const [connected, setConnected] = useState(false);
-  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const [buffer,setBuffer]=useState<LiveEvent[]>([]);
+  const sessionEvents = useMemo(() => buffer.filter(e => e.session_id === sessionId), [buffer, sessionId]);
+  const events = sessionEvents;
+  const [connection,setConnection]=useState<string|null>(null);
+  const connected=!!sessionId&&connection===sessionId;
 
-  useEffect(() => {
-    if (!sessionId) {
-      setEvents([]);
-      return;
-    }
-    supabase
-      .from("session_live_events")
-      .select("*")
-      .eq("session_id", sessionId)
-      .order("created_at", { ascending: false })
-      .limit(MAX_EVENTS)
-      .then(({ data }) => {
-        if (data) setEvents(data as LiveEvent[]);
-      });
-  }, [sessionId]);
-
-  useEffect(() => {
-    if (!sessionId) return;
-
-    channelRef.current = supabase
-      .channel(`live-session-${sessionId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "session_live_events",
-          filter: `session_id=eq.${sessionId}`,
-        },
-        (payload) => {
-          setEvents((prev) =>
-            [payload.new as LiveEvent, ...prev].slice(0, MAX_EVENTS)
-          );
-        }
-      )
-      .subscribe((status) => {
-        setConnected(status === "SUBSCRIBED");
-      });
-
-    return () => {
-      if (channelRef.current) {
-        supabase.removeChannel(channelRef.current);
-        channelRef.current = null;
-      }
-      setConnected(false);
+  useEffect(()=>{
+    setBuffer([]);setConnection(null);
+    if(!sessionId)return;
+    let active=true;
+    const merge=(rows:LiveEvent[])=>{
+      if(active)setBuffer(prev=>mergeEvents(sessionId,prev,rows));
     };
-  }, [sessionId]);
+    const reload=async()=>{
+      try{
+        const {data,error}=await supabase.from("session_live_events").select("*")
+          .eq("session_id",sessionId).order("created_at",{ascending:false}).limit(MAX_EVENTS);
+        if(data&&!error)merge(data as LiveEvent[]);
+      }catch{ /* The next refresh retries without discarding confirmed events. */ }
+    };
+    void reload();
+    const channel=supabase.channel("live-session-"+sessionId)
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"session_live_events",filter:"session_id=eq."+sessionId},
+        payload=>merge([payload.new as LiveEvent]))
+      .subscribe(status=>{
+        if(!active)return;
+        setConnection(status==="SUBSCRIBED"?sessionId:null);
+        if(status==="SUBSCRIBED")void reload();
+      });
+    const timer=setInterval(()=>{if(!document.hidden)void reload()},30000);
+    window.addEventListener("focus",reload);
+    window.addEventListener("online",reload);
+    return ()=>{active=false;clearInterval(timer);window.removeEventListener("focus",reload);window.removeEventListener("online",reload);void supabase.removeChannel(channel)};
+  },[sessionId]);
 
   const eleveStateMap = useMemo(() => {
     const map = new Map<string, EleveStateLive>();
