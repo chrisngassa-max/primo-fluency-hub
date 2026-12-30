@@ -34,10 +34,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-A2-CO",
@@ -74,10 +80,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-B1-CO",
@@ -105,19 +117,26 @@
   {
     "id": "S01-B1-EO",
     "topic": "quotidien",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · un horaire de cours compatible avec votre travail. Présentez votre avis aux autres participants.",
+          "question": "Quel horaire de cours serait compatible avec votre travail ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · un horaire de cours compatible avec votre travail. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-B2-CO",
@@ -145,19 +164,26 @@
   {
     "id": "S01-B2-EO",
     "topic": "quotidien",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Votre groupe débat sur un horaire de cours compatible avec votre travail. Présentez votre avis aux autres participants.",
+          "question": "Faut-il déplacer le cours de français au début de la matinée ? Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Votre groupe débat sur un horaire de cours compatible avec votre travail. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-A1-CE",
@@ -194,10 +220,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-A2-CE",
@@ -234,10 +266,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-B1-CE",
@@ -265,19 +303,26 @@
   {
     "id": "S01-B1-EE",
     "topic": "quotidien",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel au responsable de la formation.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · un horaire de cours compatible avec votre travail. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Quel horaire de cours serait compatible avec votre travail ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · un horaire de cours compatible avec votre travail. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S01-B2-CE",
@@ -305,19 +350,26 @@
   {
     "id": "S01-B2-EE",
     "topic": "quotidien",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel au responsable de la formation.",
     "contenu": {
       "items": [
         {
-          "question": "Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Votre groupe débat sur un horaire de cours compatible avec votre travail. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Faut-il déplacer le cours de français au début de la matinée ? Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Votre groupe débat sur un horaire de cours compatible avec votre travail. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S02-A1-CO",
@@ -392,10 +444,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Il s’agit de proposer deux dates possibles pour un seul repas. Les proches choisissent une date.",
+      "qwen": [],
+      "gemma": [
+        "Consigne contradictoire : proposez deux jours alors que la tâche demande un seul repas."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne contradictoire : proposez deux jours alors que la tâche demande un seul repas."
-    ]
+    "gemma": []
   },
   {
     "id": "S02-B1-CO",
@@ -423,19 +481,26 @@
   {
     "id": "S02-B1-EO",
     "topic": "famille et relations",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · un repas qui réunisse plusieurs générations. Présentez votre avis aux autres participants.",
+          "question": "Votre famille souhaite réunir trois générations. Où organiser le repas ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : l'exemple et la solution ne sont pas liés au sujet."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · un repas qui réunisse plusieurs générations. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : l'exemple et la solution ne sont pas liés au sujet."
-    ]
+    "gemma": []
   },
   {
     "id": "S02-B2-CO",
@@ -463,19 +528,26 @@
   {
     "id": "S02-B2-EO",
     "topic": "famille et relations",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Votre groupe débat sur un repas qui réunisse plusieurs générations. Présentez votre avis aux autres participants.",
+          "question": "Faut-il choisir un restaurant pour le repas de famille ? Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : trop de contraintes pour une seule prise de parole."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Votre groupe débat sur un repas qui réunisse plusieurs générations. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : trop de contraintes pour une seule prise de parole."
-    ]
+    "gemma": []
   },
   {
     "id": "S02-A1-CE",
@@ -579,19 +651,26 @@
   {
     "id": "S02-B1-EE",
     "topic": "famille et relations",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à la personne qui organise le repas de famille.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · un repas qui réunisse plusieurs générations. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Votre famille souhaite réunir trois générations. Où organiser le repas ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : l'exemple et la solution ne sont pas liés au sujet."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · un repas qui réunisse plusieurs générations. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : l'exemple et la solution ne sont pas liés au sujet."
-    ]
+    "gemma": []
   },
   {
     "id": "S02-B2-CE",
@@ -619,19 +698,26 @@
   {
     "id": "S02-B2-EE",
     "topic": "famille et relations",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à la personne qui organise le repas de famille.",
     "contenu": {
       "items": [
         {
-          "question": "Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Votre groupe débat sur un repas qui réunisse plusieurs générations. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Faut-il choisir un restaurant pour le repas de famille ? Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : trop de contraintes pour un seul courriel."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Votre groupe débat sur un repas qui réunisse plusieurs générations. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : trop de contraintes pour un seul courriel."
-    ]
+    "gemma": []
   },
   {
     "id": "S03-A1-CO",
@@ -653,26 +739,39 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté sémantique : 'part' (départ vs lieu de départ)."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "La question commence par « Où » et les quatre réponses sont des lieux.",
+      "qwen": [
+        "Ambiguïté sémantique : 'part' (départ vs lieu de départ)."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S03-A1-EO",
     "topic": "déplacements",
-    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "consigne": "Enregistrez un message de deux ou trois phrases. Dites bien les heures.",
     "contenu": {
       "items": [
         {
-          "question": "Prévenez un collègue de votre retard et donnez votre nouvelle heure d’arrivée.",
+          "question": "Votre collègue vous attend à neuf heures. Prévenez-le de votre retard et dites à quelle heure vous arriverez.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne vague : 'distinctement' non mesurable objectivement."
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "L’heure d’arrivée remplace une exigence de clarté trop générale.",
+      "qwen": [
+        "Consigne vague : 'distinctement' non mesurable objectivement."
+      ],
+      "gemma": [],
+      "before": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement. Prévenez un collègue de votre retard et donnez votre nouvelle heure d’arrivée."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -695,26 +794,39 @@
         }
       ]
     },
-    "qwen": [
-      "Répétition du fait A1. Non-preuve indépendante."
-    ],
+    "audit": {
+      "type": "variante",
+      "why": "Les variantes partagent un contexte et ne valent pas deux preuves indépendantes. Cette question cible le nouvel horaire.",
+      "qwen": [
+        "Répétition du fait A1. Non-preuve indépendante."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S03-A2-EO",
     "topic": "déplacements",
-    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "consigne": "Laissez un message vocal à votre collègue.",
     "contenu": {
       "items": [
         {
-          "question": "Laissez un message à votre collègue pour signaler une panne du métro et proposer un autre trajet.",
+          "question": "Le métro est en panne. Proposez un autre trajet, indiquez où vous retrouver et demandez si cela lui convient.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne vague : 'clair' non mesurable objectivement."
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "La proposition et la demande de confirmation rendent la tâche observable.",
+      "qwen": [
+        "Consigne vague : 'clair' non mesurable objectivement."
+      ],
+      "gemma": [],
+      "before": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question. Laissez un message à votre collègue pour signaler une panne du métro et proposer un autre trajet."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -737,28 +849,41 @@
         }
       ]
     },
-    "qwen": [
-      "Répétition du fait A2. Non-preuve indépendante."
-    ],
-    "gemma": [
-      "Distracteur 'Attendre que la rue soit accessible' non présent dans le texte."
-    ]
+    "audit": {
+      "type": "variante",
+      "why": "Les variantes partagent un contexte et ne valent pas deux preuves indépendantes. Cette question cible la cause du changement. La clé « Attendre que la rue soit accessible » figure bien dans les choix et reformule le support.",
+      "qwen": [
+        "Répétition du fait A2. Non-preuve indépendante."
+      ],
+      "gemma": [
+        "Distracteur 'Attendre que la rue soit accessible' non présent dans le texte."
+      ]
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S03-B1-EO",
     "topic": "déplacements",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre un trajet en bus et le covoiturage. Présentez votre avis aux autres participants.",
+          "question": "Pour aller au travail, préférez-vous le bus ou le covoiturage ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne complexe : 4 tâches en une seule phrase."
-    ],
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [
+        "Consigne complexe : 4 tâches en une seule phrase."
+      ],
+      "gemma": [],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · le choix entre un trajet en bus et le covoiturage. Présentez votre avis aux autres participants."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -781,26 +906,39 @@
         }
       ]
     },
-    "qwen": [
-      "Répétition du fait B1. Non-preuve indépendante."
-    ],
+    "audit": {
+      "type": "variante",
+      "why": "Les variantes partagent un contexte et ne valent pas deux preuves indépendantes. Cette question cible la réserve finale.",
+      "qwen": [
+        "Répétition du fait B1. Non-preuve indépendante."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S03-B2-EO",
     "topic": "déplacements",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Votre groupe débat sur le choix entre un trajet en bus et le covoiturage. Présentez votre avis aux autres participants.",
+          "question": "Le covoiturage peut-il remplacer le bus pour les trajets quotidiens ? Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne complexe : 4 tâches en une seule phrase."
-    ],
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [
+        "Consigne complexe : 4 tâches en une seule phrase."
+      ],
+      "gemma": [],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Votre groupe débat sur le choix entre un trajet en bus et le covoiturage. Présentez votre avis aux autres participants."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -823,26 +961,39 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté sémantique : 'part' (départ vs lieu de départ)."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "« De quel quai » demande un lieu précis. Toutes les options sont des quais.",
+      "qwen": [
+        "Ambiguïté sémantique : 'part' (départ vs lieu de départ)."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S03-A1-EE",
     "topic": "déplacements",
-    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "consigne": "Écrivez deux phrases à votre collègue.",
     "contenu": {
       "items": [
         {
-          "question": "Écrivez à votre collègue pour signaler la suppression de votre bus et annoncer votre heure d’arrivée.",
+          "question": "Votre bus de huit heures ne passe pas ce matin. Prévenez votre collègue et donnez votre nouvelle heure d’arrivée.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'suppression' (annulation vs suppression ligne)."
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "Le départ concerné est explicite. La ligne reste en service.",
+      "qwen": [
+        "Ambiguïté : 'suppression' (annulation vs suppression ligne)."
+      ],
+      "gemma": [],
+      "before": "Rédigez un message. Utilisez deux ou trois phrases simples. Écrivez à votre collègue pour signaler la suppression de votre bus et annoncer votre heure d’arrivée."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -865,26 +1016,39 @@
         }
       ]
     },
-    "qwen": [
-      "Répétition du fait A1. Non-preuve indépendante."
-    ],
+    "audit": {
+      "type": "variante",
+      "why": "Les variantes partagent un contexte et ne valent pas deux preuves indépendantes. Cette question cible le nouvel horaire.",
+      "qwen": [
+        "Répétition du fait A1. Non-preuve indépendante."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S03-A2-EE",
     "topic": "déplacements",
-    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "consigne": "Écrivez un courriel court à votre collègue.",
     "contenu": {
       "items": [
         {
-          "question": "Écrivez à votre collègue pour annoncer votre retard après l’annulation du bus et donner votre nouvelle heure d’arrivée.",
+          "question": "Votre bus de huit heures est annulé. Proposez de décaler votre réunion, expliquez pourquoi et demandez si le nouvel horaire lui convient.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'annulation' (voyage vs ligne)."
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "La proposition et la confirmation distinguent A2 de la simple annonce du retard en A1.",
+      "qwen": [
+        "Ambiguïté : 'annulation' (voyage vs ligne)."
+      ],
+      "gemma": [],
+      "before": "Rédigez un courriel court. Expliquez la situation et terminez par une question. Écrivez à votre collègue pour annoncer votre retard après l’annulation du bus et donner votre nouvelle heure d’arrivée."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -907,28 +1071,41 @@
         }
       ]
     },
-    "qwen": [
-      "Répétition du fait A2. Non-preuve indépendante."
-    ],
-    "gemma": [
-      "Distracteur 'Passer avant le début des travaux' n'est pas une option de réponse."
-    ]
+    "audit": {
+      "type": "variante",
+      "why": "Les variantes partagent un contexte et ne valent pas deux preuves indépendantes. Cette question cible la cause du changement. La clé « Passer avant le début des travaux » figure bien dans les choix et reformule le support.",
+      "qwen": [
+        "Répétition du fait A2. Non-preuve indépendante."
+      ],
+      "gemma": [
+        "Distracteur 'Passer avant le début des travaux' n'est pas une option de réponse."
+      ]
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S03-B1-EE",
     "topic": "déplacements",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à un collègue qui hésite entre deux moyens de transport.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre un trajet en bus et le covoiturage. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Pour aller au travail, préférez-vous le bus ou le covoiturage ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'défendre' (argumenter vs justifier)."
-    ],
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [
+        "Ambiguïté : 'défendre' (argumenter vs justifier)."
+      ],
+      "gemma": [],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · le choix entre un trajet en bus et le covoiturage. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -951,28 +1128,41 @@
         }
       ]
     },
-    "qwen": [
-      "Répétition du fait B1. Non-preuve indépendante."
-    ],
-    "gemma": [
-      "Distracteur 'La correspondance reste possible mais demande de la prudence' est la réponse."
-    ]
+    "audit": {
+      "type": "variante",
+      "why": "Les variantes partagent un contexte et ne valent pas deux preuves indépendantes. Cette question cible la réserve finale. La clé « La correspondance reste possible mais demande de la prudence » figure bien dans les choix et reformule le support.",
+      "qwen": [
+        "Répétition du fait B1. Non-preuve indépendante."
+      ],
+      "gemma": [
+        "Distracteur 'La correspondance reste possible mais demande de la prudence' est la réponse."
+      ]
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S03-B2-EE",
     "topic": "déplacements",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à un collègue qui hésite entre deux moyens de transport.",
     "contenu": {
       "items": [
         {
-          "question": "Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Votre groupe débat sur le choix entre un trajet en bus et le covoiturage. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Le covoiturage peut-il remplacer le bus pour les trajets quotidiens ? Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'défendre' (argumenter vs justifier)."
-    ],
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [
+        "Ambiguïté : 'défendre' (argumenter vs justifier)."
+      ],
+      "gemma": [],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Votre groupe débat sur le choix entre un trajet en bus et le covoiturage. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1010,10 +1200,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Le collègue est indiqué. L’apprenant doit lui-même préciser où et quand déposer le dossier.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire et l'heure."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire et l'heure."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-A2-CO",
@@ -1041,19 +1237,26 @@
   {
     "id": "S04-A2-EO",
     "topic": "travail",
-    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "consigne": "Laissez un message vocal à votre collègue.",
     "contenu": {
       "items": [
         {
-          "question": "Expliquez à un collègue le changement de salle et indiquez où récupérer le matériel.",
+          "question": "La salle habituelle est fermée pour travaux. Indiquez la nouvelle salle et expliquez où prendre le matériel. Demandez une confirmation.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "clarification",
+      "why": "La fermeture justifie le changement et remplace la formule vague sur la situation.",
+      "qwen": [],
+      "gemma": [
+        "Consigne ambiguë : l'explication de la situation est trop vague."
+      ],
+      "before": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question. Expliquez à un collègue le changement de salle et indiquez où récupérer le matériel."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne ambiguë : l'explication de la situation est trop vague."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-B1-CO",
@@ -1081,19 +1284,26 @@
   {
     "id": "S04-B1-EO",
     "topic": "travail",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · la répartition des horaires de fermeture. Présentez votre avis aux autres participants.",
+          "question": "Comment répartir les fermetures du magasin entre collègues ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [],
+      "gemma": [
+        "Consigne contradictoire : l'objectif (avis) ne correspond pas à la structure."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · la répartition des horaires de fermeture. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne contradictoire : l'objectif (avis) ne correspond pas à la structure."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-B2-CO",
@@ -1121,19 +1331,26 @@
   {
     "id": "S04-B2-EO",
     "topic": "travail",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Votre groupe débat sur la répartition des horaires de fermeture. Présentez votre avis aux autres participants.",
+          "question": "Comment répartir les horaires de fermeture du magasin ? Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : trop de contraintes pour une seule tâche."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Votre groupe débat sur la répartition des horaires de fermeture. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : trop de contraintes pour une seule tâche."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-A1-CE",
@@ -1170,10 +1387,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "La destinataire est une collègue. Choisir et annoncer une heure fait partie de la production.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque l'heure du message."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque l'heure du message."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-A2-CE",
@@ -1201,19 +1424,26 @@
   {
     "id": "S04-A2-EE",
     "topic": "travail",
-    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "consigne": "Écrivez un courriel court à votre responsable.",
     "contenu": {
       "items": [
         {
-          "question": "Écrivez à votre responsable pour déplacer une réunion et proposer un nouveau créneau.",
+          "question": "Vous êtes en formation le matin de la réunion. Expliquez votre absence, proposez une autre date et demandez son accord.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "clarification",
+      "why": "La formation motive la demande de changement.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque le motif du déplacement."
+      ],
+      "before": "Rédigez un courriel court. Expliquez la situation et terminez par une question. Écrivez à votre responsable pour déplacer une réunion et proposer un nouveau créneau."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque le motif du déplacement."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-B1-CE",
@@ -1241,19 +1471,26 @@
   {
     "id": "S04-B1-EE",
     "topic": "travail",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à la responsable du magasin.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · la répartition des horaires de fermeture. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "La responsable du magasin demande l’avis de l’équipe. Proposez une façon de partager les fermetures du soir entre collègues et expliquez votre choix avec un exemple.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet. Le salarié propose une organisation à la responsable qui décidera.",
+      "qwen": [],
+      "gemma": [
+        "Consigne contradictoire : l'objectif (défendre) ne correspond pas à la structure."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · la répartition des horaires de fermeture. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne contradictoire : l'objectif (défendre) ne correspond pas à la structure."
-    ]
+    "gemma": []
   },
   {
     "id": "S04-B2-CE",
@@ -1281,29 +1518,36 @@
   {
     "id": "S04-B2-EE",
     "topic": "travail",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à la responsable du magasin.",
     "contenu": {
       "items": [
         {
-          "question": "Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Votre groupe débat sur la répartition des horaires de fermeture. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Comment répartir les horaires de fermeture du magasin ? Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : trop de contraintes pour un seul écrit."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Votre groupe débat sur la répartition des horaires de fermeture. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : trop de contraintes pour un seul écrit."
-    ]
+    "gemma": []
   },
   {
     "id": "S05-A1-CO",
     "topic": "réparation",
     "consigne": "Écoutez le message. Choisissez une seule réponse.",
     "contenu": {
-      "script_audio": "Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine.",
+      "script_audio": "Bonjour, ici le syndic. Le plombier répare un robinet dans la cuisine.",
       "items": [
         {
-          "question": "Où intervient le plombier ?",
+          "question": "Dans quelle pièce travaille le plombier ?",
           "options": [
             "dans le jardin",
             "dans la chambre",
@@ -1311,13 +1555,20 @@
             "dans le salon"
           ],
           "bonne_reponse": "dans la cuisine",
-          "explication": "Repérez le lieu dans ce passage « Le plombier intervient dans la cuisine. »"
+          "explication": "Repérez la pièce dans ce passage « Le plombier répare un robinet dans la cuisine. »"
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'intervient' peut signifier 'travaille' ou 'arrive'. Préférer 'travaille'."
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "Un verbe courant et une action concrète remplacent « intervient » en A1.",
+      "qwen": [
+        "Ambiguïté : 'intervient' peut signifier 'travaille' ou 'arrive'. Préférer 'travaille'."
+      ],
+      "gemma": [],
+      "before": "Écoutez le message. Choisissez une seule réponse. Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine. Où intervient le plombier ? dans le jardin / dans la chambre / dans la cuisine / dans le salon"
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1340,7 +1591,7 @@
     "topic": "réparation",
     "consigne": "Écoutez le message. Choisissez une seule réponse.",
     "contenu": {
-      "script_audio": "Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine. Sa visite est décalée de neuf heures à onze heures.",
+      "script_audio": "Bonjour, ici le syndic. Le plombier ne viendra plus à neuf heures. Il viendra à onze heures.",
       "items": [
         {
           "question": "Quel est le nouvel horaire annoncé ?",
@@ -1351,13 +1602,20 @@
             "à onze heures"
           ],
           "bonne_reponse": "à onze heures",
-          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Sa visite est décalée de neuf heures à onze heures. »"
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Il viendra à onze heures. »"
         }
       ]
     },
-    "qwen": [
-      "Erreur : 'décalée de neuf heures à onze heures' est ambigu. Préférer 'décalée à onze heures'."
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "La plage possible de neuf à onze heures est remplacée par deux horaires distincts.",
+      "qwen": [
+        "Erreur : 'décalée de neuf heures à onze heures' est ambigu. Préférer 'décalée à onze heures'."
+      ],
+      "gemma": [],
+      "before": "Écoutez le message. Choisissez une seule réponse. Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine. Sa visite est décalée de neuf heures à onze heures. Quel est le nouvel horaire annoncé ? à neuf heures / à dix heures / à midi / à onze heures"
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1395,9 +1653,15 @@
         }
       ]
     },
-    "qwen": [
-      "Incohérence : 'récupérer une pièce' n'explique pas le décalage horaire direct. Préférer 'manque de matériel'."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "La pièce arrive à dix heures, après la visite initiale de neuf heures. Il faut donc décaler la visite.",
+      "qwen": [
+        "Incohérence : 'récupérer une pièce' n'explique pas le décalage horaire direct. Préférer 'manque de matériel'."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1435,9 +1699,15 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'sans exclure' est complexe pour B2 oral. Vérifier que l'élève saisit la nuance."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "« Sans exclure » exprime précisément la réserve à interpréter en B2.",
+      "qwen": [
+        "Ambiguïté : 'sans exclure' est complexe pour B2 oral. Vérifier que l'élève saisit la nuance."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1475,9 +1745,15 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'réunissent' vs 'se tient'. Le texte dit 'se tient', pas 'se réunissent'. Ajuster la question."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "« Se réunir » et « la réunion se tient » désignent le même événement. Un seul lieu est donné.",
+      "qwen": [
+        "Ambiguïté : 'réunissent' vs 'se tient'. Le texte dit 'se tient', pas 'se réunissent'. Ajuster la question."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1492,10 +1768,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Le gardien est nommé. Le message décrit une panne et propose une heure de visite.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire et l'intention précise."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire et l'intention précise."
-    ]
+    "gemma": []
   },
   {
     "id": "S05-A2-CE",
@@ -1517,9 +1799,15 @@
         }
       ]
     },
-    "qwen": [
-      "Erreur : 'plutôt qu’à' implique un choix. La question est claire, mais le distracteur 'dix-huit heures' est tentant."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Dix-huit heures est l’ancien horaire. Le distinguer du nouveau créneau est l’objectif.",
+      "qwen": [
+        "Erreur : 'plutôt qu’à' implique un choix. La question est claire, mais le distracteur 'dix-huit heures' est tentant."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1534,10 +1822,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Une demande de réparation au propriétaire peut bien se faire par courriel.",
+      "qwen": [],
+      "gemma": [
+        "Consigne ambiguë : 'demandez une réparation' n'est pas une action de courriel."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne ambiguë : 'demandez une réparation' n'est pas une action de courriel."
-    ]
+    "gemma": []
   },
   {
     "id": "S05-B1-CE",
@@ -1559,9 +1853,15 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'participer au vote' n'explique pas le changement d'horaire. Préférer 'pour permettre la participation'."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Le vote motive explicitement la demande des habitants qui rentrent tard.",
+      "qwen": [
+        "Ambiguïté : 'participer au vote' n'explique pas le changement d'horaire. Préférer 'pour permettre la participation'."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1599,9 +1899,15 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'pourvu que' est conditionnel. La réponse 'doit préserver' est correcte mais nécessite une bonne lecture."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "« Pourvu que » exprime la condition d’accessibilité que la clé reformule.",
+      "qwen": [
+        "Ambiguïté : 'pourvu que' est conditionnel. La réponse 'doit préserver' est correcte mais nécessite une bonne lecture."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -1639,29 +1945,42 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'au centre médical' vs 'à la maison de santé' (synonymes courants)."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "La maison de santé appartient à une autre activité. Seul le centre médical figure dans ce message.",
+      "qwen": [
+        "Ambiguïté : 'au centre médical' vs 'à la maison de santé' (synonymes courants)."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-A1-EO",
     "topic": "rendez-vous",
-    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "consigne": "Laissez un message vocal de deux ou trois phrases.",
     "contenu": {
       "items": [
         {
-          "question": "Demandez un rendez-vous au secrétariat médical et donnez vos disponibilités.",
+          "question": "Demandez un rendez-vous au secrétariat médical. Dites quel jour vous êtes libre et demandez une heure de passage.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne trop vague : 'parlez distinctement' non mesurable objectivement par l'élève. Préférer 'parlez lentement'. "
-    ],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire et l'interaction."
-    ]
+    "audit": {
+      "type": "clarification",
+      "why": "Le secrétariat était déjà nommé. La réponse attendue devient précise.",
+      "qwen": [
+        "Consigne trop vague : 'parlez distinctement' non mesurable objectivement par l'élève. Préférer 'parlez lentement'. "
+      ],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire et l'interaction."
+      ],
+      "before": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement. Demandez un rendez-vous au secrétariat médical et donnez vos disponibilités."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-A2-CO",
@@ -1683,29 +2002,42 @@
         }
       ]
     },
-    "qwen": [
-      "Erreur de transcription : 'dix heures' au lieu de 'dix heures' (cohérence). Vérifier la prononciation cible. "
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "La remarque compare deux écritures identiques de dix heures. La nouvelle heure est onze heures trente. Seul le script a été vérifié.",
+      "qwen": [
+        "Erreur de transcription : 'dix heures' au lieu de 'dix heures' (cohérence). Vérifier la prononciation cible. "
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-A2-EO",
     "topic": "rendez-vous",
-    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "consigne": "Laissez un message sur le répondeur du cabinet médical.",
     "contenu": {
       "items": [
         {
-          "question": "Appelez le cabinet pour modifier votre rendez-vous et donner vos disponibilités.",
+          "question": "Vous travaillez le jour de votre rendez-vous. Expliquez le problème, proposez un autre jour et demandez au secrétariat de vous rappeler.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne ambiguë : 'expliquez la situation' sans contexte fourni à l'élève. Risque de production hors sujet. "
-    ],
-    "gemma": [
-      "Consigne ambiguë : l'action de modifier un RDV contredit l'enregistrement."
-    ]
+    "audit": {
+      "type": "clarification",
+      "why": "Le répondeur rend le canal explicite et le conflit d’horaire fournit le contexte.",
+      "qwen": [
+        "Consigne ambiguë : 'expliquez la situation' sans contexte fourni à l'élève. Risque de production hors sujet. "
+      ],
+      "gemma": [
+        "Consigne ambiguë : l'action de modifier un RDV contredit l'enregistrement."
+      ],
+      "before": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question. Appelez le cabinet pour modifier votre rendez-vous et donner vos disponibilités."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-B1-CO",
@@ -1717,39 +2049,53 @@
         {
           "question": "Pourquoi l’horaire a-t-il changé ?",
           "options": [
-            "Éviter de se déplacer",
-            "Recevoir une ordonnance plus tôt",
+            "Préparer le cabinet avant la consultation",
+            "Attendre le retour des patients",
             "Laisser au médecin le temps de revenir",
-            "Rencontrer un autre médecin"
+            "Réserver la matinée aux consultations sur place"
           ],
           "bonne_reponse": "Laisser au médecin le temps de revenir",
           "explication": "Reliez la contrainte au changement dans ce passage « Le médecin est retenu par une visite à domicile jusqu’à onze heures. »"
         }
       ]
     },
-    "qwen": [
-      "Distracteur 'Rencontrer un autre médecin' non crédible. Le raisonnement causal est trop direct, peu de marge d'interprétation. "
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "Les choix trop éloignés de la situation ont été remplacés. La cause reste unique et la clé est conservée.",
+      "qwen": [
+        "Distracteur 'Rencontrer un autre médecin' non crédible. Le raisonnement causal est trop direct, peu de marge d'interprétation. "
+      ],
+      "gemma": [],
+      "before": "Écoutez le message. Choisissez une seule réponse. La consultation a lieu au centre médical. Le rendez-vous de dix heures est déplacé à onze heures trente. Le médecin est retenu par une visite à domicile jusqu’à onze heures. Pourquoi l’horaire a-t-il changé ? Éviter de se déplacer / Recevoir une ordonnance plus tôt / Laisser au médecin le temps de revenir / Rencontrer un autre médecin"
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-B1-EO",
     "topic": "rendez-vous",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre consultation à distance et rendez-vous sur place. Présentez votre avis aux autres participants.",
+          "question": "Pour un rendez-vous de suivi, préférez-vous une consultation sur place ou à distance ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne surchargée : 4 tâches en une (difficulté, exemple, solution, invitation). Difficile à évaluer distinctement. "
-    ],
-    "gemma": [
-      "Consigne trop complexe : mélange débat et enregistrement vocal."
-    ]
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [
+        "Consigne surchargée : 4 tâches en une (difficulté, exemple, solution, invitation). Difficile à évaluer distinctement. "
+      ],
+      "gemma": [
+        "Consigne trop complexe : mélange débat et enregistrement vocal."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · le choix entre consultation à distance et rendez-vous sur place. Présentez votre avis aux autres participants."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-B2-CO",
@@ -1771,29 +2117,42 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté sémantique : 'patients pressés' peut impliquer 'annulation' pour certains. Le lien avec 'retard possible' est implicite. "
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Le conseil de téléphoner traduit une incertitude sur le retard. Rien ne confirme une annulation.",
+      "qwen": [
+        "Ambiguïté sémantique : 'patients pressés' peut impliquer 'annulation' pour certains. Le lien avec 'retard possible' est implicite. "
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-B2-EO",
     "topic": "rendez-vous",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Votre groupe débat sur le choix entre consultation à distance et rendez-vous sur place. Présentez votre avis aux autres participants.",
+          "question": "Le cabinet doit-il proposer la consultation à distance pour les rendez-vous de suivi ? Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "Consigne complexe : 'répondez à une objection' sans objection explicite fournie. L'élève doit inventer l'objection. "
-    ],
-    "gemma": [
-      "Consigne trop complexe : mélange débat et enregistrement vocal."
-    ]
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [
+        "Consigne complexe : 'répondez à une objection' sans objection explicite fournie. L'élève doit inventer l'objection. "
+      ],
+      "gemma": [
+        "Consigne trop complexe : mélange débat et enregistrement vocal."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Votre groupe débat sur le choix entre consultation à distance et rendez-vous sur place. Présentez votre avis aux autres participants."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-A1-CE",
@@ -1815,29 +2174,42 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté lexicale : 'maison de santé' vs 'centre médical'. Si le contexte CO utilise 'centre', l'élève peut être confus. "
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "L’atelier à la maison de santé est indépendant de la consultation du document oral.",
+      "qwen": [
+        "Ambiguïté lexicale : 'maison de santé' vs 'centre médical'. Si le contexte CO utilise 'centre', l'élève peut être confus. "
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-A1-EE",
     "topic": "rendez-vous",
-    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "consigne": "Écrivez deux ou trois phrases au cabinet médical.",
     "contenu": {
       "items": [
         {
-          "question": "Écrivez au cabinet pour déplacer une consultation et proposer une date.",
+          "question": "Demandez à déplacer votre rendez-vous. Proposez un jour et une heure.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Consigne imprécise : 'proposer une date'. Mieux : 'proposer un jour et une heure'. "
-    ],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire et l'intention précise."
-    ]
+    "audit": {
+      "type": "clarification",
+      "why": "Le cabinet était identifié. Le créneau à proposer est précisé.",
+      "qwen": [
+        "Consigne imprécise : 'proposer une date'. Mieux : 'proposer un jour et une heure'. "
+      ],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire et l'intention précise."
+      ],
+      "before": "Rédigez un message. Utilisez deux ou trois phrases simples. Écrivez au cabinet pour déplacer une consultation et proposer une date."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-A2-CE",
@@ -1859,29 +2231,42 @@
         }
       ]
     },
-    "qwen": [
-      "Erreur de frappe : 'dix-huit heures' (correct) mais vérifier cohérence avec CO 'onze heures trente'. Contexte différent, OK. "
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "L’atelier et la consultation sont deux événements distincts. Le nouvel horaire de l’atelier est dix-huit heures.",
+      "qwen": [
+        "Erreur de frappe : 'dix-huit heures' (correct) mais vérifier cohérence avec CO 'onze heures trente'. Contexte différent, OK. "
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-A2-EE",
     "topic": "rendez-vous",
-    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "consigne": "Écrivez un courriel court au secrétariat médical.",
     "contenu": {
       "items": [
         {
-          "question": "Écrivez au secrétariat pour confirmer une consultation et demander comment y accéder.",
+          "question": "Confirmez votre rendez-vous de jeudi. Précisez que vous viendrez en bus et demandez à quel arrêt descendre.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Consigne ambiguë : 'comment y accéder'. Peut signifier 'transport' ou 'procédure administrative'. Préciser. "
-    ],
-    "gemma": [
-      "Consigne ambiguë : l'action de confirmer contredit la demande d'accès."
-    ]
+    "audit": {
+      "type": "clarification",
+      "why": "La question porte sur le trajet et non sur les démarches administratives.",
+      "qwen": [
+        "Consigne ambiguë : 'comment y accéder'. Peut signifier 'transport' ou 'procédure administrative'. Préciser. "
+      ],
+      "gemma": [
+        "Consigne ambiguë : l'action de confirmer contredit la demande d'accès."
+      ],
+      "before": "Rédigez un courriel court. Expliquez la situation et terminez par une question. Écrivez au secrétariat pour confirmer une consultation et demander comment y accéder."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-B1-CE",
@@ -1893,39 +2278,53 @@
         {
           "question": "Pourquoi l’horaire a-t-il changé ?",
           "options": [
-            "Attendre un nouveau local",
+            "Attendre la fin des cours du formateur",
             "Faciliter la venue des parents",
-            "Permettre aux élèves de dormir",
-            "Écourter la réunion"
+            "Libérer la salle pour une réunion",
+            "Permettre aux enfants de participer à l’atelier"
           ],
           "bonne_reponse": "Faciliter la venue des parents",
           "explication": "Reliez la contrainte au changement dans ce passage « Des parents ont signalé qu’ils devaient aller chercher leurs enfants à l’école à seize heures. »"
         }
       ]
     },
-    "qwen": [
-      "Distracteur 'Attendre un nouveau local' non soutenu par le texte. Le lien 'école' -> 'parents' est évident, niveau A2/B1 confus. "
-    ],
+    "audit": {
+      "type": "clarification",
+      "why": "Les choix trop éloignés de la situation ont été remplacés. La cause reste unique et la clé est conservée.",
+      "qwen": [
+        "Distracteur 'Attendre un nouveau local' non soutenu par le texte. Le lien 'école' -> 'parents' est évident, niveau A2/B1 confus. "
+      ],
+      "gemma": [],
+      "before": "Lisez le message. Choisissez une seule réponse. L’atelier sur le sommeil se tient à la maison de santé. Il débutera à dix-huit heures et non à seize heures. Des parents ont signalé qu’ils devaient aller chercher leurs enfants à l’école à seize heures. Pourquoi l’horaire a-t-il changé ? Attendre un nouveau local / Faciliter la venue des parents / Permettre aux élèves de dormir / Écourter la réunion"
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-B1-EE",
     "topic": "rendez-vous",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel au cabinet médical qui consulte ses patients.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre consultation à distance et rendez-vous sur place. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Pour un rendez-vous de suivi, préférez-vous une consultation sur place ou à distance ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Consigne redondante avec EO. 'Défendre votre position' sans arguments fournis. L'élève doit tout générer. "
-    ],
-    "gemma": [
-      "Consigne trop complexe : mélange débat et rédaction de courriel."
-    ]
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [
+        "Consigne redondante avec EO. 'Défendre votre position' sans arguments fournis. L'élève doit tout générer. "
+      ],
+      "gemma": [
+        "Consigne trop complexe : mélange débat et rédaction de courriel."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · le choix entre consultation à distance et rendez-vous sur place. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S06-B2-CE",
@@ -1947,29 +2346,42 @@
         }
       ]
     },
-    "qwen": [
-      "Ambiguïté : 'si les familles viennent effectivement plus nombreuses' implique une condition, pas une certitude. Distracteur C est correct. "
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "La condition de fréquentation correspond déjà à la clé enregistrée. Ce choix n’est pas un distracteur.",
+      "qwen": [
+        "Ambiguïté : 'si les familles viennent effectivement plus nombreuses' implique une condition, pas une certitude. Distracteur C est correct. "
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S06-B2-EE",
     "topic": "rendez-vous",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel au cabinet médical qui consulte ses patients.",
     "contenu": {
       "items": [
         {
-          "question": "Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Votre groupe débat sur le choix entre consultation à distance et rendez-vous sur place. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Le cabinet doit-il proposer la consultation à distance pour les rendez-vous de suivi ? Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "Consigne trop ouverte : 'défendre votre position' sans structure imposée. Risque de production désorganisée pour B2. "
-    ],
-    "gemma": [
-      "Consigne trop complexe : mélange débat et rédaction de courriel."
-    ]
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [
+        "Consigne trop ouverte : 'défendre votre position' sans structure imposée. Risque de production désorganisée pour B2. "
+      ],
+      "gemma": [
+        "Consigne trop complexe : mélange débat et rédaction de courriel."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Votre groupe débat sur le choix entre consultation à distance et rendez-vous sur place. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S07-A1-CO",
@@ -2006,10 +2418,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "La demande s’adresse explicitement au vendeur et porte sur un échange de taille.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire et l'interaction."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire et l'interaction."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-A2-CO",
@@ -2037,19 +2455,26 @@
   {
     "id": "S07-A2-EO",
     "topic": "achats",
-    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "consigne": "Enregistrez un message pour le vendeur.",
     "contenu": {
       "items": [
         {
-          "question": "Expliquez au vendeur pourquoi vous rapportez une veste et décrivez celle que vous cherchez.",
+          "question": "La veste reçue est trop petite. Expliquez le problème et demandez si la taille au-dessus est disponible dans la même couleur.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "clarification",
+      "why": "La demande d’échange précise les informations utiles au vendeur.",
+      "qwen": [],
+      "gemma": [
+        "Consigne ambiguë : l'apprenant doit-il expliquer la situation ou la veste ?"
+      ],
+      "before": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question. Expliquez au vendeur pourquoi vous rapportez une veste et décrivez celle que vous cherchez."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne ambiguë : l'apprenant doit-il expliquer la situation ou la veste ?"
-    ]
+    "gemma": []
   },
   {
     "id": "S07-B1-CO",
@@ -2077,19 +2502,26 @@
   {
     "id": "S07-B1-EO",
     "topic": "achats",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · les conditions de retour des achats en ligne. Présentez votre avis aux autres participants.",
+          "question": "Qui devrait payer le retour d’un achat en ligne ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : mélange de tâches de production et de débat."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · les conditions de retour des achats en ligne. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : mélange de tâches de production et de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-B2-CO",
@@ -2117,19 +2549,26 @@
   {
     "id": "S07-B2-EO",
     "topic": "achats",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Votre groupe débat sur les conditions de retour des achats en ligne. Présentez votre avis aux autres participants.",
+          "question": "Les magasins en ligne doivent-ils proposer des retours gratuits ? Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : mélange de tâches de production et de débat."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Votre groupe débat sur les conditions de retour des achats en ligne. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : mélange de tâches de production et de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-A1-CE",
@@ -2166,10 +2605,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Le magasin est le destinataire de la demande d’échange.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-A2-CE",
@@ -2206,10 +2651,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Le service client est nommé dans la tâche de réclamation.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-B1-CE",
@@ -2231,27 +2682,40 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Achever le travail en cours est la clé, et non une mauvaise option. Elle reformule la fin des retouches.",
+      "qwen": [],
+      "gemma": [
+        "Distracteur 'Achever le travail en cours' est une reformulation trop proche."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Distracteur 'Achever le travail en cours' est une reformulation trop proche."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-B1-EE",
     "topic": "achats",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à une association de consommateurs.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · les conditions de retour des achats en ligne. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Qui devrait payer le retour d’un achat en ligne ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : mélange de tâches de production et de débat."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · les conditions de retour des achats en ligne. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : mélange de tâches de production et de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S07-B2-CE",
@@ -2279,19 +2743,26 @@
   {
     "id": "S07-B2-EE",
     "topic": "achats",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à une association de consommateurs.",
     "contenu": {
       "items": [
         {
-          "question": "Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Votre groupe débat sur les conditions de retour des achats en ligne. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Les magasins en ligne doivent-ils proposer des retours gratuits ? Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne trop complexe : mélange de tâches de production et de débat."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Votre groupe débat sur les conditions de retour des achats en ligne. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne trop complexe : mélange de tâches de production et de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S08-A1-CO",
@@ -2313,9 +2784,15 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2330,9 +2807,15 @@
         }
       ]
     },
-    "qwen": [
-      "La consigne manque de précision sur le destinataire exact du message vocal."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "La mairie est indiquée. La tâche demande le lieu et l’heure de retrait du formulaire.",
+      "qwen": [
+        "La consigne manque de précision sur le destinataire exact du message vocal."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2355,9 +2838,15 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2372,9 +2861,15 @@
         }
       ]
     },
-    "qwen": [
-      "La consigne manque de précision sur le destinataire exact du message vocal."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "L’accueil de la mairie est explicitement le destinataire de la question sur le dossier.",
+      "qwen": [
+        "La consigne manque de précision sur le destinataire exact du message vocal."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2397,26 +2892,39 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S08-B1-EO",
     "topic": "démarches",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le maintien d’un accueil sans rendez-vous. Présentez votre avis aux autres participants.",
+          "question": "Faut-il garder un accueil sans rendez-vous à la mairie ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "La consigne mélange débat oral et rédaction, créant une ambiguïté de tâche."
-    ],
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [
+        "La consigne mélange débat oral et rédaction, créant une ambiguïté de tâche."
+      ],
+      "gemma": [],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · le maintien d’un accueil sans rendez-vous. Présentez votre avis aux autres participants."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2439,26 +2947,39 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S08-B2-EO",
     "topic": "démarches",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Votre groupe débat sur le maintien d’un accueil sans rendez-vous. Présentez votre avis aux autres participants.",
+          "question": "La mairie doit-elle maintenir un accueil sans rendez-vous ? Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
-    "qwen": [
-      "La consigne mélange débat oral et rédaction, créant une ambiguïté de tâche."
-    ],
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [
+        "La consigne mélange débat oral et rédaction, créant une ambiguïté de tâche."
+      ],
+      "gemma": [],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Votre groupe débat sur le maintien d’un accueil sans rendez-vous. Présentez votre avis aux autres participants."
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2481,9 +3002,15 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
@@ -2498,12 +3025,18 @@
         }
       ]
     },
-    "qwen": [
-      "La consigne manque de précision sur le destinataire exact du message écrit."
-    ],
-    "gemma": [
-      "Consigne incomplète : manque le destinataire et l'intention précise."
-    ]
+    "audit": {
+      "type": "fp",
+      "why": "La mairie est le destinataire et la demande porte sur le lieu et le moment de l’inscription.",
+      "qwen": [
+        "La consigne manque de précision sur le destinataire exact du message écrit."
+      ],
+      "gemma": [
+        "Consigne incomplète : manque le destinataire et l'intention précise."
+      ]
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S08-A2-CE",
@@ -2525,29 +3058,42 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S08-A2-EE",
     "topic": "démarches",
-    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "consigne": "Écrivez au service des inscriptions de la mairie.",
     "contenu": {
       "items": [
         {
-          "question": "Écrivez à la mairie pour demander un délai et préciser la pièce qui vous manque.",
+          "question": "Il vous manque un justificatif de domicile. Expliquez pourquoi vous ne pouvez pas le fournir aujourd’hui et demandez un délai précis.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "La consigne manque de précision sur le destinataire exact du message écrit."
-    ],
-    "gemma": [
-      "Consigne ambiguë : 'expliquer la situation' est trop vague pour A2."
-    ]
+    "audit": {
+      "type": "clarification",
+      "why": "La pièce et le service sont précisés pour guider la demande.",
+      "qwen": [
+        "La consigne manque de précision sur le destinataire exact du message écrit."
+      ],
+      "gemma": [
+        "Consigne ambiguë : 'expliquer la situation' est trop vague pour A2."
+      ],
+      "before": "Rédigez un courriel court. Expliquez la situation et terminez par une question. Écrivez à la mairie pour demander un délai et préciser la pièce qui vous manque."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S08-B1-CE",
@@ -2569,29 +3115,42 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S08-B1-EE",
     "topic": "démarches",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à la mairie qui interroge les habitants.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le maintien d’un accueil sans rendez-vous. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Faut-il garder un accueil sans rendez-vous à la mairie ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "La consigne mélange débat écrit et rédaction, créant une ambiguïté de tâche."
-    ],
-    "gemma": [
-      "Consigne trop complexe : illustrer par un exemple est difficile en B1."
-    ]
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [
+        "La consigne mélange débat écrit et rédaction, créant une ambiguïté de tâche."
+      ],
+      "gemma": [
+        "Consigne trop complexe : illustrer par un exemple est difficile en B1."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · le maintien d’un accueil sans rendez-vous. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S08-B2-CE",
@@ -2613,29 +3172,42 @@
         }
       ]
     },
-    "qwen": [
-      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
-    ],
+    "audit": {
+      "type": "fp",
+      "why": "Les supports diffèrent. L’oral porte sur les inscriptions à la mairie, l’écrit sur la permanence à la médiathèque.",
+      "qwen": [
+        "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+      ],
+      "gemma": []
+    },
+    "qwen": [],
     "gemma": []
   },
   {
     "id": "S08-B2-EE",
     "topic": "démarches",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à la mairie qui interroge les habitants.",
     "contenu": {
       "items": [
         {
-          "question": "Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Votre groupe débat sur le maintien d’un accueil sans rendez-vous. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "La mairie doit-elle maintenir un accueil sans rendez-vous ? Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
-    "qwen": [
-      "La consigne mélange débat écrit et rédaction, créant une ambiguïté de tâche."
-    ],
-    "gemma": [
-      "Consigne trop complexe : répondre à une objection est un niveau B2/C1."
-    ]
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [
+        "La consigne mélange débat écrit et rédaction, créant une ambiguïté de tâche."
+      ],
+      "gemma": [
+        "Consigne trop complexe : répondre à une objection est un niveau B2/C1."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Votre groupe débat sur le maintien d’un accueil sans rendez-vous. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
+    "qwen": [],
+    "gemma": []
   },
   {
     "id": "S09-A1-CO",
@@ -2710,10 +3282,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S09-B1-CO",
@@ -2741,19 +3319,26 @@
   {
     "id": "S09-B1-EO",
     "topic": "expérience",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · la place des visites culturelles dans les cours de français. Présentez votre avis aux autres participants.",
+          "question": "Quelle visite recommandez-vous à votre groupe pour pratiquer le français ? Justifiez votre conseil par un exemple tiré de votre expérience.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le souvenir de visite sert à justifier une recommandation.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · la place des visites culturelles dans les cours de français. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S09-B2-CO",
@@ -2781,19 +3366,26 @@
   {
     "id": "S09-B2-EO",
     "topic": "expérience",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Votre groupe débat sur la place des visites culturelles dans les cours de français. Présentez votre avis aux autres participants.",
+          "question": "Faut-il consacrer plus de cours de français aux visites culturelles ? Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Votre groupe débat sur la place des visites culturelles dans les cours de français. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S09-A1-CE",
@@ -2830,10 +3422,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S09-A2-CE",
@@ -2870,10 +3468,16 @@
         }
       ]
     },
+    "audit": {
+      "type": "fp",
+      "why": "Les deux champs sont visibles sur la même fiche formateur. Le modèle a déduit un problème d’affichage à partir du texte seul.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ]
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S09-B1-CE",
@@ -2901,19 +3505,26 @@
   {
     "id": "S09-B1-EE",
     "topic": "expérience",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à votre professeur de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · la place des visites culturelles dans les cours de français. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Quelle visite vous a aidé à pratiquer le français ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · la place des visites culturelles dans les cours de français. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S09-B2-CE",
@@ -2941,19 +3552,26 @@
   {
     "id": "S09-B2-EE",
     "topic": "expérience",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à votre professeur de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Votre groupe débat sur la place des visites culturelles dans les cours de français. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Faut-il consacrer plus de cours de français aux visites culturelles ? Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les champs sont affichés ensemble. La relecture a toutefois conduit à alléger la production. Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne et question non affichées ensemble."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Votre groupe débat sur la place des visites culturelles dans les cours de français. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne et question non affichées ensemble."
-    ]
+    "gemma": []
   },
   {
     "id": "S10-A1-CO",
@@ -3057,19 +3675,26 @@
   {
     "id": "S10-B1-EO",
     "topic": "loisirs",
-    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Présentez votre avis aux autres participants.",
+          "question": "Quelle sortie proposer au groupe avec un petit budget ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+      ],
+      "before": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir. Au cours de français, vous discutez du sujet suivant · le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S10-B2-CO",
@@ -3097,19 +3722,26 @@
   {
     "id": "S10-B2-EO",
     "topic": "loisirs",
-    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "consigne": "Enregistrez un message pour votre groupe de français.",
     "contenu": {
       "items": [
         {
-          "question": "Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Votre groupe débat sur le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Présentez votre avis aux autres participants.",
+          "question": "Quelle sortie faut-il privilégier pour la fin de la formation ? Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Défendez votre choix en répondant à une objection.",
           "type_reponse": "oral"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+      ],
+      "before": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir. Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Votre groupe débat sur le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Présentez votre avis aux autres participants."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S10-A1-CE",
@@ -3213,19 +3845,26 @@
   {
     "id": "S10-B1-EE",
     "topic": "loisirs",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "consigne": "Écrivez un courriel à la personne qui organise la sortie.",
     "contenu": {
       "items": [
         {
-          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Quelle sortie proposer au groupe avec un petit budget ? Donnez votre avis et justifiez-le par un exemple concret.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "La question est explicite. Un avis illustré suffit, sans exiger aussi une difficulté et une solution. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Au cours de français, vous discutez du sujet suivant · le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
-    ]
+    "gemma": []
   },
   {
     "id": "S10-B2-CE",
@@ -3253,18 +3892,25 @@
   {
     "id": "S10-B2-EE",
     "topic": "loisirs",
-    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "consigne": "Écrivez un courriel à la personne qui organise la sortie.",
     "contenu": {
       "items": [
         {
-          "question": "Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Votre groupe débat sur le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "question": "Quelle sortie faut-il privilégier pour la fin de la formation ? Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Défendez votre choix en répondant à une objection.",
           "type_reponse": "texte"
         }
       ]
     },
+    "audit": {
+      "type": "charge",
+      "why": "Les deux points de vue sont fournis. Une seule prise de position avec réponse à une objection remplace la liste de contraintes. Le courriel est adressé à une personne concernée par le sujet.",
+      "qwen": [],
+      "gemma": [
+        "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+      ],
+      "before": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Votre groupe débat sur le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Écrivez à la personne qui anime le débat pour défendre votre position."
+    },
     "qwen": [],
-    "gemma": [
-      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
-    ]
+    "gemma": []
   }
 ]

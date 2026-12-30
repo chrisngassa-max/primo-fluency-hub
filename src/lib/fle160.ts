@@ -1,8 +1,9 @@
 import rows from "./fle160.json";
 import type {Exercise} from "./prescription";
-export type Resource = typeof rows[number];
+type Review = {type:string;why:string;before?:string;qwen:string[];gemma:string[]};
+export type Resource = {id:string;topic:string;consigne:string;contenu:Exercise['contenu'];qwen:string[];gemma:string[];audit?:Review};
 export const levels=["A1","A2","B1","B2"];
-export const resources=new Map(rows.map(x=>[x.id,x]));
+export const resources=new Map<string,Resource>(rows.map((x):[string,Resource]=>[x.id,x]));
 export function resourceFor(n:number,level:string,skill:string){
  return resources.get("S"+String(n+1).padStart(2,"0")+"-"+level+"-"+skill);
 }

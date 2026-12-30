@@ -3,6 +3,26 @@ import {levels,resources,resourceFor,activity} from "@/lib/fle160";
 import {prescribe,eligible} from "@/lib/prescription";
 import {planFor} from "@/lib/sessionQuiz";
 describe("Banque FLE intégrée",()=>{
+ it("distingue les décisions initiales des deux nouveaux avis",()=>{
+  const checked=[...resources.values()].filter(r=>r.audit);
+  expect(checked).toHaveLength(99);
+  expect(checked.filter(r=>r.audit?.before)).toHaveLength(52);
+  expect(checked.filter(r=>r.audit?.type==="fp")).toHaveLength(41);
+  expect(checked.filter(r=>r.audit?.type==="variante")).toHaveLength(6);
+  expect(checked.reduce((sum,r)=>sum+r.audit!.gemma.length+r.audit!.qwen.length,0)).toBe(114);
+  for(const r of checked){
+   expect(r.audit!.why.length).toBeGreaterThan(20);
+   expect([...r.qwen,...r.gemma]).not.toContain("OK");
+   expect(Boolean(r.audit!.before)).toBe(["charge","clarification"].includes(r.audit!.type));
+  }
+ });
+ it("conserve la clé du train et distingue les tâches écrites de retard",()=>{
+  const train=resourceFor(2,"B1","CE")!;
+  expect(train.contenu.items[0].bonne_reponse).toBe("Passer avant le début des travaux");
+  expect(train.audit?.type).toBe("variante");
+  expect(resourceFor(2,"A2","EE")!.contenu.items[0].question).toContain("réunion");
+  expect(resourceFor(2,"A1","EE")!.contenu.items[0].question).not.toContain("réunion");
+ });
  it("160 activités complètes sur les 4 axes et les 10 séances",()=>{
   expect(resources.size).toBe(160);
   for(let n=0;n<10;n++)for(const level of levels)for(const skill of ["CO","CE","EE","EO"]){
