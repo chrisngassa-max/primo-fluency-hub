@@ -1,3 +1,4 @@
+import {activity,resourceFor,type Resource} from "./fle160";
 import {TCF_IRN_30H_THEMES} from "./parcoursTcfIrn30h";
 import type {individualPlan} from "./individualPlan";
 
@@ -7,7 +8,7 @@ type Item = {question:string;options?:string[];bonne_reponse?:string;explication
 type Content = {items:Item[];texte?:string;script_audio?:string;audio?:unknown;metadata?:{source_stale?:boolean;needs_content_review?:boolean}};
 export type Exercise = {titre:string;consigne:string;competence:Skill;format:string;niveau_vise:string;difficulte:number;contenu:Content;point_a_maitriser_id:string};
 export type Bank = Exercise & {id:string;validation_status:string;theme?:string;points_a_maitriser?:{nom:string}};
-export type Choice = {exercise:Exercise;source?:string;point:string};
+export type Choice = {resource?:Resource;exercise:Exercise;source?:string;point:string};
 type Scene = [RegExp,string,string,string[],string];
 // Message, question explicite, réponse puis distracteurs, mission de production.
 const scenes:Scene[] = [
@@ -54,16 +55,16 @@ export function adaptation(n:number,skill:Skill,level:string,point:string):Exerc
 }
 export type Objective={id:string;nom:string;skill:string};
 export function objectives(n:number,x:Exercise,points:Objective[]){
- const terms=new Set(norm([x.titre,x.consigne,...x.contenu.items.map(i=>i.question)].join(" ")).split(/[^a-z]+/).filter(w=>w.length>=5));
+ const terms=new Set(norm([x.titre,x.contenu.texte,x.contenu.script_audio,...x.contenu.items.map(i=>i.question)].join(" ")).split(/[^a-z]+/).filter(w=>w.length>=5&&!["votre","groupe","message","cours","sujet","personne","comment","heure","quand"].includes(w)));
  const score=(p:Objective)=>{
   const label=norm(p.nom);
   return (scenes[n][0].test(label)?6:0)+label.split(/[^a-z]+/).filter(w=>terms.has(w)).length+
-   (n===2&&/transport|retard|deplacement|heure/.test(label)?4:0);
+   (x.competence==="EE"&&/email/.test(label)?5:0)+(n===2&&/transport|retard|deplacement|heure/.test(label)?4:0);
  };
  const options=points.filter(p=>p.skill===x.competence).sort((a,b)=>score(b)-score(a)||a.nom.localeCompare(b.nom));
  return {options,initial:options.length&&score(options[0])>0?options[0].id:""};
 }
-export function prescribe(plan:Plan,bank:Bank[],done:string[]){
+export function prescribe(plan:Plan,bank:Bank[],done:string[],useCurriculum=false){
  const seen=new Set(done.map(titleKey));
  const valid=bank.filter(eligible).sort((a,b)=>a.validation_status.localeCompare(b.validation_status)||a.id.localeCompare(b.id));
  return themes.map((theme,n)=>{
@@ -74,6 +75,15 @@ export function prescribe(plan:Plan,bank:Bank[],done:string[]){
    const pool=valid.filter(x=>x.competence===skill);
    const related=pool.filter(x=>scenes[n][0].test(norm(x.titre+" "+(x.theme??""))));
    const match=related.find(x=>x.niveau_vise===level&&!seen.has(titleKey(x.titre)));
+   const resource=useCurriculum?resourceFor(n,level,skill):undefined;
+   if(resource&&match?.validation_status!=="approved_human"){
+    const exercise=activity(resource);
+    if(!seen.has(titleKey(exercise.titre))){
+     seen.add(titleKey(exercise.titre));
+     choices.push({exercise,resource,point:skill});
+     continue;
+    }
+   }
    const ref=match??related[0]??pool[0]??bank.find(x=>x.competence===skill&&x.point_a_maitriser_id&&["approved_human","validated_auto"].includes(x.validation_status));
    if(!ref)continue;
    let exercise:Exercise;

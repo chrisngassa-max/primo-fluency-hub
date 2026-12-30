@@ -1,3 +1,5 @@
+import {Reviews} from "./FleBank";
+import {flagged} from "@/lib/fle160";
 import {useRef,useState} from "react";
 import {useQuery,useQueryClient} from "@tanstack/react-query";
 import {supabase} from "@/integrations/supabase/client";
@@ -38,7 +40,7 @@ function nextWeek(){
 }
 export function Selection({points,bank,done,group,plan,exclude,learner,name,session,errors}:Props&Awaited<ReturnType<typeof loadResources>>){
  const cache=useQueryClient();
- const lessons=prescribe(plan,bank,[...done,...exclude]);
+ const lessons=prescribe(plan,bank,[...done,...exclude],true);
  const hint=errors.some(s=>/heure|pourquoi|report|horaire/i.test(s));
  const [n,setN]=useState(hint&&lessons[2].choices.length?2:0);
  const [omit,setOmit]=useState<string[]>([]);
@@ -56,7 +58,9 @@ export function Selection({points,bank,done,group,plan,exclude,learner,name,sess
  const selected=choices.filter(x=>!omit.includes(x.exercise.titre));
  const deadline=new Date(date+"T23:59:59");
  const complete=selected.every(x=>x.options.some(p=>p.id===x.exercise.point_a_maitriser_id));
- const valid=complete&&selected.length>0&&deadline.getTime()>Date.now();
+ const [checked,check]=useState<string[]>([]);
+ const examined=selected.every(x=>!x.resource||!flagged(x.resource)||checked.includes(x.resource.id));
+ const valid=examined&&complete&&selected.length>0&&deadline.getTime()>Date.now();
  const locked=status!=="idle";
  async function send(){
   if(!request||lock.current||!valid||status==="sent")return;
@@ -80,11 +84,11 @@ export function Selection({points,bank,done,group,plan,exclude,learner,name,sess
  onClick={()=>{setN(i);setRequest("");setOmit([])}} className={i===n?primary+" !px-1":outline+" !px-1"}>{String(i+1).padStart(2,"0")}</button>)}</div>
  <h4 className="font-semibold">Séance {n+1} · {theme}</h4>
  {plan.priorities.filter(c=>!choices.some(x=>x.exercise.competence===c)).map(c=><p key={c}>{labels[c]} · aucun exercice inédit compatible à ce niveau.</p>)}
- <div className={"grid gap-3 grid-cols-1 "+(choices.length>1?"lg:grid-cols-2":"")}>{choices.map(({exercise:x,options,source})=>
+ <div className={"grid gap-3 grid-cols-1 "+(choices.length>1?"lg:grid-cols-2":"")}>{choices.map(({exercise:x,options,source,resource})=>
  <article key={x.titre} className="rounded-lg border p-3 space-y-2 break-words">
  <label className="flex items-start gap-2 cursor-pointer"><input className="mt-1" type="checkbox" disabled={locked} checked={!omit.includes(x.titre)} onChange={e=>{setRequest("");setOmit(e.target.checked?omit.filter(v=>v!==x.titre):[...omit,x.titre])}}/>
  <strong>{labels[x.competence]} · {x.niveau_vise}</strong></label>
- <p className="text-xs text-muted-foreground">{source?"Banque · rapprochement thématique":"Adaptation CapTCF · à relire"}</p>
+ <p className="text-xs text-muted-foreground">{resource?"Banque FLE · séance et niveau exacts":source?"Banque · rapprochement thématique":"Adaptation CapTCF · à relire"}</p>
  <label className="block text-xs">Objectif · {x.competence}
  <select className="block mt-1 p-2 rounded border bg-background text-sm w-full min-w-0" disabled={locked} value={x.point_a_maitriser_id}
  onChange={e=>{setRequest("");setChosen({...chosen,[x.titre]:e.target.value})}}>
@@ -95,6 +99,7 @@ export function Selection({points,bank,done,group,plan,exclude,learner,name,sess
  {x.contenu.script_audio&&<p className="bg-muted rounded p-2">Script à écouter · {x.contenu.script_audio}</p>}
  {x.contenu.items.map((item,i)=><div key={i} className="space-y-1"><p>{item.question}</p>
  {item.options?<><p>{item.options.join(" / ")}</p><p className="text-emerald-800">Réponse · {item.bonne_reponse}</p><p>{item.explication}</p></>:<p className="text-muted-foreground">Correction formateur · respect de la consigne, clarté du message et adaptation au destinataire.</p>}</div>)}
+ {resource&&<><Reviews row={resource}/>{flagged(resource)&&<label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" disabled={locked} checked={checked.includes(resource.id)} onChange={e=>{setRequest("");check(e.target.checked?[...checked,resource.id]:checked.filter(id=>id!==resource.id))}}/>J’ai examiné les avis et je retiens cette activité.</label>}</>}
  </article>)}</div>
  <div className="border-t pt-3 flex flex-wrap gap-3 items-center justify-between">
  <label>Échéance <input type="date" disabled={locked} className="rounded border bg-background p-2" value={date} onChange={e=>{setDate(e.target.value);setRequest("")}}/></label>
@@ -103,6 +108,6 @@ export function Selection({points,bank,done,group,plan,exclude,learner,name,sess
  <button type="button" className={outline} disabled={locked} onClick={()=>setRequest("")}>Annuler la validation</button>
  <button type="button" disabled={!valid||status==="pending"} className={primary} onClick={send}>{status==="pending"?"Envoi…":status==="failed"?"Réessayer le même envoi":"Attribuer"}</button></>}
  </div>
- <p role="status" className="text-xs text-muted-foreground">{status==="failed"?"Envoi non confirmé. Vérifiez les devoirs avant de réessayer.":!complete?"Choisissez un objectif pour chaque exercice coché.":!valid?"Sélectionnez un exercice et une échéance future.":request?"Sélection validée localement. Seul « Attribuer » crée les devoirs.":"Relisez le contenu et l’objectif proposé. Seuls les exercices cochés seront rattachés à la séance ouverte après validation puis attribution manuelle."}</p>
+ <p role="status" className="text-xs text-muted-foreground">{status==="failed"?"Envoi non confirmé. Vérifiez les devoirs avant de réessayer.":!complete?"Choisissez un objectif pour chaque exercice coché.":!examined?"Examinez les avis signalés avant validation.":!valid?"Sélectionnez un exercice et une échéance future.":request?"Sélection validée localement. Seul « Attribuer » crée les devoirs.":"Relisez le contenu et l’objectif proposé. Seuls les exercices cochés seront rattachés à la séance ouverte après validation puis attribution manuelle."}</p>
  </>;
 }

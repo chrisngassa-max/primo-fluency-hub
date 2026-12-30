@@ -1,0 +1,3270 @@
+[
+  {
+    "id": "S01-A1-CO",
+    "topic": "boulangerie",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Lina travaille à la boulangerie.",
+      "items": [
+        {
+          "question": "Où travaille Lina ?",
+          "options": [
+            "à la boulangerie",
+            "au café",
+            "à la pharmacie",
+            "à la mairie"
+          ],
+          "bonne_reponse": "à la boulangerie",
+          "explication": "Repérez le lieu dans ce passage « Lina travaille à la boulangerie. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-A1-EO",
+    "topic": "quotidien",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Présentez-vous à votre groupe et décrivez votre matinée.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-A2-CO",
+    "topic": "boulangerie",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Lina travaille à la boulangerie. Elle commence désormais à sept heures au lieu de huit.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à midi",
+            "à sept heures",
+            "à huit heures",
+            "à neuf heures"
+          ],
+          "bonne_reponse": "à sept heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Elle commence désormais à sept heures au lieu de huit. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-A2-EO",
+    "topic": "quotidien",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Expliquez à votre groupe pourquoi votre routine a changé et précisez votre nouveau rythme.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-B1-CO",
+    "topic": "boulangerie",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Lina travaille à la boulangerie. Elle commence désormais à sept heures au lieu de huit. Les clients du premier train veulent acheter du pain avant de partir.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Réduire le temps de travail",
+            "Préparer une livraison",
+            "Servir les voyageurs avant leur départ",
+            "Former une collègue"
+          ],
+          "bonne_reponse": "Servir les voyageurs avant leur départ",
+          "explication": "Reliez la contrainte au changement dans ce passage « Les clients du premier train veulent acheter du pain avant de partir. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-B1-EO",
+    "topic": "quotidien",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · un horaire de cours compatible avec votre travail. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-B2-CO",
+    "topic": "boulangerie",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Lina travaille à la boulangerie. Elle commence désormais à sept heures au lieu de huit. Les clients du premier train veulent acheter du pain avant de partir. Lina apprécie de finir plus tôt, mais elle ne gardera ce rythme que si le premier bus passe avant six heures.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Lina refuse de commencer tôt",
+            "Le bus a déjà changé son horaire",
+            "La nouvelle organisation est définitive",
+            "Le maintien dépend des transports"
+          ],
+          "bonne_reponse": "Le maintien dépend des transports",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Lina apprécie de finir plus tôt, mais elle ne gardera ce rythme que si le premier bus passe avant six heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-B2-EO",
+    "topic": "quotidien",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Votre groupe débat sur un horaire de cours compatible avec votre travail. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-A1-CE",
+    "topic": "accueil",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Nora anime un atelier de français à la bibliothèque.",
+      "items": [
+        {
+          "question": "Où Nora anime-t-elle son atelier ?",
+          "options": [
+            "à la piscine",
+            "au lycée",
+            "au musée",
+            "à la bibliothèque"
+          ],
+          "bonne_reponse": "à la bibliothèque",
+          "explication": "Repérez le lieu dans ce passage « Nora anime un atelier de français à la bibliothèque. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-A1-EE",
+    "topic": "quotidien",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre correspondant pour vous présenter et décrire une journée habituelle.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-A2-CE",
+    "topic": "accueil",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Nora anime un atelier de français à la bibliothèque. Dès lundi, la séance commence à dix heures et non plus à onze heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à dix heures",
+            "à onze heures",
+            "à midi",
+            "à neuf heures"
+          ],
+          "bonne_reponse": "à dix heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Dès lundi, la séance commence à dix heures et non plus à onze heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-A2-EE",
+    "topic": "quotidien",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre correspondant pour comparer vos matinées de semaine et du dimanche.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-B1-CE",
+    "topic": "accueil",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Nora anime un atelier de français à la bibliothèque. Dès lundi, la séance commence à dix heures et non plus à onze heures. Plusieurs participants travaillent dès midi et manquaient la fin de la séance.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Accueillir plus d’enfants",
+            "Permettre aux salariés de rester jusqu’au bout",
+            "Attirer des touristes",
+            "Changer de local"
+          ],
+          "bonne_reponse": "Permettre aux salariés de rester jusqu’au bout",
+          "explication": "Reliez la contrainte au changement dans ce passage « Plusieurs participants travaillent dès midi et manquaient la fin de la séance. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-B1-EE",
+    "topic": "quotidien",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · un horaire de cours compatible avec votre travail. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S01-B2-CE",
+    "topic": "accueil",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Nora anime un atelier de français à la bibliothèque. Dès lundi, la séance commence à dix heures et non plus à onze heures. Plusieurs participants travaillent dès midi et manquaient la fin de la séance. La directrice soutient cet essai, sans exclure un retour à l’ancien créneau si les inscriptions baissent.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Les inscriptions ont déjà chuté",
+            "La fermeture de l’atelier est annoncée",
+            "La fréquentation peut remettre le changement en cause",
+            "La directrice écarte tout retour en arrière"
+          ],
+          "bonne_reponse": "La fréquentation peut remettre le changement en cause",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « La directrice soutient cet essai, sans exclure un retour à l’ancien créneau si les inscriptions baissent. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S01-B2-EE",
+    "topic": "quotidien",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Les uns veulent un cours tôt le matin. Les autres craignent de ne pas arriver à temps après leur travail de nuit. Votre groupe débat sur un horaire de cours compatible avec votre travail. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S02-A1-CO",
+    "topic": "repas familial",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Dimanche, Paul déjeune chez sa sœur.",
+      "items": [
+        {
+          "question": "Où Paul déjeune-t-il ?",
+          "options": [
+            "au restaurant",
+            "chez ses parents",
+            "chez sa sœur",
+            "chez son frère"
+          ],
+          "bonne_reponse": "chez sa sœur",
+          "explication": "Repérez le lieu dans ce passage « Dimanche, Paul déjeune chez sa sœur. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-A1-EO",
+    "topic": "famille et relations",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Invitez votre famille à déjeuner en indiquant le jour et le lieu.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-A2-CO",
+    "topic": "repas familial",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Dimanche, Paul déjeune chez sa sœur. Finalement, on passe à table à treize heures au lieu de midi.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à midi",
+            "à onze heures",
+            "à quatorze heures",
+            "à treize heures"
+          ],
+          "bonne_reponse": "à treize heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Finalement, on passe à table à treize heures au lieu de midi. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-A2-EO",
+    "topic": "famille et relations",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Déplacez un repas de famille et proposez deux nouveaux jours à vos proches.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne contradictoire : proposez deux jours alors que la tâche demande un seul repas."
+    ]
+  },
+  {
+    "id": "S02-B1-CO",
+    "topic": "repas familial",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Dimanche, Paul déjeune chez sa sœur. Finalement, on passe à table à treize heures au lieu de midi. Son frère termine sa garde à midi et il lui faut quarante minutes pour venir.",
+      "items": [
+        {
+          "question": "Quel est le but du changement d’horaire ?",
+          "options": [
+            "Attendre le frère après son travail",
+            "Préparer un plat plus long à cuire",
+            "Partir avant la fin du service",
+            "Faire les courses en famille"
+          ],
+          "bonne_reponse": "Attendre le frère après son travail",
+          "explication": "Reliez la contrainte au changement dans ce passage « Son frère termine sa garde à midi et il lui faut quarante minutes pour venir. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-B1-EO",
+    "topic": "famille et relations",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · un repas qui réunisse plusieurs générations. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : l'exemple et la solution ne sont pas liés au sujet."
+    ]
+  },
+  {
+    "id": "S02-B2-CO",
+    "topic": "repas familial",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Dimanche, Paul déjeune chez sa sœur. Finalement, on passe à table à treize heures au lieu de midi. Son frère termine sa garde à midi et il lui faut quarante minutes pour venir. Sa sœur accepte ce décalage pour cette fois, mais préfère que chacun apporte un plat si on recommence.",
+      "items": [
+        {
+          "question": "Quelle interprétation respecte la nuance exprimée à la fin du message ?",
+          "options": [
+            "Elle refuse tout futur repas",
+            "Elle envisage une autre organisation pour les prochaines fois",
+            "Elle annule le repas de dimanche",
+            "Elle impose un plat par personne dès dimanche"
+          ],
+          "bonne_reponse": "Elle envisage une autre organisation pour les prochaines fois",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Sa sœur accepte ce décalage pour cette fois, mais préfère que chacun apporte un plat si on recommence. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-B2-EO",
+    "topic": "famille et relations",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Votre groupe débat sur un repas qui réunisse plusieurs générations. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : trop de contraintes pour une seule prise de parole."
+    ]
+  },
+  {
+    "id": "S02-A1-CE",
+    "topic": "fête de quartier",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête des familles se déroule au parc.",
+      "items": [
+        {
+          "question": "Où se déroule la fête ?",
+          "options": [
+            "au parc",
+            "à la gare",
+            "au stade",
+            "au théâtre"
+          ],
+          "bonne_reponse": "au parc",
+          "explication": "Repérez le lieu dans ce passage « La fête des familles se déroule au parc. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-A1-EE",
+    "topic": "famille et relations",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Invitez vos voisins à une fête et indiquez où et quand venir.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-A2-CE",
+    "topic": "fête de quartier",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête des familles se déroule au parc. Le spectacle prévu à seize heures débutera à dix-sept heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à dix-huit heures",
+            "à dix-sept heures",
+            "à seize heures",
+            "à quinze heures"
+          ],
+          "bonne_reponse": "à dix-sept heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le spectacle prévu à seize heures débutera à dix-sept heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-A2-EE",
+    "topic": "famille et relations",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Prévenez les voisins que votre fête aura lieu à l’intérieur et indiquez comment entrer.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-B1-CE",
+    "topic": "fête de quartier",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête des familles se déroule au parc. Le spectacle prévu à seize heures débutera à dix-sept heures. Les enfants de la chorale rentrent d’une sortie scolaire à seize heures trente.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Réduire la durée du spectacle",
+            "Éviter une averse",
+            "Permettre aux jeunes choristes de participer",
+            "Attendre la tombée de la nuit"
+          ],
+          "bonne_reponse": "Permettre aux jeunes choristes de participer",
+          "explication": "Reliez la contrainte au changement dans ce passage « Les enfants de la chorale rentrent d’une sortie scolaire à seize heures trente. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-B1-EE",
+    "topic": "famille et relations",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · un repas qui réunisse plusieurs générations. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : l'exemple et la solution ne sont pas liés au sujet."
+    ]
+  },
+  {
+    "id": "S02-B2-CE",
+    "topic": "fête de quartier",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête des familles se déroule au parc. Le spectacle prévu à seize heures débutera à dix-sept heures. Les enfants de la chorale rentrent d’une sortie scolaire à seize heures trente. Le comité souhaite reconduire la fête, à condition toutefois que de nouveaux parents se joignent aux bénévoles actuels.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "La prochaine fête est confirmée",
+            "Les bénévoles actuels se retirent tous",
+            "Les familles seront désormais payées",
+            "Le renouvellement dépend du renfort des familles"
+          ],
+          "bonne_reponse": "Le renouvellement dépend du renfort des familles",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le comité souhaite reconduire la fête, à condition toutefois que de nouveaux parents se joignent aux bénévoles actuels. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S02-B2-EE",
+    "topic": "famille et relations",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains proposent un repas au restaurant. D’autres trouvent le prix trop élevé. Votre groupe débat sur un repas qui réunisse plusieurs générations. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : trop de contraintes pour un seul courriel."
+    ]
+  },
+  {
+    "id": "S03-A1-CO",
+    "topic": "bus",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le bus part devant la gare.",
+      "items": [
+        {
+          "question": "Où part le bus ?",
+          "options": [
+            "devant la mairie",
+            "devant le lycée",
+            "devant le marché",
+            "devant la gare"
+          ],
+          "bonne_reponse": "devant la gare",
+          "explication": "Repérez le lieu dans ce passage « Le bus part devant la gare. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté sémantique : 'part' (départ vs lieu de départ)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A1-EO",
+    "topic": "déplacements",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Prévenez un collègue de votre retard et donnez votre nouvelle heure d’arrivée.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne vague : 'distinctement' non mesurable objectivement."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A2-CO",
+    "topic": "bus",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le bus part devant la gare. Le départ de huit heures est remplacé par celui de neuf heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à neuf heures",
+            "à huit heures",
+            "à dix heures",
+            "à six heures"
+          ],
+          "bonne_reponse": "à neuf heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le départ de huit heures est remplacé par celui de neuf heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Répétition du fait A1. Non-preuve indépendante."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A2-EO",
+    "topic": "déplacements",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Laissez un message à votre collègue pour signaler une panne du métro et proposer un autre trajet.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne vague : 'clair' non mesurable objectivement."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-B1-CO",
+    "topic": "bus",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le bus part devant la gare. Le départ de huit heures est remplacé par celui de neuf heures. Des travaux bloquent la rue pendant la première partie de la matinée.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Changer de conducteur",
+            "Attendre que la rue soit accessible",
+            "Récupérer des voyageurs en retard",
+            "Faire le plein de carburant"
+          ],
+          "bonne_reponse": "Attendre que la rue soit accessible",
+          "explication": "Reliez la contrainte au changement dans ce passage « Des travaux bloquent la rue pendant la première partie de la matinée. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Répétition du fait A2. Non-preuve indépendante."
+    ],
+    "gemma": [
+      "Distracteur 'Attendre que la rue soit accessible' non présent dans le texte."
+    ]
+  },
+  {
+    "id": "S03-B1-EO",
+    "topic": "déplacements",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre un trajet en bus et le covoiturage. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne complexe : 4 tâches en une seule phrase."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-B2-CO",
+    "topic": "bus",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le bus part devant la gare. Le départ de huit heures est remplacé par celui de neuf heures. Des travaux bloquent la rue pendant la première partie de la matinée. La mairie envisage un départ supplémentaire, mais le transporteur attend de connaître la fréquentation avant de s’engager.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "La mairie renonce à tout renfort",
+            "La rue restera fermée toute la journée",
+            "Le renfort reste à confirmer selon la demande",
+            "Le transporteur garantit deux départs"
+          ],
+          "bonne_reponse": "Le renfort reste à confirmer selon la demande",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « La mairie envisage un départ supplémentaire, mais le transporteur attend de connaître la fréquentation avant de s’engager. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Répétition du fait B1. Non-preuve indépendante."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-B2-EO",
+    "topic": "déplacements",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Votre groupe débat sur le choix entre un trajet en bus et le covoiturage. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne complexe : 4 tâches en une seule phrase."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A1-CE",
+    "topic": "train",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Le train pour Lyon part du quai trois.",
+      "items": [
+        {
+          "question": "De quel quai part le train ?",
+          "options": [
+            "du quai deux",
+            "du quai quatre",
+            "du quai trois",
+            "du quai un"
+          ],
+          "bonne_reponse": "du quai trois",
+          "explication": "Repérez le lieu dans ce passage « Le train pour Lyon part du quai trois. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté sémantique : 'part' (départ vs lieu de départ)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A1-EE",
+    "topic": "déplacements",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre collègue pour signaler la suppression de votre bus et annoncer votre heure d’arrivée.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'suppression' (annulation vs suppression ligne)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A2-CE",
+    "topic": "train",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Le train pour Lyon part du quai trois. Le départ initialement prévu à dix heures est avancé à neuf heures trente.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à dix heures",
+            "à dix heures trente",
+            "à neuf heures",
+            "à neuf heures trente"
+          ],
+          "bonne_reponse": "à neuf heures trente",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le départ initialement prévu à dix heures est avancé à neuf heures trente. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Répétition du fait A1. Non-preuve indépendante."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-A2-EE",
+    "topic": "déplacements",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre collègue pour annoncer votre retard après l’annulation du bus et donner votre nouvelle heure d’arrivée.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'annulation' (voyage vs ligne)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-B1-CE",
+    "topic": "train",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Le train pour Lyon part du quai trois. Le départ initialement prévu à dix heures est avancé à neuf heures trente. Une opération de maintenance commence à dix heures sur la voie empruntée par le train.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Passer avant le début des travaux",
+            "Attendre un autre train",
+            "Libérer la voie pour un autre train",
+            "Faciliter le nettoyage des sièges"
+          ],
+          "bonne_reponse": "Passer avant le début des travaux",
+          "explication": "Reliez la contrainte au changement dans ce passage « Une opération de maintenance commence à dix heures sur la voie empruntée par le train. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Répétition du fait A2. Non-preuve indépendante."
+    ],
+    "gemma": [
+      "Distracteur 'Passer avant le début des travaux' n'est pas une option de réponse."
+    ]
+  },
+  {
+    "id": "S03-B1-EE",
+    "topic": "déplacements",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre un trajet en bus et le covoiturage. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'défendre' (argumenter vs justifier)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S03-B2-CE",
+    "topic": "train",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Le train pour Lyon part du quai trois. Le départ initialement prévu à dix heures est avancé à neuf heures trente. Une opération de maintenance commence à dix heures sur la voie empruntée par le train. La compagnie estime la correspondance réalisable, tout en conseillant aux voyageurs chargés de prévoir une marge supplémentaire.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "La correspondance est supprimée",
+            "La correspondance reste possible mais demande de la prudence",
+            "La compagnie garantit toutes les correspondances",
+            "Les bagages sont interdits"
+          ],
+          "bonne_reponse": "La correspondance reste possible mais demande de la prudence",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « La compagnie estime la correspondance réalisable, tout en conseillant aux voyageurs chargés de prévoir une marge supplémentaire. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Répétition du fait B1. Non-preuve indépendante."
+    ],
+    "gemma": [
+      "Distracteur 'La correspondance reste possible mais demande de la prudence' est la réponse."
+    ]
+  },
+  {
+    "id": "S03-B2-EE",
+    "topic": "déplacements",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains préfèrent le covoiturage pour sa souplesse. D’autres craignent de dépendre d’un conducteur. Votre groupe débat sur le choix entre un trajet en bus et le covoiturage. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'défendre' (argumenter vs justifier)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S04-A1-CO",
+    "topic": "réunion",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La réunion a lieu dans la salle bleue.",
+      "items": [
+        {
+          "question": "Où a lieu la réunion ?",
+          "options": [
+            "dans la salle bleue",
+            "dans la salle verte",
+            "dans le bureau",
+            "dans la cour"
+          ],
+          "bonne_reponse": "dans la salle bleue",
+          "explication": "Repérez le lieu dans ce passage « La réunion a lieu dans la salle bleue. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-A1-EO",
+    "topic": "travail",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Indiquez à un collègue où et quand déposer un dossier.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire et l'heure."
+    ]
+  },
+  {
+    "id": "S04-A2-CO",
+    "topic": "réunion",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La réunion a lieu dans la salle bleue. Elle débutera à quinze heures au lieu de quatorze heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à seize heures",
+            "à quinze heures",
+            "à quatorze heures",
+            "à treize heures"
+          ],
+          "bonne_reponse": "à quinze heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Elle débutera à quinze heures au lieu de quatorze heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-A2-EO",
+    "topic": "travail",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Expliquez à un collègue le changement de salle et indiquez où récupérer le matériel.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne ambiguë : l'explication de la situation est trop vague."
+    ]
+  },
+  {
+    "id": "S04-B1-CO",
+    "topic": "réunion",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La réunion a lieu dans la salle bleue. Elle débutera à quinze heures au lieu de quatorze heures. La responsable doit d’abord recevoir le bilan des ventes pour le présenter à l’équipe.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Changer de responsable",
+            "Former un vendeur",
+            "Disposer des chiffres avant la réunion",
+            "Éviter de présenter le bilan"
+          ],
+          "bonne_reponse": "Disposer des chiffres avant la réunion",
+          "explication": "Reliez la contrainte au changement dans ce passage « La responsable doit d’abord recevoir le bilan des ventes pour le présenter à l’équipe. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-B1-EO",
+    "topic": "travail",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · la répartition des horaires de fermeture. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne contradictoire : l'objectif (avis) ne correspond pas à la structure."
+    ]
+  },
+  {
+    "id": "S04-B2-CO",
+    "topic": "réunion",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La réunion a lieu dans la salle bleue. Elle débutera à quinze heures au lieu de quatorze heures. La responsable doit d’abord recevoir le bilan des ventes pour le présenter à l’équipe. L’équipe accepte le nouveau planning à titre d’essai, sous réserve d’une répartition plus équitable des fermetures.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Les fermetures sont supprimées",
+            "Le planning devient permanent sans condition",
+            "Le personnel refuse tout essai",
+            "L’accord dépend du partage des horaires tardifs"
+          ],
+          "bonne_reponse": "L’accord dépend du partage des horaires tardifs",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « L’équipe accepte le nouveau planning à titre d’essai, sous réserve d’une répartition plus équitable des fermetures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-B2-EO",
+    "topic": "travail",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Votre groupe débat sur la répartition des horaires de fermeture. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : trop de contraintes pour une seule tâche."
+    ]
+  },
+  {
+    "id": "S04-A1-CE",
+    "topic": "livraison",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les colis sont à déposer à l’accueil.",
+      "items": [
+        {
+          "question": "Où faut-il déposer les colis ?",
+          "options": [
+            "à la cantine",
+            "à la cave",
+            "au secrétariat",
+            "à l’accueil"
+          ],
+          "bonne_reponse": "à l’accueil",
+          "explication": "Repérez le lieu dans ce passage « Les colis sont à déposer à l’accueil. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-A1-EE",
+    "topic": "travail",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à une collègue pour lui donner le lieu et l’heure de la réunion.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque l'heure du message."
+    ]
+  },
+  {
+    "id": "S04-A2-CE",
+    "topic": "livraison",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les colis sont à déposer à l’accueil. La livraison aura lieu à onze heures et non à neuf heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à onze heures",
+            "à neuf heures",
+            "à dix heures",
+            "à midi"
+          ],
+          "bonne_reponse": "à onze heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « La livraison aura lieu à onze heures et non à neuf heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-A2-EE",
+    "topic": "travail",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre responsable pour déplacer une réunion et proposer un nouveau créneau.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque le motif du déplacement."
+    ]
+  },
+  {
+    "id": "S04-B1-CE",
+    "topic": "livraison",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les colis sont à déposer à l’accueil. La livraison aura lieu à onze heures et non à neuf heures. La personne qui signe les bons de réception est en formation jusqu’à dix heures trente.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Éviter de signer les bons",
+            "Garantir la présence de la personne habilitée",
+            "Attendre une commande supplémentaire",
+            "Changer le lieu de livraison"
+          ],
+          "bonne_reponse": "Garantir la présence de la personne habilitée",
+          "explication": "Reliez la contrainte au changement dans ce passage « La personne qui signe les bons de réception est en formation jusqu’à dix heures trente. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-B1-EE",
+    "topic": "travail",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · la répartition des horaires de fermeture. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne contradictoire : l'objectif (défendre) ne correspond pas à la structure."
+    ]
+  },
+  {
+    "id": "S04-B2-CE",
+    "topic": "livraison",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les colis sont à déposer à l’accueil. La livraison aura lieu à onze heures et non à neuf heures. La personne qui signe les bons de réception est en formation jusqu’à dix heures trente. Le service approuve le dépôt centralisé mais recommande de l’abandonner si les pertes se multiplient.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le service exclut tout suivi des pertes",
+            "Les pertes sont devenues systématiques",
+            "Les pertes éventuelles peuvent conduire à revoir le dispositif",
+            "Le dépôt centralisé a déjà été abandonné"
+          ],
+          "bonne_reponse": "Les pertes éventuelles peuvent conduire à revoir le dispositif",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le service approuve le dépôt centralisé mais recommande de l’abandonner si les pertes se multiplient. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S04-B2-EE",
+    "topic": "travail",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains veulent répartir les soirées à parts égales. D’autres demandent de tenir compte des contraintes familiales. Votre groupe débat sur la répartition des horaires de fermeture. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : trop de contraintes pour un seul écrit."
+    ]
+  },
+  {
+    "id": "S05-A1-CO",
+    "topic": "réparation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine.",
+      "items": [
+        {
+          "question": "Où intervient le plombier ?",
+          "options": [
+            "dans le jardin",
+            "dans la chambre",
+            "dans la cuisine",
+            "dans le salon"
+          ],
+          "bonne_reponse": "dans la cuisine",
+          "explication": "Repérez le lieu dans ce passage « Le plombier intervient dans la cuisine. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'intervient' peut signifier 'travaille' ou 'arrive'. Préférer 'travaille'."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-A1-EO",
+    "topic": "logement",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Signalez au propriétaire une fuite et précisez dans quelle pièce elle se trouve.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S05-A2-CO",
+    "topic": "réparation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine. Sa visite est décalée de neuf heures à onze heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à neuf heures",
+            "à dix heures",
+            "à midi",
+            "à onze heures"
+          ],
+          "bonne_reponse": "à onze heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Sa visite est décalée de neuf heures à onze heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Erreur : 'décalée de neuf heures à onze heures' est ambigu. Préférer 'décalée à onze heures'."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-A2-EO",
+    "topic": "logement",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Décrivez au gardien une panne de chauffage et indiquez quand vous serez chez vous.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S05-B1-CO",
+    "topic": "réparation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine. Sa visite est décalée de neuf heures à onze heures. Il doit récupérer une pièce qui arrive au magasin à dix heures.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Récupérer le matériel nécessaire",
+            "Attendre le propriétaire",
+            "Éviter un voisin",
+            "Changer de magasin"
+          ],
+          "bonne_reponse": "Récupérer le matériel nécessaire",
+          "explication": "Reliez la contrainte au changement dans ce passage « Il doit récupérer une pièce qui arrive au magasin à dix heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Incohérence : 'récupérer une pièce' n'explique pas le décalage horaire direct. Préférer 'manque de matériel'."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-B1-EO",
+    "topic": "logement",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le financement des travaux dans votre immeuble. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S05-B2-CO",
+    "topic": "réparation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Bonjour, voici un message du syndic. Le plombier intervient dans la cuisine. Sa visite est décalée de neuf heures à onze heures. Il doit récupérer une pièce qui arrive au magasin à dix heures. Le plombier pense pouvoir réparer le robinet, sans exclure son remplacement si la fuite persiste.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "La fuite est définitivement réglée",
+            "Une seconde solution reste envisagée",
+            "Le remplacement est déjà décidé",
+            "Le plombier garantit une réparation durable"
+          ],
+          "bonne_reponse": "Une seconde solution reste envisagée",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le plombier pense pouvoir réparer le robinet, sans exclure son remplacement si la fuite persiste. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'sans exclure' est complexe pour B2 oral. Vérifier que l'élève saisit la nuance."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-B2-EO",
+    "topic": "logement",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains veulent rénover sans attendre. D’autres refusent une hausse immédiate des charges. Votre groupe débat sur le financement des travaux dans votre immeuble. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S05-A1-CE",
+    "topic": "immeuble",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Avis aux habitants de la résidence des Lilas. La réunion des locataires se tient dans le hall.",
+      "items": [
+        {
+          "question": "Où les locataires se réunissent-ils ?",
+          "options": [
+            "dans le hall",
+            "dans la cour",
+            "dans le garage",
+            "dans le jardin"
+          ],
+          "bonne_reponse": "dans le hall",
+          "explication": "Repérez le lieu dans ce passage « La réunion des locataires se tient dans le hall. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'réunissent' vs 'se tient'. Le texte dit 'se tient', pas 'se réunissent'. Ajuster la question."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-A1-EE",
+    "topic": "logement",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez au gardien pour décrire une panne et proposer une heure de visite.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire et l'intention précise."
+    ]
+  },
+  {
+    "id": "S05-A2-CE",
+    "topic": "immeuble",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Avis aux habitants de la résidence des Lilas. La réunion des locataires se tient dans le hall. Elle commencera à dix-neuf heures plutôt qu’à dix-huit heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à vingt heures",
+            "à dix-neuf heures",
+            "à dix-huit heures",
+            "à dix-sept heures"
+          ],
+          "bonne_reponse": "à dix-neuf heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Elle commencera à dix-neuf heures plutôt qu’à dix-huit heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Erreur : 'plutôt qu’à' implique un choix. La question est claire, mais le distracteur 'dix-huit heures' est tentant."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-A2-EE",
+    "topic": "logement",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Demandez à votre propriétaire une réparation et proposez deux dates de visite.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne ambiguë : 'demandez une réparation' n'est pas une action de courriel."
+    ]
+  },
+  {
+    "id": "S05-B1-CE",
+    "topic": "immeuble",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Avis aux habitants de la résidence des Lilas. La réunion des locataires se tient dans le hall. Elle commencera à dix-neuf heures plutôt qu’à dix-huit heures. Les habitants qui rentrent tard ont demandé à pouvoir participer au vote.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Organiser une visite du hall",
+            "Annuler le vote",
+            "Inclure les locataires qui travaillent tard",
+            "Limiter le nombre de votants"
+          ],
+          "bonne_reponse": "Inclure les locataires qui travaillent tard",
+          "explication": "Reliez la contrainte au changement dans ce passage « Les habitants qui rentrent tard ont demandé à pouvoir participer au vote. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'participer au vote' n'explique pas le changement d'horaire. Préférer 'pour permettre la participation'."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-B1-EE",
+    "topic": "logement",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le financement des travaux dans votre immeuble. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S05-B2-CE",
+    "topic": "immeuble",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Avis aux habitants de la résidence des Lilas. La réunion des locataires se tient dans le hall. Elle commencera à dix-neuf heures plutôt qu’à dix-huit heures. Les habitants qui rentrent tard ont demandé à pouvoir participer au vote. Le syndic est favorable au local à vélos, pourvu que son aménagement ne réduise pas le passage des fauteuils roulants.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le syndic a rejeté le projet",
+            "Le passage sera forcément réduit",
+            "Le local est déjà aménagé",
+            "Le projet doit préserver l’accessibilité"
+          ],
+          "bonne_reponse": "Le projet doit préserver l’accessibilité",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le syndic est favorable au local à vélos, pourvu que son aménagement ne réduise pas le passage des fauteuils roulants. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'pourvu que' est conditionnel. La réponse 'doit préserver' est correcte mais nécessite une bonne lecture."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S05-B2-EE",
+    "topic": "logement",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains veulent rénover sans attendre. D’autres refusent une hausse immédiate des charges. Votre groupe débat sur le financement des travaux dans votre immeuble. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S06-A1-CO",
+    "topic": "consultation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La consultation a lieu au centre médical.",
+      "items": [
+        {
+          "question": "Où a lieu la consultation ?",
+          "options": [
+            "au centre médical",
+            "à l’hôpital",
+            "à la pharmacie",
+            "à domicile"
+          ],
+          "bonne_reponse": "au centre médical",
+          "explication": "Repérez le lieu dans ce passage « La consultation a lieu au centre médical. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'au centre médical' vs 'à la maison de santé' (synonymes courants)."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-A1-EO",
+    "topic": "rendez-vous",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Demandez un rendez-vous au secrétariat médical et donnez vos disponibilités.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne trop vague : 'parlez distinctement' non mesurable objectivement par l'élève. Préférer 'parlez lentement'. "
+    ],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire et l'interaction."
+    ]
+  },
+  {
+    "id": "S06-A2-CO",
+    "topic": "consultation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La consultation a lieu au centre médical. Le rendez-vous de dix heures est déplacé à onze heures trente.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à onze heures",
+            "à onze heures trente",
+            "à dix heures",
+            "à dix heures trente"
+          ],
+          "bonne_reponse": "à onze heures trente",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le rendez-vous de dix heures est déplacé à onze heures trente. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Erreur de transcription : 'dix heures' au lieu de 'dix heures' (cohérence). Vérifier la prononciation cible. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-A2-EO",
+    "topic": "rendez-vous",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Appelez le cabinet pour modifier votre rendez-vous et donner vos disponibilités.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne ambiguë : 'expliquez la situation' sans contexte fourni à l'élève. Risque de production hors sujet. "
+    ],
+    "gemma": [
+      "Consigne ambiguë : l'action de modifier un RDV contredit l'enregistrement."
+    ]
+  },
+  {
+    "id": "S06-B1-CO",
+    "topic": "consultation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La consultation a lieu au centre médical. Le rendez-vous de dix heures est déplacé à onze heures trente. Le médecin est retenu par une visite à domicile jusqu’à onze heures.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Éviter de se déplacer",
+            "Recevoir une ordonnance plus tôt",
+            "Laisser au médecin le temps de revenir",
+            "Rencontrer un autre médecin"
+          ],
+          "bonne_reponse": "Laisser au médecin le temps de revenir",
+          "explication": "Reliez la contrainte au changement dans ce passage « Le médecin est retenu par une visite à domicile jusqu’à onze heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Distracteur 'Rencontrer un autre médecin' non crédible. Le raisonnement causal est trop direct, peu de marge d'interprétation. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-B1-EO",
+    "topic": "rendez-vous",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre consultation à distance et rendez-vous sur place. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne surchargée : 4 tâches en une (difficulté, exemple, solution, invitation). Difficile à évaluer distinctement. "
+    ],
+    "gemma": [
+      "Consigne trop complexe : mélange débat et enregistrement vocal."
+    ]
+  },
+  {
+    "id": "S06-B2-CO",
+    "topic": "consultation",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La consultation a lieu au centre médical. Le rendez-vous de dix heures est déplacé à onze heures trente. Le médecin est retenu par une visite à domicile jusqu’à onze heures. Le secrétariat pense que le médecin sera à l’heure, mais invite les patients pressés à appeler avant de partir.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le médecin annule tous les rendez-vous",
+            "Un appel est obligatoire pour être reçu",
+            "Le secrétariat garantit la ponctualité",
+            "Un retard reste possible malgré les prévisions"
+          ],
+          "bonne_reponse": "Un retard reste possible malgré les prévisions",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le secrétariat pense que le médecin sera à l’heure, mais invite les patients pressés à appeler avant de partir. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté sémantique : 'patients pressés' peut impliquer 'annulation' pour certains. Le lien avec 'retard possible' est implicite. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-B2-EO",
+    "topic": "rendez-vous",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Votre groupe débat sur le choix entre consultation à distance et rendez-vous sur place. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne complexe : 'répondez à une objection' sans objection explicite fournie. L'élève doit inventer l'objection. "
+    ],
+    "gemma": [
+      "Consigne trop complexe : mélange débat et enregistrement vocal."
+    ]
+  },
+  {
+    "id": "S06-A1-CE",
+    "topic": "prévention",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "L’atelier sur le sommeil se tient à la maison de santé.",
+      "items": [
+        {
+          "question": "Où se tient l’atelier ?",
+          "options": [
+            "à la piscine",
+            "au lycée",
+            "à la mairie",
+            "à la maison de santé"
+          ],
+          "bonne_reponse": "à la maison de santé",
+          "explication": "Repérez le lieu dans ce passage « L’atelier sur le sommeil se tient à la maison de santé. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté lexicale : 'maison de santé' vs 'centre médical'. Si le contexte CO utilise 'centre', l'élève peut être confus. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-A1-EE",
+    "topic": "rendez-vous",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez au cabinet pour déplacer une consultation et proposer une date.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne imprécise : 'proposer une date'. Mieux : 'proposer un jour et une heure'. "
+    ],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire et l'intention précise."
+    ]
+  },
+  {
+    "id": "S06-A2-CE",
+    "topic": "prévention",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "L’atelier sur le sommeil se tient à la maison de santé. Il débutera à dix-huit heures et non à seize heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à dix-huit heures",
+            "à seize heures",
+            "à dix-sept heures",
+            "à dix-neuf heures"
+          ],
+          "bonne_reponse": "à dix-huit heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Il débutera à dix-huit heures et non à seize heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Erreur de frappe : 'dix-huit heures' (correct) mais vérifier cohérence avec CO 'onze heures trente'. Contexte différent, OK. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-A2-EE",
+    "topic": "rendez-vous",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez au secrétariat pour confirmer une consultation et demander comment y accéder.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne ambiguë : 'comment y accéder'. Peut signifier 'transport' ou 'procédure administrative'. Préciser. "
+    ],
+    "gemma": [
+      "Consigne ambiguë : l'action de confirmer contredit la demande d'accès."
+    ]
+  },
+  {
+    "id": "S06-B1-CE",
+    "topic": "prévention",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "L’atelier sur le sommeil se tient à la maison de santé. Il débutera à dix-huit heures et non à seize heures. Des parents ont signalé qu’ils devaient aller chercher leurs enfants à l’école à seize heures.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Attendre un nouveau local",
+            "Faciliter la venue des parents",
+            "Permettre aux élèves de dormir",
+            "Écourter la réunion"
+          ],
+          "bonne_reponse": "Faciliter la venue des parents",
+          "explication": "Reliez la contrainte au changement dans ce passage « Des parents ont signalé qu’ils devaient aller chercher leurs enfants à l’école à seize heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Distracteur 'Attendre un nouveau local' non soutenu par le texte. Le lien 'école' -> 'parents' est évident, niveau A2/B1 confus. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-B1-EE",
+    "topic": "rendez-vous",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre consultation à distance et rendez-vous sur place. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne redondante avec EO. 'Défendre votre position' sans arguments fournis. L'élève doit tout générer. "
+    ],
+    "gemma": [
+      "Consigne trop complexe : mélange débat et rédaction de courriel."
+    ]
+  },
+  {
+    "id": "S06-B2-CE",
+    "topic": "prévention",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "L’atelier sur le sommeil se tient à la maison de santé. Il débutera à dix-huit heures et non à seize heures. Des parents ont signalé qu’ils devaient aller chercher leurs enfants à l’école à seize heures. L’association est prête à maintenir cet horaire si les familles viennent effectivement plus nombreuses.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le créneau est fixé pour toute l’année",
+            "L’association renonce aux ateliers",
+            "La participation réelle déterminera la suite",
+            "Les familles ont déjà confirmé leur présence"
+          ],
+          "bonne_reponse": "La participation réelle déterminera la suite",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « L’association est prête à maintenir cet horaire si les familles viennent effectivement plus nombreuses. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Ambiguïté : 'si les familles viennent effectivement plus nombreuses' implique une condition, pas une certitude. Distracteur C est correct. "
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S06-B2-EE",
+    "topic": "rendez-vous",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains veulent éviter les déplacements. D’autres estiment que le contact direct est indispensable. Votre groupe débat sur le choix entre consultation à distance et rendez-vous sur place. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "Consigne trop ouverte : 'défendre votre position' sans structure imposée. Risque de production désorganisée pour B2. "
+    ],
+    "gemma": [
+      "Consigne trop complexe : mélange débat et rédaction de courriel."
+    ]
+  },
+  {
+    "id": "S07-A1-CO",
+    "topic": "commande",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Votre commande est disponible au comptoir du magasin.",
+      "items": [
+        {
+          "question": "Où retirer la commande ?",
+          "options": [
+            "à la gare",
+            "à la mairie",
+            "au comptoir du magasin",
+            "à la poste"
+          ],
+          "bonne_reponse": "au comptoir du magasin",
+          "explication": "Repérez le lieu dans ce passage « Votre commande est disponible au comptoir du magasin. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-A1-EO",
+    "topic": "achats",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Demandez à un vendeur de changer une veste en indiquant la taille souhaitée.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire et l'interaction."
+    ]
+  },
+  {
+    "id": "S07-A2-CO",
+    "topic": "commande",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Votre commande est disponible au comptoir du magasin. Vous pouvez la retirer à partir de quinze heures au lieu de midi.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à midi",
+            "à quatorze heures",
+            "à seize heures",
+            "à quinze heures"
+          ],
+          "bonne_reponse": "à quinze heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Vous pouvez la retirer à partir de quinze heures au lieu de midi. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-A2-EO",
+    "topic": "achats",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Expliquez au vendeur pourquoi vous rapportez une veste et décrivez celle que vous cherchez.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne ambiguë : l'apprenant doit-il expliquer la situation ou la veste ?"
+    ]
+  },
+  {
+    "id": "S07-B1-CO",
+    "topic": "commande",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Votre commande est disponible au comptoir du magasin. Vous pouvez la retirer à partir de quinze heures au lieu de midi. Notre équipe doit vérifier le contenu des cartons après une erreur du fournisseur.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Contrôler les produits avant la remise",
+            "Augmenter les prix",
+            "Renvoyer tous les produits",
+            "Fermer le magasin plus tôt"
+          ],
+          "bonne_reponse": "Contrôler les produits avant la remise",
+          "explication": "Reliez la contrainte au changement dans ce passage « Notre équipe doit vérifier le contenu des cartons après une erreur du fournisseur. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-B1-EO",
+    "topic": "achats",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · les conditions de retour des achats en ligne. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : mélange de tâches de production et de débat."
+    ]
+  },
+  {
+    "id": "S07-B2-CO",
+    "topic": "commande",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Votre commande est disponible au comptoir du magasin. Vous pouvez la retirer à partir de quinze heures au lieu de midi. Notre équipe doit vérifier le contenu des cartons après une erreur du fournisseur. Le responsable propose un geste commercial aux clients concernés, sans aller jusqu’à promettre un remboursement intégral.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le prix des produits va doubler",
+            "Une compensation est envisagée sans garantie de remboursement complet",
+            "Chaque client sera intégralement remboursé",
+            "Le responsable refuse toute compensation"
+          ],
+          "bonne_reponse": "Une compensation est envisagée sans garantie de remboursement complet",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le responsable propose un geste commercial aux clients concernés, sans aller jusqu’à promettre un remboursement intégral. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-B2-EO",
+    "topic": "achats",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Votre groupe débat sur les conditions de retour des achats en ligne. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : mélange de tâches de production et de débat."
+    ]
+  },
+  {
+    "id": "S07-A1-CE",
+    "topic": "retouches",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les essayages ont lieu au premier étage.",
+      "items": [
+        {
+          "question": "Où ont lieu les essayages ?",
+          "options": [
+            "au premier étage",
+            "au deuxième étage",
+            "au rez-de-chaussée",
+            "au sous-sol"
+          ],
+          "bonne_reponse": "au premier étage",
+          "explication": "Repérez le lieu dans ce passage « Les essayages ont lieu au premier étage. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-A1-EE",
+    "topic": "achats",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez au magasin pour signaler une erreur de livraison et demander un échange.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire."
+    ]
+  },
+  {
+    "id": "S07-A2-CE",
+    "topic": "retouches",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les essayages ont lieu au premier étage. Ils commenceront à onze heures au lieu de dix heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à neuf heures",
+            "à onze heures",
+            "à dix heures",
+            "à midi"
+          ],
+          "bonne_reponse": "à onze heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Ils commenceront à onze heures au lieu de dix heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-A2-EE",
+    "topic": "achats",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez au service client pour signaler un article manquant et demander une nouvelle livraison.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire."
+    ]
+  },
+  {
+    "id": "S07-B1-CE",
+    "topic": "retouches",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les essayages ont lieu au premier étage. Ils commenceront à onze heures au lieu de dix heures. La couturière doit terminer les retouches des commandes de la veille.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Réduire le nombre de clients",
+            "Préparer une exposition",
+            "Achever le travail en cours",
+            "Installer de nouvelles cabines"
+          ],
+          "bonne_reponse": "Achever le travail en cours",
+          "explication": "Reliez la contrainte au changement dans ce passage « La couturière doit terminer les retouches des commandes de la veille. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Distracteur 'Achever le travail en cours' est une reformulation trop proche."
+    ]
+  },
+  {
+    "id": "S07-B1-EE",
+    "topic": "achats",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · les conditions de retour des achats en ligne. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : mélange de tâches de production et de débat."
+    ]
+  },
+  {
+    "id": "S07-B2-CE",
+    "topic": "retouches",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "Les essayages ont lieu au premier étage. Ils commenceront à onze heures au lieu de dix heures. La couturière doit terminer les retouches des commandes de la veille. La boutique assure que ce décalage restera exceptionnel, sauf si l’afflux de commandes se prolonge.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le nouvel horaire est permanent",
+            "La boutique ne prend plus de commandes",
+            "Les essayages sont annulés",
+            "Une forte demande pourrait prolonger la mesure"
+          ],
+          "bonne_reponse": "Une forte demande pourrait prolonger la mesure",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « La boutique assure que ce décalage restera exceptionnel, sauf si l’afflux de commandes se prolonge. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S07-B2-EE",
+    "topic": "achats",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains réclament des retours gratuits. D’autres redoutent leur coût pour les petits commerces. Votre groupe débat sur les conditions de retour des achats en ligne. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne trop complexe : mélange de tâches de production et de débat."
+    ]
+  },
+  {
+    "id": "S08-A1-CO",
+    "topic": "inscription",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Les inscriptions se font à la mairie.",
+      "items": [
+        {
+          "question": "Où peut-on s’inscrire ?",
+          "options": [
+            "à la poste",
+            "au collège",
+            "au marché",
+            "à la mairie"
+          ],
+          "bonne_reponse": "à la mairie",
+          "explication": "Repérez le lieu dans ce passage « Les inscriptions se font à la mairie. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-A1-EO",
+    "topic": "démarches",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Demandez à la mairie où retirer un formulaire et à quelle heure venir.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne manque de précision sur le destinataire exact du message vocal."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-A2-CO",
+    "topic": "inscription",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Les inscriptions se font à la mairie. Le guichet ouvrira à neuf heures trente au lieu de huit heures trente.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à neuf heures trente",
+            "à huit heures trente",
+            "à neuf heures",
+            "à dix heures"
+          ],
+          "bonne_reponse": "à neuf heures trente",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le guichet ouvrira à neuf heures trente au lieu de huit heures trente. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-A2-EO",
+    "topic": "démarches",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Expliquez à l’accueil de la mairie quelle démarche vous faites et demandez où déposer le dossier.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne manque de précision sur le destinataire exact du message vocal."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-B1-CO",
+    "topic": "inscription",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Les inscriptions se font à la mairie. Le guichet ouvrira à neuf heures trente au lieu de huit heures trente. Les agents doivent tester le nouveau logiciel avant de recevoir le public.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Organiser une réunion publique",
+            "Vérifier le fonctionnement du logiciel",
+            "Donner un cours aux visiteurs",
+            "Remplacer les agents"
+          ],
+          "bonne_reponse": "Vérifier le fonctionnement du logiciel",
+          "explication": "Reliez la contrainte au changement dans ce passage « Les agents doivent tester le nouveau logiciel avant de recevoir le public. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-B1-EO",
+    "topic": "démarches",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le maintien d’un accueil sans rendez-vous. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne mélange débat oral et rédaction, créant une ambiguïté de tâche."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-B2-CO",
+    "topic": "inscription",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Les inscriptions se font à la mairie. Le guichet ouvrira à neuf heures trente au lieu de huit heures trente. Les agents doivent tester le nouveau logiciel avant de recevoir le public. La mairie compte privilégier les démarches en ligne tout en maintenant un accueil pour les personnes peu à l’aise avec Internet.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Les inscriptions en ligne sont abandonnées",
+            "Tout le monde devra utiliser Internet sans assistance",
+            "Le numérique sera favorisé sans supprimer toute aide sur place",
+            "Le guichet disparaît immédiatement"
+          ],
+          "bonne_reponse": "Le numérique sera favorisé sans supprimer toute aide sur place",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « La mairie compte privilégier les démarches en ligne tout en maintenant un accueil pour les personnes peu à l’aise avec Internet. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-B2-EO",
+    "topic": "démarches",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Votre groupe débat sur le maintien d’un accueil sans rendez-vous. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne mélange débat oral et rédaction, créant une ambiguïté de tâche."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-A1-CE",
+    "topic": "permanence",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La permanence administrative se tient à la médiathèque.",
+      "items": [
+        {
+          "question": "Où se tient la permanence ?",
+          "options": [
+            "à la gare",
+            "au commissariat",
+            "à la médiathèque",
+            "au centre sportif"
+          ],
+          "bonne_reponse": "à la médiathèque",
+          "explication": "Repérez le lieu dans ce passage « La permanence administrative se tient à la médiathèque. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-A1-EE",
+    "topic": "démarches",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à la mairie pour demander où et quand vous inscrire.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne manque de précision sur le destinataire exact du message écrit."
+    ],
+    "gemma": [
+      "Consigne incomplète : manque le destinataire et l'intention précise."
+    ]
+  },
+  {
+    "id": "S08-A2-CE",
+    "topic": "permanence",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La permanence administrative se tient à la médiathèque. Elle débutera à quatorze heures au lieu de quinze heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à quinze heures",
+            "à treize heures",
+            "à seize heures",
+            "à quatorze heures"
+          ],
+          "bonne_reponse": "à quatorze heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Elle débutera à quatorze heures au lieu de quinze heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-A2-EE",
+    "topic": "démarches",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à la mairie pour demander un délai et préciser la pièce qui vous manque.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne manque de précision sur le destinataire exact du message écrit."
+    ],
+    "gemma": [
+      "Consigne ambiguë : 'expliquer la situation' est trop vague pour A2."
+    ]
+  },
+  {
+    "id": "S08-B1-CE",
+    "topic": "permanence",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La permanence administrative se tient à la médiathèque. Elle débutera à quatorze heures au lieu de quinze heures. De nombreux usagers repartaient avant d’être reçus car la salle ferme à dix-sept heures.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Recevoir davantage de personnes avant la fermeture",
+            "Fermer la salle plus tôt",
+            "Accepter moins de dossiers",
+            "Réserver la salle à un autre service"
+          ],
+          "bonne_reponse": "Recevoir davantage de personnes avant la fermeture",
+          "explication": "Reliez la contrainte au changement dans ce passage « De nombreux usagers repartaient avant d’être reçus car la salle ferme à dix-sept heures. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-B1-EE",
+    "topic": "démarches",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le maintien d’un accueil sans rendez-vous. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne mélange débat écrit et rédaction, créant une ambiguïté de tâche."
+    ],
+    "gemma": [
+      "Consigne trop complexe : illustrer par un exemple est difficile en B1."
+    ]
+  },
+  {
+    "id": "S08-B2-CE",
+    "topic": "permanence",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La permanence administrative se tient à la médiathèque. Elle débutera à quatorze heures au lieu de quinze heures. De nombreux usagers repartaient avant d’être reçus car la salle ferme à dix-sept heures. La responsable juge ce créneau prometteur, mais attend les chiffres du prochain trimestre avant de le pérenniser.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Un bilan négatif vient d’être publié",
+            "Le bilan conditionne le maintien du créneau",
+            "La responsable abandonne la permanence",
+            "Le créneau est déjà définitif"
+          ],
+          "bonne_reponse": "Le bilan conditionne le maintien du créneau",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « La responsable juge ce créneau prometteur, mais attend les chiffres du prochain trimestre avant de le pérenniser. »"
+        }
+      ]
+    },
+    "qwen": [
+      "Le script CO et le texte CE sont identiques, créant une redondance pédagogique."
+    ],
+    "gemma": []
+  },
+  {
+    "id": "S08-B2-EE",
+    "topic": "démarches",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains privilégient les rendez-vous pour limiter les files. D’autres craignent de ne plus pouvoir être reçus en urgence. Votre groupe débat sur le maintien d’un accueil sans rendez-vous. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [
+      "La consigne mélange débat écrit et rédaction, créant une ambiguïté de tâche."
+    ],
+    "gemma": [
+      "Consigne trop complexe : répondre à une objection est un niveau B2/C1."
+    ]
+  },
+  {
+    "id": "S09-A1-CO",
+    "topic": "visite",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La visite commence devant le musée.",
+      "items": [
+        {
+          "question": "Où commence la visite ?",
+          "options": [
+            "devant le musée",
+            "devant la gare",
+            "devant la mairie",
+            "devant le théâtre"
+          ],
+          "bonne_reponse": "devant le musée",
+          "explication": "Repérez le lieu dans ce passage « La visite commence devant le musée. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-A1-EO",
+    "topic": "expérience",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Racontez à une amie une sortie récente et dites ce qui vous a plu.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-A2-CO",
+    "topic": "visite",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La visite commence devant le musée. Le départ est avancé de dix heures à neuf heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à huit heures",
+            "à neuf heures",
+            "à dix heures",
+            "à onze heures"
+          ],
+          "bonne_reponse": "à neuf heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le départ est avancé de dix heures à neuf heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-A2-EO",
+    "topic": "expérience",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Racontez à une amie une sortie qui vous a surpris et recommandez une activité.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S09-B1-CO",
+    "topic": "visite",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La visite commence devant le musée. Le départ est avancé de dix heures à neuf heures. Lors de la dernière visite, la foule de fin de matinée couvrait la voix du guide.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Éviter de payer l’entrée",
+            "Changer de guide",
+            "Mieux entendre le guide en évitant la foule",
+            "Visiter une salle supplémentaire"
+          ],
+          "bonne_reponse": "Mieux entendre le guide en évitant la foule",
+          "explication": "Reliez la contrainte au changement dans ce passage « Lors de la dernière visite, la foule de fin de matinée couvrait la voix du guide. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-B1-EO",
+    "topic": "expérience",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · la place des visites culturelles dans les cours de français. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S09-B2-CO",
+    "topic": "visite",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "La visite commence devant le musée. Le départ est avancé de dix heures à neuf heures. Lors de la dernière visite, la foule de fin de matinée couvrait la voix du guide. Le guide apprécie le calme du matin mais reconnaît que ce choix risque de décourager les visiteurs qui viennent de loin.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le guide pense que tout le monde préfère venir tôt",
+            "Le guide veut supprimer les visites du matin",
+            "Le bruit attire les visiteurs éloignés",
+            "Le calme présente un avantage au prix d’un accès moins pratique pour certains"
+          ],
+          "bonne_reponse": "Le calme présente un avantage au prix d’un accès moins pratique pour certains",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Le guide apprécie le calme du matin mais reconnaît que ce choix risque de décourager les visiteurs qui viennent de loin. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-B2-EO",
+    "topic": "expérience",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Votre groupe débat sur la place des visites culturelles dans les cours de français. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S09-A1-CE",
+    "topic": "cinéma",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La rencontre avec la réalisatrice a lieu au cinéma.",
+      "items": [
+        {
+          "question": "Où se déroule la rencontre ?",
+          "options": [
+            "à la bibliothèque",
+            "au théâtre",
+            "au café",
+            "au cinéma"
+          ],
+          "bonne_reponse": "au cinéma",
+          "explication": "Repérez le lieu dans ce passage « La rencontre avec la réalisatrice a lieu au cinéma. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-A1-EE",
+    "topic": "expérience",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à un ami pour raconter une visite et donner votre avis.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S09-A2-CE",
+    "topic": "cinéma",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La rencontre avec la réalisatrice a lieu au cinéma. Elle commencera à vingt heures trente au lieu de vingt heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à vingt heures trente",
+            "à vingt heures",
+            "à dix-neuf heures",
+            "à vingt et une heures"
+          ],
+          "bonne_reponse": "à vingt heures trente",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Elle commencera à vingt heures trente au lieu de vingt heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-A2-EE",
+    "topic": "expérience",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à un ami pour comparer deux visites récentes et lui conseiller votre préférée.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S09-B1-CE",
+    "topic": "cinéma",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La rencontre avec la réalisatrice a lieu au cinéma. Elle commencera à vingt heures trente au lieu de vingt heures. Le public a demandé à voir le court métrage avant de poser ses questions.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Présenter deux films de plus",
+            "Donner le temps de voir le film avant le débat",
+            "Éviter les questions du public",
+            "Attendre un critique"
+          ],
+          "bonne_reponse": "Donner le temps de voir le film avant le débat",
+          "explication": "Reliez la contrainte au changement dans ce passage « Le public a demandé à voir le court métrage avant de poser ses questions. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-B1-EE",
+    "topic": "expérience",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · la place des visites culturelles dans les cours de français. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S09-B2-CE",
+    "topic": "cinéma",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La rencontre avec la réalisatrice a lieu au cinéma. Elle commencera à vingt heures trente au lieu de vingt heures. Le public a demandé à voir le court métrage avant de poser ses questions. Les organisateurs saluent la richesse du dernier débat, tout en regrettant que quelques habitués aient monopolisé la parole.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Ils veulent réserver la parole aux habitués",
+            "Ils estiment que chacun a pu intervenir autant que souhaité",
+            "Ils apprécient le contenu mais souhaitent une participation plus équilibrée",
+            "Ils jugent les échanges inutiles"
+          ],
+          "bonne_reponse": "Ils apprécient le contenu mais souhaitent une participation plus équilibrée",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « Les organisateurs saluent la richesse du dernier débat, tout en regrettant que quelques habitués aient monopolisé la parole. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S09-B2-EE",
+    "topic": "expérience",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains souhaitent plus de sorties. D’autres craignent de perdre du temps pour pratiquer la langue. Votre groupe débat sur la place des visites culturelles dans les cours de français. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne et question non affichées ensemble."
+    ]
+  },
+  {
+    "id": "S10-A1-CO",
+    "topic": "randonnée",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le groupe de marche se retrouve près du lac.",
+      "items": [
+        {
+          "question": "Où le groupe se retrouve-t-il ?",
+          "options": [
+            "près de la gare",
+            "près du pont",
+            "près du lac",
+            "près du stade"
+          ],
+          "bonne_reponse": "près du lac",
+          "explication": "Repérez le lieu dans ce passage « Le groupe de marche se retrouve près du lac. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-A1-EO",
+    "topic": "loisirs",
+    "consigne": "Enregistrez un message vocal. Utilisez deux ou trois phrases simples. Parlez distinctement.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Proposez à un ami une activité pour dimanche et donnez un lieu de rencontre.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-A2-CO",
+    "topic": "randonnée",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le groupe de marche se retrouve près du lac. Le départ prévu à neuf heures aura finalement lieu à sept heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à neuf heures",
+            "à huit heures",
+            "à dix heures",
+            "à sept heures"
+          ],
+          "bonne_reponse": "à sept heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Le départ prévu à neuf heures aura finalement lieu à sept heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-A2-EO",
+    "topic": "loisirs",
+    "consigne": "Enregistrez un message vocal clair. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Proposez à un ami une autre sortie en cas de pluie et indiquez le nouveau lieu de rendez-vous.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-B1-CO",
+    "topic": "randonnée",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le groupe de marche se retrouve près du lac. Le départ prévu à neuf heures aura finalement lieu à sept heures. Le groupe veut éviter la chaleur car la température dépassera trente degrés en fin de matinée.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Marcher avant les fortes chaleurs",
+            "Attendre le lever de la lune",
+            "Raccourcir la nuit",
+            "Profiter du moment le plus chaud"
+          ],
+          "bonne_reponse": "Marcher avant les fortes chaleurs",
+          "explication": "Reliez la contrainte au changement dans ce passage « Le groupe veut éviter la chaleur car la température dépassera trente degrés en fin de matinée. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-B1-EO",
+    "topic": "loisirs",
+    "consigne": "Enregistrez un message vocal. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+    ]
+  },
+  {
+    "id": "S10-B2-CO",
+    "topic": "randonnée",
+    "consigne": "Écoutez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "script_audio": "Le groupe de marche se retrouve près du lac. Le départ prévu à neuf heures aura finalement lieu à sept heures. Le groupe veut éviter la chaleur car la température dépassera trente degrés en fin de matinée. L’animateur maintient le départ, tout en se réservant le droit de raccourcir le parcours selon la météo.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Le groupe partira plus tard en cas de chaleur",
+            "La distance pourra varier même si le départ est prévu",
+            "La randonnée est annulée",
+            "La distance est garantie quelles que soient les conditions"
+          ],
+          "bonne_reponse": "La distance pourra varier même si le départ est prévu",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « L’animateur maintient le départ, tout en se réservant le droit de raccourcir le parcours selon la météo. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-B2-EO",
+    "topic": "loisirs",
+    "consigne": "Enregistrez un message vocal. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis. Invitez le groupe à réagir.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Votre groupe débat sur le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Présentez votre avis aux autres participants.",
+          "type_reponse": "oral"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+    ]
+  },
+  {
+    "id": "S10-A1-CE",
+    "topic": "bilan",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête de fin de formation se déroule dans la cour.",
+      "items": [
+        {
+          "question": "Où se déroule la fête ?",
+          "options": [
+            "dans la cour",
+            "dans la salle de cours",
+            "au parc",
+            "au restaurant"
+          ],
+          "bonne_reponse": "dans la cour",
+          "explication": "Repérez le lieu dans ce passage « La fête de fin de formation se déroule dans la cour. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-A1-EE",
+    "topic": "loisirs",
+    "consigne": "Rédigez un message. Utilisez deux ou trois phrases simples.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre groupe pour proposer une sortie et fixer une heure de départ.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-A2-CE",
+    "topic": "bilan",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête de fin de formation se déroule dans la cour. Elle aura lieu à dix-huit heures au lieu de dix-sept heures.",
+      "items": [
+        {
+          "question": "Quel est le nouvel horaire annoncé ?",
+          "options": [
+            "à seize heures",
+            "à dix-huit heures",
+            "à dix-sept heures",
+            "à dix-neuf heures"
+          ],
+          "bonne_reponse": "à dix-huit heures",
+          "explication": "Distinguez le nouvel horaire de l’ancien dans ce passage « Elle aura lieu à dix-huit heures au lieu de dix-sept heures. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-A2-EE",
+    "topic": "loisirs",
+    "consigne": "Rédigez un courriel court. Expliquez la situation et terminez par une question.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Écrivez à votre groupe pour modifier le programme du week-end et confirmer le nouveau tarif.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-B1-CE",
+    "topic": "bilan",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête de fin de formation se déroule dans la cour. Elle aura lieu à dix-huit heures au lieu de dix-sept heures. Ce délai permet aux participants de terminer leur bilan individuel avant de retrouver leurs proches.",
+      "items": [
+        {
+          "question": "Pourquoi l’horaire a-t-il changé ?",
+          "options": [
+            "Supprimer le bilan",
+            "Organiser un examen supplémentaire",
+            "Terminer le bilan avant la fête",
+            "Inviter moins de personnes"
+          ],
+          "bonne_reponse": "Terminer le bilan avant la fête",
+          "explication": "Reliez la contrainte au changement dans ce passage « Ce délai permet aux participants de terminer leur bilan individuel avant de retrouver leurs proches. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-B1-EE",
+    "topic": "loisirs",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Expliquez une difficulté, illustrez-la par un exemple et proposez une solution.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Au cours de français, vous discutez du sujet suivant · le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+    ]
+  },
+  {
+    "id": "S10-B2-CE",
+    "topic": "bilan",
+    "consigne": "Lisez le message. Choisissez une seule réponse.",
+    "contenu": {
+      "texte": "La fête de fin de formation se déroule dans la cour. Elle aura lieu à dix-huit heures au lieu de dix-sept heures. Ce délai permet aux participants de terminer leur bilan individuel avant de retrouver leurs proches. L’équipe aimerait ouvrir la prochaine fête aux anciens élèves, pour autant que la capacité du lieu le permette.",
+      "items": [
+        {
+          "question": "Que faut-il retenir de la fin du message ?",
+          "options": [
+            "Les anciens élèves sont déjà tous invités",
+            "L’équipe interdit la venue des anciens",
+            "Un changement de lieu est confirmé",
+            "L’élargissement du public dépend de la place disponible"
+          ],
+          "bonne_reponse": "L’élargissement du public dépend de la place disponible",
+          "explication": "Relevez la réserve qui limite la décision dans ce passage « L’équipe aimerait ouvrir la prochaine fête aux anciens élèves, pour autant que la capacité du lieu le permette. »"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": []
+  },
+  {
+    "id": "S10-B2-EE",
+    "topic": "loisirs",
+    "consigne": "Adressez un courriel à la personne qui anime le débat. Comparez deux points de vue, répondez à une objection et précisez à quelle condition vous accepteriez un compromis.",
+    "contenu": {
+      "items": [
+        {
+          "question": "Certains privilégient une sortie accessible à tous. D’autres trouvent qu’un voyage lointain serait plus enrichissant. Votre groupe débat sur le choix entre une sortie gratuite à proximité et un voyage plus coûteux. Écrivez à la personne qui anime le débat pour défendre votre position.",
+          "type_reponse": "texte"
+        }
+      ]
+    },
+    "qwen": [],
+    "gemma": [
+      "Consigne incohérente : mélange de consignes de tâche et de sujet de débat."
+    ]
+  }
+]

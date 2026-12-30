@@ -1,3 +1,4 @@
+import {FleBank} from "./FleBank";
 import {Prescription} from "./Prescription";
 import {useState} from "react";
 import {useQuery} from "@tanstack/react-query";
@@ -39,13 +40,13 @@ export function SessionQuiz({teacher,session,members,jobs,tracked,levels}:Props)
    return papers;
   }
  });
- if(!ids.length)return null;
+ if(!ids.length)return <FleBank/>;
  if(query.isError)return <div role="alert" className={box}>Analyse des quiz indisponible. <button className="underline" onClick={()=>void query.refetch()}>Réessayer</button></div>;
  if(!query.data)return <p role="status">Lecture des quiz rendus…</p>;
  const all=query.data.map(p=>({...p,tracked:tracked.includes("primo-live:"+p.job)}));
  const synced=all.filter(p=>p.tracked);
  const visible=history||!synced.length?all:synced;
- if(!visible.length)return <p className={box}>Aucune copie de QCM avec corrigé accessible pour cette séance.</p>;
+ if(!visible.length)return <><FleBank/><p className={box}>Aucune copie de QCM avec corrigé accessible pour cette séance.</p></>;
  return <section aria-label="Analyse des quiz" className="rounded-2xl border border-primary/20 bg-muted/30 p-3 sm:p-5 space-y-4">
   <div className="flex flex-wrap gap-3 justify-between items-center">
    <h2 className="font-semibold text-lg flex items-center gap-2"><BarChart3 className="text-primary" size={21}/> Analyse des quiz</h2>
@@ -54,6 +55,7 @@ export function SessionQuiz({teacher,session,members,jobs,tracked,levels}:Props)
     <button aria-label="Actualiser les quiz" className="rounded-lg p-2 border bg-background" onClick={()=>void query.refetch()}><RefreshCw size={15} className={query.isFetching?"animate-spin":""}/></button>
    </div>
   </div>
+  <FleBank/>
   <QuizView context={{teacher,session}} papers={visible} members={members} levels={levels}/>
  </section>;
 }
