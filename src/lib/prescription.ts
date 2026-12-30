@@ -52,6 +52,17 @@ export function adaptation(n:number,skill:Skill,level:string,point:string):Exerc
  items:[{question,options:[...answers.slice(offset),...answers.slice(0,offset)],bonne_reponse:answers[0],explication:"Indice dans le message · "+message}]};
  return {titre:skill+" · "+themes[n],consigne,competence:skill,format:production?(oral?"production_orale":"production_ecrite"):"qcm",niveau_vise:level,difficulte:level==="A1"?1:level==="A2"?2:3,contenu,point_a_maitriser_id:point};
 }
+export type Objective={id:string;nom:string;skill:string};
+export function objectives(n:number,x:Exercise,points:Objective[]){
+ const terms=new Set(norm([x.titre,x.consigne,...x.contenu.items.map(i=>i.question)].join(" ")).split(/[^a-z]+/).filter(w=>w.length>=5));
+ const score=(p:Objective)=>{
+  const label=norm(p.nom);
+  return (scenes[n][0].test(label)?6:0)+label.split(/[^a-z]+/).filter(w=>terms.has(w)).length+
+   (n===2&&/transport|retard|deplacement|heure/.test(label)?4:0);
+ };
+ const options=points.filter(p=>p.skill===x.competence).sort((a,b)=>score(b)-score(a)||a.nom.localeCompare(b.nom));
+ return {options,initial:options.length&&score(options[0])>0?options[0].id:""};
+}
 export function prescribe(plan:Plan,bank:Bank[],done:string[]){
  const seen=new Set(done.map(titleKey));
  const valid=bank.filter(eligible).sort((a,b)=>a.validation_status.localeCompare(b.validation_status)||a.id.localeCompare(b.id));
