@@ -1,3 +1,4 @@
+import {Prescription} from "./Prescription";
 import {useState} from "react";
 import {useQuery} from "@tanstack/react-query";
 import {supabase} from "@/integrations/supabase/client";
@@ -53,10 +54,10 @@ export function SessionQuiz({teacher,session,members,jobs,tracked,levels}:Props)
     <button aria-label="Actualiser les quiz" className="rounded-lg p-2 border bg-background" onClick={()=>void query.refetch()}><RefreshCw size={15} className={query.isFetching?"animate-spin":""}/></button>
    </div>
   </div>
-  <QuizView papers={visible} members={members} levels={levels}/>
+  <QuizView context={{teacher,session}} papers={visible} members={members} levels={levels}/>
  </section>;
 }
-export function QuizView({papers,members,levels}:Pick<Props,"members"|"levels">&{papers:Paper[]}){
+export function QuizView({papers,members,levels,context}:Pick<Props,"members"|"levels">&{papers:Paper[];context?:Pick<Props,"teacher"|"session">}){
  const [mode,setMode]=useState<"first"|"last">("last");
  const [picked,pick]=useState("");
  const [question,setQuestion]=useState<number|null>(null);
@@ -123,7 +124,7 @@ export function QuizView({papers,members,levels}:Pick<Props,"members"|"levels">&
  <p className="text-sm font-medium">Sur cette copie · {labels[p.skill as keyof typeof labels]??p.skill}</p>
  {active.errors.length?active.errors.map(r=><button className="block text-left text-sm hover:underline" key={r.i} onClick={()=>open(p,r.i)}><b className="text-rose-700">Q{r.i+1} · </b>{advice(r.item)}</button>):<p className="text-sm">Vérifier sur un autre support sans aide.</p>}
  {active.alerts.map(r=><button key={r.i} onClick={()=>open(p,r.i)} className="text-sm text-left rounded-lg p-2 bg-amber-50 text-amber-900">Q{r.i+1} · {r.reason}</button>)}
- <p className="text-xs text-muted-foreground">Lecture seule · aucune attribution automatique.</p>
+ <p className="text-xs text-muted-foreground">Aucune attribution automatique.</p>
  </div></div>:<div className="grid gap-3 lg:grid-cols-2">
  <div className={box+" space-y-2 text-sm"}>
  <h3 className="font-semibold">Q{focus.i+1} · {String(focus.item?.question??"Question indisponible")}</h3>
@@ -136,5 +137,9 @@ export function QuizView({papers,members,levels}:Pick<Props,"members"|"levels">&
  {st.choices.map(c=><div key={c.value} className="flex gap-2 items-center"><span className="flex-1">{c.value}</span><span className="w-16 h-2 rounded bg-muted overflow-hidden"><span className={"block h-full "+(c.correct?"bg-teal-600":"bg-slate-400")} style={{width:(100*c.count/st.n)+"%"}}/></span><b>{c.count}</b></div>)}
  <p className="text-xs text-muted-foreground">{st.discriminationPct===null?(st.n<20?"Indice de discrimination masqué avant 20 copies comparables.":"Indice non calculable, résultats trop uniformes."):"Indice de discrimination · "+st.discriminationPct.toFixed(1)+" %"+(st.review?" · vérifier cette question":"")} Usage des aides non vérifié.</p></>:<p>Statistiques suspendues pour cette question. Vérifier la consigne et le corrigé.</p>}
  </div></div>}
+ {tab==="profile"&&context&&<Prescription key={JSON.stringify([context.teacher,context.session,p.learner,p.id,target,plan.distribution])}
+ {...context} learner={p.learner} name={name(p.learner)} plan={plan}
+ exclude={papers.filter(x=>x.learner===p.learner).map(x=>x.title)}
+ errors={active.errors.map(r=>r.item.question)}/>}
  </>;
 }
