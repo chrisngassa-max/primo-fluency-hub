@@ -1,3 +1,4 @@
+import {SessionQuiz} from "@/components/formateur/SessionQuiz";
 import { useMemo, useState, useEffect, useCallback, useRef } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -480,6 +481,9 @@ const SuiviDirectClasse = () => {
 
       {selectedSession && (
         <>
+            {user?.id && members && homework.data && !homework.isError && <SessionQuiz key={selectedSessionId} teacher={user.id} session={selectedSessionId}
+              members={presentMembers} jobs={homework.data} levels={niveauxMap}
+              tracked={(responses.data??[]).filter(a=>a.status==="completed"&&a.source_app).map(a=>a.source_app!)} />}
           {/* KPIs */}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Card className="border-primary/15 bg-gradient-to-br from-card to-primary/5 shadow-sm">
