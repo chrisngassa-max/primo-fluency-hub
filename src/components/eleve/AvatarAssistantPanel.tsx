@@ -1,3 +1,4 @@
+import {SandboxCompanion} from "./SandboxCompanion";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HelpCircle, MessageCircle, X } from "lucide-react";
@@ -241,6 +242,7 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
             </p>
           )}
 
+          {user?.id && pageHint==="/eleve" && !context.pedagogical && consent==="accepted" && <SandboxCompanion key={user.id} id={user.id}/>}
           <form onSubmit={(e) => void ask(e)} className="flex flex-col gap-2">
             <label className="sr-only" htmlFor="captcf-avatar-q">
               Ta question

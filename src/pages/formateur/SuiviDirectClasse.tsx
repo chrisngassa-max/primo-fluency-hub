@@ -485,6 +485,7 @@ const SuiviDirectClasse = () => {
             {user?.id && members && homework.data && !homework.isError && <LiveSignals key={user.id+selectedSessionId} teacher={user.id} session={selectedSessionId}
               members={presentMembers} jobs={homework.data} attempts={responses.data} events={liveEvents} stamp={responses.dataUpdatedAt}
               unavailable={responses.isError||responses.isPaused} connected={liveConnected}
+              feed={{states:eleveStateMap,reports:bilanResults,library:interventionsLib}}
               focus={id=>setFocusEleve(presentMembers.find(m=>m.eleve_id===id)??null)}/>}
             {user?.id && members && homework.data && !homework.isError && <SessionQuiz key={selectedSessionId} teacher={user.id} session={selectedSessionId}
               members={presentMembers} jobs={homework.data} levels={niveauxMap}

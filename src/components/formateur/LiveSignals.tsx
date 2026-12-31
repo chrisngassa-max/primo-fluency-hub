@@ -1,4 +1,6 @@
-import {useEffect,useState} from "react";
+import {ClassMonitorView} from "./ClassMonitorView";
+import {liveEntries,type Feed} from "@/lib/classMonitor";
+import {useEffect,useState,useRef} from "react";
 import {useQuery} from "@tanstack/react-query";
 import {supabase} from "@/integrations/supabase/client";
 import {AlertTriangle,Clock3,Repeat2,CheckCircle2} from "lucide-react";
@@ -11,7 +13,7 @@ const display={
  corrected:["Erreur après correction","bg-orange-50 text-orange-950 border-orange-300",AlertTriangle],
  repeat:["Erreur répétée","bg-rose-50 text-rose-950 border-rose-300",Repeat2]
 } as const;
-type Props={teacher:string;session:string;members:{eleve_id:string;eleve:{prenom:string;nom:string}|null}[];
+type Props={feed?:Feed;teacher:string;session:string;members:{eleve_id:string;eleve:{prenom:string;nom:string}|null}[];
  jobs:Job[];attempts:Attempt[]|undefined;events:LiveEvent[];stamp:number;unavailable:boolean;connected:boolean;focus:(id:string)=>void};
 const btn="rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted";
 export function SignalList({rows,name,focus}:{rows:Signal[];name:(id:string)=>string;focus?:(id:string)=>void}){
@@ -54,7 +56,9 @@ export function Playback({limit}:{limit:number}){
  </div>;
 }
 
-export function LiveSignals({teacher,session,members,jobs,attempts,events,stamp,unavailable,connected,focus}:Props){
+export function LiveSignals({teacher,session,members,jobs,attempts,events,stamp,unavailable,connected,focus,feed}:Props){
+ const memory=useRef<Record<string,number>>({});
+ const [board,setBoard]=useState<"demo"|"live"|null>(null);
  const [now,tick]=useState(Date.now);
  const [limit,setLimit]=useState(90);
  const [step,setStep]=useState<number|null>(null);
@@ -83,6 +87,14 @@ export function LiveSignals({teacher,session,members,jobs,attempts,events,stamp,
  const active=signals(paused?[]:observed.filter(r=>members.some(m=>m.eleve_id===r.learner)),current,now,limit);
  const name=(id:string)=>{const m=members.find(x=>x.eleve_id===id)?.eleve;return m?[m.prenom,m.nom].join(" "):"Apprenant"};
  return <section aria-label="Alertes en direct" className="rounded-2xl border bg-card p-4 text-sm space-y-3">
+ <div className="flex flex-wrap gap-2">
+ {feed&&<button className="rounded-lg bg-primary text-primary-foreground px-4 py-2 font-semibold" onClick={()=>setBoard("live")}>Ma classe · vue en onglets</button>}
+ <button className={btn} onClick={()=>setBoard("demo")}>Simulation · 12 élèves</button>
+ </div>
+ {board==="demo"&&<ClassMonitorView close={()=>setBoard(null)}/>}
+ {board==="live"&&feed&&<ClassMonitorView memory={memory} close={()=>setBoard(null)} focus={focus}
+ notice={paused?"Données QCM suspendues":!connected?"Connexion aux événements en attente":"Suivi des activités · dernière situation connue"}
+ rows={liveEntries(members.map(m=>m.eleve_id),name,current,active,paused?[]:observed,{...feed,jobs},(data??[]).map(d=>d.id))}/>}
  <header className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-semibold mr-auto">Alertes en direct · {active.length}</h2>
  <label>Sans changement <select className="border rounded-lg bg-background p-2" value={limit} onChange={e=>setLimit(Number(e.target.value))}>
  {[60,90,120,180].map(v=><option key={v} value={v}>{v} s</option>)}</select></label>

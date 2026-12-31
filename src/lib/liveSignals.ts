@@ -123,6 +123,6 @@ export function rehearsal(t:number,seconds=90){
  return {alerts:signals(rows,events,begin+t*1000,seconds),students:quizzes.map((q,i)=>{
   const choices=history(t)[i],count=choices.filter(Boolean).length;
   return {id:q.id,title:q.titre,choices,count,questions:q.items,
-   status:i===1&&t>=stage+40?"Copie corrigée":count===3?"Réponses saisies":i===0&&t>=stage?"En pause sur Q2":"Travaille sur Q"+(count+1)};
+   status:i===1&&t>=stage+40?"Copie corrigée":count===3?"Réponses saisies":i===0&&count===1&&t>=stage?"En pause sur Q2":"Travaille sur Q"+(count+1)};
  })};
 }

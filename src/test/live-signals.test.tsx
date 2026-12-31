@@ -44,6 +44,7 @@ describe("Suivi sans écriture",()=>{
  expect(kinds(limit)).not.toContain("slow");
  expect(kinds(limit+10)).toContain("slow");
  expect(kinds(limit+50)).toEqual(["repeat","slow"]);
+ expect(rehearsal(limit+90,limit).students[0].status).toBe("Travaille sur Q3");
  expect(kinds(limit+110)).toEqual(["repeat"]);
  });
  it("anime les réponses, accepte la pause et le retour sans accès Supabase",async()=>{
