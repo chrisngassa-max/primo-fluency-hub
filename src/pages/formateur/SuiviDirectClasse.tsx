@@ -1,3 +1,4 @@
+import {LiveSignals} from "@/components/formateur/LiveSignals";
 import {SessionQuiz} from "@/components/formateur/SessionQuiz";
 import { useMemo, useState, useEffect, useCallback, useRef } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -481,6 +482,10 @@ const SuiviDirectClasse = () => {
 
       {selectedSession && (
         <>
+            {user?.id && members && homework.data && !homework.isError && <LiveSignals key={user.id+selectedSessionId} teacher={user.id} session={selectedSessionId}
+              members={presentMembers} jobs={homework.data} attempts={responses.data} events={liveEvents} stamp={responses.dataUpdatedAt}
+              unavailable={responses.isError||responses.isPaused} connected={liveConnected}
+              focus={id=>setFocusEleve(presentMembers.find(m=>m.eleve_id===id)??null)}/>}
             {user?.id && members && homework.data && !homework.isError && <SessionQuiz key={selectedSessionId} teacher={user.id} session={selectedSessionId}
               members={presentMembers} jobs={homework.data} levels={niveauxMap}
               tracked={(responses.data??[]).filter(a=>a.status==="completed"&&a.source_app).map(a=>a.source_app!)} />}
