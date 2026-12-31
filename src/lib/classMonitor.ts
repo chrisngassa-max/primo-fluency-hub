@@ -40,6 +40,7 @@ export function liveEntries(ids:string[],name:(id:string)=>string,events:LiveEve
  const intervention=log.find(e=>e.event_type==="intervention_recue"&&e.payload?.intervention_id);
  const text=feed.library?.find(x=>x.id===intervention?.payload?.intervention_id);
  const messages=flags.flatMap(s=>[s.detail,s.tip]);
+ if(source==="IA"&&typeof shared?.cout==="string"&&shared.cout)messages.push(shared.cout.slice(0,150));
  if(shared&&typeof shared.explication==="string"&&typeof shared.question==="string"){
   messages.unshift("S01 · "+shared.question.slice(0,200),"Compagnon · "+source+(source==="IA"?" · "+String(shared.model).slice(0,80):"")+" · "+shared.explication.slice(0,700));
  }
@@ -48,7 +49,7 @@ export function liveEntries(ids:string[],name:(id:string)=>string,events:LiveEve
  if(intervention)messages.push((intervention.payload?.auto_dispatch?"Aide automatique":"Intervention envoyée")+" · "+(typeof intervention.payload?.contenu_texte==="string"?intervention.payload.contenu_texte:text?[text.titre,text.contenu_texte].filter(Boolean).join(" — "):"Texte indisponible"));
  const classified=log.find(e=>e.event_type==="erreur_repetee"||e.event_type==="reponse_incorrecte");
  const request=call?{id:call.id,reason:shared?"S01 · "+source:call.payload?.categorie==="technique"?"Aide technique":"Appel de l’élève",priority:0}:repeat?{id:id+":"+(log.find(e=>Date.parse(e.created_at)===repeat.time&&e.type_erreur_id)?.id??classified?.id??repeat.time),reason:repeat.detail,priority:1}:undefined;
- return {id,name:name(id),activity,subject:bilan?"Bilan de séance":attempt?.title||state?.exercice_en_cours_titre||"Activité non précisée",
+ return {id,name:name(id),activity,subject:shared?"Compagnon S01":bilan?"Bilan de séance":attempt?.title||state?.exercice_en_cours_titre||"Activité non précisée",
  done:attempt?.values.filter(Boolean).length||0,total:attempt?.values.length||0,
  score:bilan&&report&&report.score_global!=null?Math.round(report.score_global)+" %":"—",
  aid:shared?"Compagnon · "+source:intervention?intervention.payload?.auto_dispatch?"Aide automatique":"Aide envoyée":"—",

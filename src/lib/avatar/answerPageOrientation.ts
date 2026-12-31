@@ -80,7 +80,7 @@ export function detectPageOrientationKind(question: string): PageOrientationKind
   if (n.includes("aujourd")) return "today";
   if (n.includes("que dois") && n.includes("maintenant")) return "now";
   if (n.includes("que dois") && n.includes("travailler")) return "next_work";
-  if (n.includes("objectif")) return "objectif";
+  if (n.includes("objectif") && !/\b(mot objectif|signifie objectif|definir objectif|sens du mot objectif)\b/.test(n)) return "objectif";
   if (n.includes("explique") && n.includes("activite")) return "activity";
   if (n.includes("explique") && n.includes("consigne")) return "consigne";
   if (n.includes("indice")) return "indice";
