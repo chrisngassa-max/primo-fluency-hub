@@ -7,6 +7,7 @@ export type Entry = {
  messages:string[]; request?:{id:string; reason:string; priority:number};
 };
 export type Feed = {
+ companionEvents?:LiveEvent[];
  bilanEvents?:LiveEvent[];
  jobs?:{id:string;exercice_id:string;eleve_id:string}[];
  states:Map<string,EleveStateLive>;
@@ -47,13 +48,21 @@ export function liveEntries(ids:string[],name:(id:string)=>string,events:LiveEve
  if(!bilan&&attempts.length>1)for(const o of attempts)messages.push(o.title+" · "+o.values.map((v,i)=>"Q"+(i+1)+" "+(v||"—")).join(" / "));
  if(attempt)attempt.values.forEach((v,i)=>{if(v)messages.push("Q"+(i+1)+" · "+v)});
  if(intervention)messages.push((intervention.payload?.auto_dispatch?"Aide automatique":"Intervention envoyée")+" · "+(typeof intervention.payload?.contenu_texte==="string"?intervention.payload.contenu_texte:text?[text.titre,text.contenu_texte].filter(Boolean).join(" — "):"Texte indisponible"));
+ const chats=(feed.companionEvents??[]).filter(e=>e.eleve_id===id&&e.event_type==="intervention_recue"&&e.payload?.companion_free===true)
+  .sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+ const history=chats.slice(0,5).flatMap(e=>{
+   const p=e.payload!;
+   const time=new Date(e.created_at).toLocaleTimeString("fr-FR");
+   return [time+" · "+String(p.question??"").slice(0,400),"Compagnon · DeepSeek Flash · "+String(p.explication??"").slice(0,600),String(p.cout??"").slice(0,150)];
+ });
+ messages.unshift(...history);
  const classified=log.find(e=>e.event_type==="erreur_repetee"||e.event_type==="reponse_incorrecte");
  const request=call?{id:call.id,reason:shared?"S01 · "+source:call.payload?.categorie==="technique"?"Aide technique":"Appel de l’élève",priority:0}:repeat?{id:id+":"+(log.find(e=>Date.parse(e.created_at)===repeat.time&&e.type_erreur_id)?.id??classified?.id??repeat.time),reason:repeat.detail,priority:1}:undefined;
  return {id,name:name(id),activity,subject:shared?"Compagnon S01":bilan?"Bilan de séance":attempt?.title||state?.exercice_en_cours_titre||"Activité non précisée",
  done:attempt?.values.filter(Boolean).length||0,total:attempt?.values.length||0,
  score:bilan&&report&&report.score_global!=null?Math.round(report.score_global)+" %":"—",
- aid:shared?"Compagnon · "+source:intervention?intervention.payload?.auto_dispatch?"Aide automatique":"Aide envoyée":"—",
+ aid:chats.length?"IA · "+chats.length:shared?"Compagnon · "+source:intervention?intervention.payload?.auto_dispatch?"Aide automatique":"Aide envoyée":"—",
  status:call?"Appel direct":repeat?"Erreur répétée":slow?"Blocage possible":flags.some(f=>f.kind==="wrong")?"Choix à revoir":flags.length?"Erreur corrigée":bilan?(report?"Bilan remis":"En cours"):attempt||current?"En cours":"En attente",
- tone:request?"help":flags.length?"warn":intervention?"info":"normal",messages,request};
+ tone:request?"help":flags.length?"warn":intervention||chats.length?"info":"normal",messages,request};
  });
 }

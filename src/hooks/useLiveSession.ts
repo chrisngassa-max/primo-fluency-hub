@@ -79,7 +79,8 @@ export function useLiveSession(
 ) {
   const [buffer,setBuffer]=useState<LiveEvent[]>([]);
   const sessionEvents = useMemo(() => buffer.filter(e => e.session_id === sessionId), [buffer, sessionId]);
-  const events = sessionEvents;
+  const companionEvents=useMemo(()=>sessionEvents.filter(e=>e.event_type==="intervention_recue"&&e.payload?.companion_free===true),[sessionEvents]);
+  const events=useMemo(()=>sessionEvents.filter(e=>!companionEvents.includes(e)),[sessionEvents,companionEvents]);
   const [connection,setConnection]=useState<string|null>(null);
   const connected=!!sessionId&&connection===sessionId;
 
@@ -171,5 +172,5 @@ export function useLiveSession(
 
   const recentFeed = useMemo(() => events.slice(0, 20), [events]);
 
-  return { events, recentFeed, eleveStateMap, prioriteMap, connected };
+  return { companionEvents, events, recentFeed, eleveStateMap, prioriteMap, connected };
 }

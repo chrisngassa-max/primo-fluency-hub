@@ -27,7 +27,6 @@ export function clearAssistantAiConsent(): void {
 }
 
 /** Texte d’information simple (A1/A2). */
-export const ASSISTANT_CONSENT_INFO = `L’assistant Aide peut utiliser une IA pour expliquer la séance.
-L’IA reçoit seulement le contexte pédagogique (titre, objectif, niveau, consigne) — pas ton nom, email ni notes.
-Tu peux refuser : tu gardes la FAQ locale sans IA.
-Tu peux changer d’avis plus tard.`;
+export const ASSISTANT_CONSENT_INFO = `DeepSeek reçoit ta question et ton niveau. N’écris aucun nom, contact ou détail personnel.
+En séance, ta question et la réponse sont enregistrées automatiquement pour ton formateur. Hors séance, il ne les reçoit pas. Les essais A2/B1 en mode test sont partagés.
+Tu peux refuser ou changer d’avis pour les prochaines questions. La FAQ reste disponible.`;

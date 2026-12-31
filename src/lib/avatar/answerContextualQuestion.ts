@@ -37,6 +37,8 @@ import {
 import { isFormateurOrAdminPath } from "./eleveRouteCatalog";
 
 export type AnswerContextualOptions = {
+  freeHelp?: (text:string)=>Promise<string>;
+  localOnly?: boolean;
   helpCategory?: "technique";
   intent?: PedagogicalIntent | null;
   /** Injection tests uniquement. */
@@ -193,8 +195,9 @@ export async function answerContextualQuestion(
   }
 
   const intent = detectPedagogicalIntent(trimmed, options.intent);
+  if(options.localOnly || options.freeHelp && consent!=="accepted")return faqFallback(trimmed,niveau,disclaimer);
   const provider = options.provider ?? resolveAssistantProvider();
-  const isEdgeLike = provider.id.startsWith("edge_");
+  const isEdgeLike = Boolean(options.freeHelp) || provider.id.startsWith("edge_");
 
   // Consentement Aide : obligatoire pour tout provider Edge / IA réelle.
   // FAQ toujours disponible si refus / undecided.
@@ -206,7 +209,7 @@ export async function answerContextualQuestion(
     return faqFallback(trimmed, niveau, disclaimer, "refuse_consent");
   }
 
-  if (!provider.available) {
+  if (!options.freeHelp && !provider.available) {
     return faqFallback(trimmed, niveau, disclaimer);
   }
 
@@ -227,6 +230,13 @@ export async function answerContextualQuestion(
     };
   }
 
+  if(options.freeHelp){
+    try{
+      const text=await options.freeHelp(trimmed);
+      recordConsume();
+      return {text,intent,uncertain:false,refused:false,source:"contextual",niveau,disclaimer,aiInvoked:true};
+    }catch{return faqFallback(trimmed,niveau,disclaimer)}
+  }
   const prepared = prepareAssistantRequest({
     question: trimmed,
     intent,

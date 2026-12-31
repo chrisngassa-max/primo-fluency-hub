@@ -1,4 +1,5 @@
-import {SandboxCompanion} from "./SandboxCompanion";
+import {askFree} from "@/lib/avatar/askFree";
+import {isAssistantAiLiveEnabled} from "@/lib/avatar/assistantFeatureFlags";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HelpCircle, MessageCircle, X } from "lucide-react";
@@ -12,8 +13,6 @@ import type {
 } from "@/lib/avatar/pedagogicalTypes";
 import {
   ASSISTANT_CONSENT_INFO,
-  getAssistantAiConsent,
-  setAssistantAiConsent,
   type AssistantConsentStatus,
 } from "@/lib/avatar/assistantConsent";
 import { cn } from "@/lib/utils";
@@ -72,16 +71,18 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
   const [last, setLast] = useState<ContextualAssistantAnswer | null>(null);
   const [busy, setBusy] = useState(false);
   const [activeIntent, setActiveIntent] = useState<PedagogicalIntent>("expliquer");
-  const [consent, setConsent] = useState<AssistantConsentStatus>(() => getAssistantAiConsent());
+  const [decision, setDecision] = useState<{id:string;status:AssistantConsentStatus}>();
+  const consent = decision && user?.id===decision.id ? decision.status : "undecided";
+  const [notice,setNotice] = useState("");
   const requestNumber = useRef(0);
   const routeInfo = useMemo(() => matchEleveRoute(pageHint ?? null), [pageHint]);
-  const isEvaluation = routeInfo?.family === "evaluation";
+  const isEvaluation = routeInfo?.family === "evaluation" || /\/(?:test-positionnement|evaluation|examen|bilan|quiz)(?:\/|$)/i.test(pageHint??"");
   const contextKey = JSON.stringify(context.pedagogical ?? null);
   const sensitiveKey = sensitiveContextKey(pageHint, user?.id);
 
   useEffect(() => {
     requestNumber.current += 1;
-    setLast(null);
+    setLast(null);setNotice("");
     setBusy(false);
     setQuestion("");
   }, [contextKey, sensitiveKey, user?.id]);
@@ -103,12 +104,13 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
   );
 
   const decideConsent = (status: "accepted" | "refused") => {
-    setAssistantAiConsent(status);
-    setConsent(status);
+    if(user?.id)setDecision({id:user.id,status});
   };
 
   const ask = async (event?: FormEvent, intent?: PedagogicalIntent, preset?: string, helpCategory?: "technique") => {
     event?.preventDefault();
+    if(busy)return;
+    setLast(null);setNotice("");
     const chosen = intent ?? activeIntent;
     setActiveIntent(chosen);
     setBusy(true);
@@ -120,7 +122,21 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
         || /devoir|aujourd|seance|ensuite|maintenant|travailler/i.test(askedQuestion)
       );
       const ownDevoirs = needsDevoirs ? await loadOwnDevoirTitles(user.id) : [];
+      if(request!==requestNumber.current)return;
+      const account=user?.id;
+      const free=account && !isEvaluation && !context.pedagogical && !preset && consent==="accepted" && isAssistantAiLiveEnabled();
       const answer = await answerContextualQuestion(askedQuestion, context, {
+        freeHelp: free ? async text=>{
+          try{
+            const reply=await askFree(account,text);
+            if(request===requestNumber.current)setNotice(reply.notice);
+            return reply.text;
+          }catch(err){
+            if(request===requestNumber.current)setNotice(err instanceof Error && /^(Reformule|Accord IA|Limite atteinte)/.test(err.message)?err.message:"DeepSeek indisponible. Aide locale.");
+            throw err;
+          }
+        }:undefined,
+        localOnly:!free,
         helpCategory,
         intent: chosen,
         authenticated: Boolean(user),
@@ -224,13 +240,13 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
             </div>
           ) : !isEvaluation ? (
             <p className="text-[10px] text-muted-foreground">
-              Consentement Aide : {consent === "accepted" ? "accepté" : "refusé — FAQ locale"}
+              {consent === "accepted" ? "DeepSeek · partage automatique en séance avec ton formateur. Sans données personnelles." : "FAQ locale · IA refusée"}
               {" · "}
               <button
                 type="button"
-                className="underline"
+                disabled={busy} className="underline"
                 onClick={() => {
-                  setConsent("undecided");
+                  setDecision(undefined);setLast(null);setNotice("");
                 }}
               >
                 modifier
@@ -242,14 +258,14 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
             </p>
           )}
 
-          {user?.id && pageHint==="/eleve" && !context.pedagogical && consent==="accepted" && <SandboxCompanion key={user.id} id={user.id}/>}
+          {notice && <p role="status" className="text-xs text-blue-900">{notice}</p>}
           <form onSubmit={(e) => void ask(e)} className="flex flex-col gap-2">
             <label className="sr-only" htmlFor="captcf-avatar-q">
               Ta question
             </label>
             <textarea
               id="captcf-avatar-q"
-              value={question}
+              maxLength={400} value={question}
               onChange={(e) => setQuestion(e.target.value)}
               rows={3}
               placeholder={isEvaluation ? "Ex. : Comment utiliser cet écran ?" : "Ex. : Où sont mes devoirs ?"}
@@ -338,7 +354,7 @@ export default function AvatarAssistantPanel({ pageHint, className }: Props) {
                 <p role="status" className="text-[11px] font-medium text-amber-800">Demande refusée</p>
               ) : null}
               <p className="leading-snug text-[#0b234a]">{last.text}</p>
-              <p className="text-[10px] leading-snug text-muted-foreground">{last.disclaimer}</p>
+              {!notice && <p className="text-[10px] leading-snug text-muted-foreground">{last.disclaimer}</p>}
             </div>
           ) : null}
         </section>
